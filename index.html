@@ -578,6 +578,180 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 .dbtn.arm svg{stroke:#ff5568}
 .ssTop .st{font-size:9px;letter-spacing:.16em;color:var(--dim);padding:0 3px}
 
+
+/* ---- panel X-Ray ---- */
+#xrayPanel{position:fixed;z-index:17;display:none;flex-direction:column;border-radius:14px;overflow:hidden;
+  background:#080d17;border:1px solid rgba(127,209,255,.3);box-shadow:0 22px 60px rgba(0,0,0,.65)}
+#xrayPanel.show{display:flex;animation:fi .25s}
+#xrayPanel.big{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%);width:min(94vw,940px)!important;height:min(88vh,800px)!important}
+#xrayHead{display:flex;align-items:center;gap:6px;padding:7px 8px;cursor:grab;touch-action:none;user-select:none;
+  background:linear-gradient(180deg,rgba(20,32,54,.98),rgba(10,17,30,.98));border-bottom:1px solid rgba(127,209,255,.22)}
+#xrayHead:active{cursor:grabbing}
+#xrayHead b{font-size:10.5px;letter-spacing:.14em;color:#9fe8ff;white-space:nowrap}
+#xrayHead .xrDot{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 8px #5eead4;flex:0 0 auto}
+#xrayHead .xrSp{flex:1}
+#xrayHead button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(127,209,255,.3);
+  background:rgba(127,209,255,.08);color:#cfe6ff;font-size:12px;line-height:1;cursor:pointer;flex:0 0 auto}
+#xrayHead button:hover{border-color:#7fd1ff;color:#7fd1ff}
+#xrayLoad{position:absolute;inset:32px 0 0;display:none;align-items:center;justify-content:center;z-index:3;
+  background:rgba(4,8,16,.92);color:#9fe8ff;font-size:12px;letter-spacing:.06em;text-align:center;padding:16px}
+#xrayFrame{position:relative;flex:1;width:100%;border:0;background:#03060c;display:block}
+#xrayResize{position:absolute;right:0;bottom:0;width:18px;height:18px;cursor:nwse-resize;
+  background:linear-gradient(135deg,transparent 46%,rgba(127,209,255,.6) 46%,rgba(127,209,255,.6) 58%,transparent 58%)}
+#ovXray .mini{padding:6px 11px;border-radius:9px;border:1px solid rgba(127,209,255,.32);background:rgba(127,209,255,.08);
+  color:#cfe6ff;font-size:11.5px;cursor:pointer}
+#ovXray .mini:hover{border-color:#7fd1ff;color:#7fd1ff}
+@media(max-width:640px){#xrayPanel{width:min(94vw,430px)!important;height:min(62vh,520px)!important}}
+/* ---- X-Ray native ---- */
+#xrayNative aside{width:min(300px,80%)}
+.xrDrawerHead{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:6px 2px 8px;
+  background:linear-gradient(rgba(10,14,22,.99),rgba(10,14,22,.88));border-bottom:1px solid rgba(127,209,255,.18);z-index:3}
+.xrDrawerHead b{font-size:9.5px;letter-spacing:.14em;color:#8fc6ee;flex:1;font-weight:800}
+.xrDrawerHead button{width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.07);color:#dceaf7;cursor:pointer;font-size:12px;line-height:1;display:grid;place-items:center}
+.xrDrawerHead button:hover{background:rgba(255,93,115,.22);border-color:rgba(255,93,115,.55);color:#ffd9df}
+#xrayMenuTab{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:25;display:flex;
+  flex-direction:column;align-items:center;gap:3px;padding:9px 5px;border-radius:10px 0 0 10px;
+  border:1px solid rgba(127,209,255,.38);border-right:0;background:rgba(10,16,26,.92);
+  color:#9fd4ff;font:800 8.5px/1 system-ui;letter-spacing:.1em;cursor:pointer;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:-6px 0 18px rgba(0,0,0,.35)}
+#xrayMenuTab span{font-size:14px;line-height:1}
+#xrayMenuTab:hover{background:rgba(20,44,70,.96);border-color:#7fd1ff;color:#d8efff}
+#xrayMenuTab.hide{display:none}
+
+.xrPill{font-size:8.5px;letter-spacing:.1em;padding:2px 6px;border-radius:99px;border:1px solid rgba(255,255,255,.16);
+  color:#8aa2b8;background:rgba(255,255,255,.05);white-space:nowrap}
+.xrPill.on{color:#7ef0c4;border-color:rgba(126,240,196,.5);background:rgba(126,240,196,.12)}
+#xrayHead .xrCam svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#xrayHead .xrCam .xrCamOff{opacity:.75}
+#xrayHead .xrCam.on{background:rgba(126,240,196,.18);border-color:rgba(126,240,196,.55);color:#7ef0c4}
+#xrayHead .xrCam.on .xrCamOff{display:none}
+
+#xrayNative{--bg:#090c13; --panel:#141926; --line:#262d42; --fg:#eef1f8; --dim:#8b95b2;
+          --accent:#7fd1ff; --ok:#57d98a; --bad:#ff5d73;}
+#xrayNative *{box-sizing:border-box;}
+#xrayNative, #xrayNative{margin:0; min-height:100%; background:var(--bg); color:var(--fg);
+              font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
+#xrayNative .wrap{display:flex; gap:20px; padding:20px; justify-content:center; align-items:flex-start;}
+#xrayNative .stagecol{flex:1 1 auto; min-width:0; display:flex; justify-content:center;}
+#xrayNative .stage{position:relative; width:min(100%, calc((100vh - 40px) * var(--ar, 1.3333))); aspect-ratio:var(--ar, 1.3333);
+           background:radial-gradient(ellipse at 50% 40%, #131a2b, #05070c 75%); border:1px solid var(--line);
+           border-radius:16px; overflow:hidden;}
+#xrayNative .stage video, #xrayNative .stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
+#xrayNative #xrvideo{object-fit:cover; transform:scaleX(-1);}
+#xrayNative #xrshade, #xrayNative #xrgl{transform:scaleX(-1); pointer-events:none;}
+#xrayNative #xrhud{pointer-events:none;}
+#xrayNative #xrintro{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           gap:14px; text-align:center; padding:24px;}
+#xrayNative #xrintro h2{margin:0; font-size:30px; letter-spacing:.04em; font-weight:800;}
+#xrayNative #xrintro p{margin:0; color:var(--dim); max-width:46ch;}
+#xrayNative button.big{font:inherit; font-weight:700; font-size:17px; color:#06121c; background:var(--accent);
+               border:0; border-radius:12px; padding:13px 22px; cursor:pointer;}
+#xrayNative button.big:disabled{opacity:.6; cursor:default;}
+#xrayNative aside{flex:0 0 330px; display:flex; flex-direction:column; gap:12px;}
+#xrayNative h1{margin:0; font-size:24px; letter-spacing:.03em;}
+#xrayNative .panel{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:13px 15px;}
+#xrayNative .panel h3{margin:0 0 9px; font-size:12px; font-weight:600; color:var(--dim); text-transform:uppercase; letter-spacing:.09em;}
+#xrayNative #xrstatus{font-weight:600; font-size:14px;}
+#xrayNative #xrstatus.ok{color:var(--ok);}
+#xrayNative #xrstatus.bad{color:var(--bad);}
+#xrayNative .chips{display:flex; flex-wrap:wrap; gap:7px;}
+#xrayNative .chips button, #xrayNative .seg button{font:inherit; font-size:13px; color:var(--fg); background:#0b0f18; border:1px solid var(--line);
+                  border-radius:9px; padding:7px 11px; cursor:pointer;}
+#xrayNative .chips button:hover, #xrayNative .seg button:hover{border-color:var(--accent);}
+#xrayNative .seg{display:flex; gap:7px;}
+#xrayNative .seg button{flex:1;}
+#xrayNative .seg button.on{background:var(--accent); color:#06121c; border-color:var(--accent); font-weight:700;}
+#xrayNative .checks{display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; margin-top:11px;}
+#xrayNative label.ck{display:flex; align-items:center; gap:8px; font-size:14px; cursor:pointer;}
+#xrayNative label.ck i{width:10px; height:10px; border-radius:50%; flex:none;}
+#xrayNative input[type=checkbox]{width:17px; height:17px; margin:0; accent-color:var(--accent);}
+#xrayNative .row{display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:14px; margin-top:11px;}
+#xrayNative .row:first-of-type{margin-top:0;}
+#xrayNative .row input[type=range]{flex:1; max-width:52%; accent-color:var(--accent);}
+#xrayNative .row label b{font-weight:500; color:var(--dim); font-size:12px; margin-left:4px; font-variant-numeric:tabular-nums;}
+#xrayNative select{font:inherit; font-size:14px; color:var(--fg); background:#0b0f18; border:1px solid var(--line);
+           border-radius:8px; padding:6px 8px; max-width:60%;}
+#xrayNative #xrdata{margin:11px 0 0; padding:9px 11px; background:#0b0f18; border:1px solid var(--line); border-radius:8px;
+          font:12px/1.5 ui-monospace,Menlo,Consolas,monospace; white-space:pre-wrap; font-variant-numeric:tabular-nums;}
+#xrayNative details summary{cursor:pointer; font-size:13px; color:var(--dim);}
+#xrayNative details[open] summary{margin-bottom:10px;}
+#xrayNative .small{font-size:12px; color:var(--dim); margin:0;}
+#xrayNative .linkbtn{font:inherit; font-size:12px; color:var(--accent); background:none; border:0; padding:0; cursor:pointer; margin-top:10px;}
+#xrayNative [hidden]{display:none !important;}
+#xrayNative .wrap{flex-direction:column; align-items:stretch;}
+#xrayNative aside{flex:none;}
+#xrayNative .stage{width:100%;}
+#xrayNative{position:relative;width:100%;height:100%;overflow:hidden;background:#05070c;color:#eef1f8;
+  font:13.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:0}
+#xrayNative .wrap{display:block;padding:0;gap:0;width:100%;height:100%}
+#xrayNative .stagecol{display:block;width:100%;height:100%}
+#xrayNative .stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;
+  background:radial-gradient(ellipse at 50% 40%,#131a2b,#05070c 75%)}
+#xrayNative aside{position:absolute;top:0;right:0;bottom:0;width:min(330px,88%);z-index:40;overflow:auto;
+  display:none;background:rgba(10,14,22,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-left:1px solid rgba(127,209,255,.28);padding:10px 10px 18px;box-shadow:-14px 0 34px rgba(0,0,0,.5)}
+#xrayNative aside.open{display:block}
+#xrayNative aside h1{display:none}
+#xrayNative #xrIntro h2{font-size:clamp(18px,4vw,26px);letter-spacing:.12em}
+#xrayNative #xrIntro p{font-size:12.5px;max-width:36ch}
+#xrayNative button.big{padding:11px 20px;font-size:13px}
+#xrayNative .panel{background:rgba(255,255,255,.04);border-radius:10px;padding:9px 10px;margin:8px 0}
+#xrayNative .row{display:flex;align-items:center;gap:8px;font-size:12px;margin:6px 0}
+#xrayNative .row label{flex:1;min-width:0}
+#xrayNative .row input[type=range]{flex:0 0 46%;width:46%}
+#xrayNative .checks{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:12px}
+#xrayNative .chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+#xrayNative .chips button,#xrayNative .seg button{font-size:11.5px;padding:5px 9px;border-radius:8px;
+  border:1px solid rgba(127,209,255,.3);background:rgba(127,209,255,.07);color:#cfe6ff;cursor:pointer}
+#xrayNative .chips button:hover,#xrayNative .seg button:hover{border-color:#7fd1ff}
+#xrayNative .seg{display:flex;gap:5px;margin:6px 0}
+#xrayNative h3{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#8bb4d8;margin:0 0 6px}
+#xrayNative #xrStatus{font-size:11.5px;color:#9fc4e0;line-height:1.4}
+#xrayNative #xrStatus.bad{color:#ff8fa0}
+
+
+
+/* ===== X-RAY MIRROR (port dari Air Strings Pro v3.4) ===== */
+#xrayPanel{z-index:8570}
+.dbtn.icono{width:32px;padding:0;justify-content:center;font-size:0;gap:0;flex:0 0 auto}
+#xrayPanel #xrayLoad{z-index:6}
+#xrayNative .xrDrawerHead{display:flex;align-items:center;gap:8px}
+#xrayNative .xrDrawerHead b{font-size:11px;letter-spacing:.16em;color:#9fe8ff}
+#xrayNative .xrDrawerHead button{margin-left:auto;width:26px;height:26px;border-radius:7px;
+  border:1px solid rgba(127,209,255,.35);background:rgba(127,209,255,.1);color:#cfe6ff;font-size:12px;cursor:pointer}
+#xrayNative .xrDrawerBtn{display:block;width:100%;margin:0 0 10px;padding:9px 12px;border-radius:9px;cursor:pointer;
+  font:inherit;font-size:11.5px;letter-spacing:.06em;color:#cfe6ff;background:rgba(127,209,255,.1);
+  border:1px solid rgba(127,209,255,.3)}
+#xrayNative .xrDrawerBtn:hover{background:rgba(127,209,255,.2);border-color:#7fd1ff}
+
+/* modal pengaturan panel X-Ray (memakai kelas host .ov/.card) */
+#ovXray{position:fixed;inset:0;z-index:97000;display:none;align-items:center;justify-content:center;padding:14px;
+  background:rgba(2,6,14,.74);backdrop-filter:blur(6px)}
+#ovXray.open{display:flex;animation:ahIn .18s ease-out}
+#ovXray .card{width:min(520px,95vw);max-height:88vh;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;
+  background:linear-gradient(180deg,rgba(var(--panel2-rgb),.98),rgba(var(--panel-rgb),.99));
+  border:1px solid var(--line2);box-shadow:0 26px 70px rgba(0,0,0,.62)}
+#ovXray header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.12),transparent)}
+#ovXray header h3{margin:0;font-size:12px;letter-spacing:.1em;color:var(--ink);font-weight:700}
+#ovXray header h3 small{display:block;font-size:8.5px;letter-spacing:.2em;color:var(--dim);font-weight:600}
+#ovXray header .x{margin-left:auto;width:27px;height:27px;border-radius:7px;border:1px solid var(--line);
+  background:rgba(var(--g-rgb),.08);color:var(--ink);font-size:13px;cursor:pointer}
+#ovXray header .x:hover{background:rgba(var(--g-rgb),.2);border-color:var(--line2)}
+#ovXray .body{overflow:auto;padding:11px;display:flex;flex-direction:column;gap:9px}
+#ovXray .grp{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(var(--g-rgb),.05)}
+#ovXray .grp h4{margin:0 0 7px;font-size:9px;letter-spacing:.2em;color:var(--g);font-weight:700}
+#ovXray .row{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:11px;color:var(--ink)}
+#ovXray .row label{flex:0 0 auto;color:var(--dim)}
+#ovXray .row input[type=range]{flex:1;min-width:56px;accent-color:var(--g)}
+#ovXray .row output{font-size:10px;color:var(--g);min-width:46px;text-align:right;font-variant-numeric:tabular-nums}
+#ovXray .mini{font:inherit;font-size:10px;letter-spacing:.08em;padding:6px 10px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(var(--g-rgb),.1);color:var(--ink)}
+#ovXray .mini:hover{background:rgba(var(--g-rgb),.22);border-color:var(--g)}
+#ovXray p{color:var(--dim)}
+
 </style>
 </head>
 <body>
@@ -646,6 +820,9 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
       <button class="dbtn" id="dSS" title="Screensaver 3D Bumi + motivasi, kata bijak, doa (S)">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/></svg>
         SCREENSAVER
+      </button>
+      <button class="dbtn icono" id="dkXray" title="X-Ray Mirror: kamera tembus pandang (klik untuk on/off)" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M6.4 8.6h11.2M6.4 15.4h11.2"/></svg>
       </button>
       <button class="dbtn hot" id="dApps" title="My Aplikasi (A)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
@@ -738,6 +915,7 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
           <div class="hcard"><h4>HACKER AI</h4><p>Tombol <b>HACKER AI</b> atau tekan <span class="kbd">C</span> membuka chatbot pintar: ringkasan, detail teknis, visual, saran, kesimpulan, dan tautan sumber Wikipedia, Google, serta AI lain. Bisa juga memerintah: "tema amber", "matikan bumi", "buka my aplikasi".</p></div>
           <div class="hcard"><h4>ANTI HACKER</h4><p>Pelindungan otomatis: <span class="kbd">Ctrl</span>+<span class="kbd">U</span>, <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">I/J/C</span>, <span class="kbd">F12</span>, <span class="kbd">Ctrl</span>+<span class="kbd">S</span>, <span class="kbd">Ctrl</span>+<span class="kbd">P</span>, dan klik kanan langsung diblokir dengan animasi peringatan. Tombol <b>ANTI HACKER</b> memutar demo; perintah konsol yang mengandung kata <b>hack</b> juga diblokir.</p></div>
           <div class="hcard"><h4>SCREENSAVER 3D BUMI</h4><p>Tombol ikon <b>SCREENSAVER</b> atau <span class="kbd">S</span> membuka layar penuh: Bumi 3D berputar, jam, tanggal Masehi dan Hijriyah, serta 30 kutipan bergilir (motivasi, kata bijak, doa). <span class="kbd">←</span> <span class="kbd">→</span> pindah kutipan, <span class="kbd">Esc</span> menutup.</p></div>
+          <div class="hcard"><h4>X-RAY MIRROR</h4><p>Tombol ikon X-Ray di dock menyalakan panel kamera tembus pandang: tengkorak, otak, otot, dan tulang tangan mengikuti gerakan Anda. Tombol kamera di kepala panel menyalakan atau mematikan kamera, tombol <b>gear</b> membuka menu pengaturan, dan tab <b>MENU</b> di tepi kanan menampilkannya lagi setelah disembunyikan. Panel bisa digeser dari judulnya dan diubah ukurannya dari sudut kanan bawah.</p></div>
           <div class="hcard"><h4>JAM &amp; KALENDER HIJRIYAH</h4><p>Kepala layar menampilkan jam bergradien dengan denyut tiap detik, plus dua baris tanggal: <b>M</b> Masehi dan <b>H</b> Hijriyah (Umm al-Qura).</p></div>
           <div class="hcard"><h4>ALARM BREACH</h4><p>Tombol <b>TRIGGER BREACH ALARM</b> memicu alarm merah layar penuh. Tutup dengan klik atau <span class="kbd">Esc</span>.</p></div>
         </div>
@@ -776,7 +954,7 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =========================================================
-   HACKER SCREEN HUD PRO v1.2
+   HACKER SCREEN HUD PRO v1.3
    Bumi 3D realistis + wireframe, jendela HUD, My Aplikasi,
    Color Theme 5 palet, chatbot Hacker AI bersumber
    ========================================================= */
@@ -3079,6 +3257,1070 @@ if(typeof aiAsk === 'function'){
     return _aiAskV12(q);
   };
 }
+
+</script>
+
+  <!-- X-RAY MIRROR -->
+<div id="xrayPanel" aria-hidden="true">
+    <div id="xrayHead">
+      <span class="xrDot"></span><b>X-RAY MIRROR</b>
+      <span id="xrayCamPill" class="xrPill">KAMERA MATI</span><span class="xrSp"></span>
+      <button id="xrayCam" class="xrCam" title="Aktifkan kamera X-Ray" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h7A2.5 2.5 0 0 1 15 8.5v7A2.5 2.5 0 0 1 12.5 18h-7A2.5 2.5 0 0 1 3 15.5z"/><path d="M15 10.5l5-3v9l-5-3z"/><path class="xrCamOff" d="M3 3l18 18"/></svg></button>
+      <button id="xrayGear" title="Menu pengaturan X-Ray">&#9881;</button>
+      <button id="xrayFull" title="Perbesar / normal">&#9974;</button>
+      <button id="xrayClose" title="Matikan X-Ray">&#10005;</button>
+    </div>
+    <button id="xrayMenuTab" title="Tampilkan menu pengaturan X-Ray"><span>&#9881;</span>MENU</button>
+    <div id="xrayLoad">Memuat mesin X-Ray…</div>
+    <div id="xrayNative">
+<div class="wrap">
+  <div class="stagecol">
+    <div class="stage" id="xrstage">
+      <video id="xrvideo" playsinline muted autoplay></video>
+      <canvas id="xrshade"></canvas>
+      <canvas id="xrgl"></canvas>
+      <canvas id="xrhud"></canvas>
+      <div id="xrintro">
+        <h2>X-RAY MIRROR</h2>
+        <p>Lihat tengkorak, otak, dan otot di dalam kepala Anda sendiri, dilacak langsung lewat kamera. Angkat tangan untuk melihat tulangnya.</p>
+        <button class="big" id="xrstart">Mulai kamera</button>
+      </div>
+    </div>
+  </div>
+
+  <aside>
+    <h1>X-Ray Mirror</h1>
+    <div class="panel"><div id="xrstatus">Tekan Mulai kamera, lalu izinkan akses kamera.</div></div>
+
+    <div class="panel">
+      <h3>Lapisan</h3>
+      <div class="chips">
+        <button data-preset="skull">Tengkorak</button>
+        <button data-preset="brain">Otak</button>
+        <button data-preset="muscles">Otot</button>
+        <button data-preset="all">Semua</button>
+      </div>
+      <div class="checks">
+        <label class="ck"><input type="checkbox" id="xrL_skull"><i style="background:#bfe3ff"></i>Tengkorak</label>
+        <label class="ck"><input type="checkbox" id="xrL_brain"><i style="background:#ff9fc0"></i>Otak</label>
+        <label class="ck"><input type="checkbox" id="xrL_muscles"><i style="background:#ff6b5e"></i>Otot</label>
+        <label class="ck"><input type="checkbox" id="xrL_eyes"><i style="background:#fff3a8"></i>Mata</label>
+        <label class="ck"><input type="checkbox" id="xrL_outline"><i style="background:#6fb6ff"></i>Garis kepala</label>
+        <label class="ck"><input type="checkbox" id="xrL_hands"><i style="background:#d9f0ff"></i>Tulang tangan</label>
+      </div>
+      <div class="row" style="margin-top:13px;border-top:1px solid var(--line);padding-top:11px">
+        <label class="ck" style="font-weight:600"><input type="checkbox" id="xrlabels">Tampilkan label</label>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Tampilan</h3>
+      <div class="seg" id="xrstyle">
+        <button data-style="xray">X-ray</button>
+        <button data-style="solid">Pejal</button>
+      </div>
+      <div class="row"><label for="xrbright">Kecerahan</label><input id="xrbright" type="range" min="0.3" max="2.2" step="0.01"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Realitas campuran</h3>
+      <div class="row"><label for="xrreal">Tubuh asli terlihat</label><input id="xrreal" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row"><label for="xrfeather">Edge feather <b id="xrfeatherv"></b></label><input id="xrfeather" type="range" min="0" max="1" step="0.01"></div>
+      <div class="row">
+        <label for="xrreveal">Penampakan</label>
+        <select id="xrreveal">
+          <option value="whole">Seluruh kepala</option>
+          <option value="left">Hanya separuh kiri</option>
+          <option value="right">Hanya separuh kanan</option>
+          <option value="top">Hanya atas kepala</option>
+          <option value="bottom">Hanya wajah bawah</option>
+          <option value="lens">Lensa X-ray (mengikuti ujung jari)</option>
+        </select>
+      </div>
+      <div class="row" id="xrcutrow"><label for="xrcut" id="xrcutlabel">Posisi potong</label><input id="xrcut" type="range" min="0" max="1" step="0.005"></div>
+    </div>
+
+    <div class="panel">
+      <label class="ck"><input type="checkbox" id="xrshowdata">Tampilkan data pelacakan</label>
+      <pre id="xrdata" hidden></pre>
+    </div>
+
+    <div class="panel">
+      <h3>Sesuaikan ke kepala</h3>
+      <div class="row"><label for="xrfs">Overall size <b id="xrfsv"></b></label><input id="xrfs" type="range" min="0.7" max="1.4" step="0.005"></div>
+      <div class="row"><label for="xrfw">Width <b id="xrfwv"></b></label><input id="xrfw" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="xrfh">Height <b id="xrfhv"></b></label><input id="xrfh" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="xrfd">Depth <b id="xrfdv"></b></label><input id="xrfd" type="range" min="0.8" max="1.25" step="0.005"></div>
+      <div class="row"><label for="xrfx">Left / right <b id="xrfxv"></b></label><input id="xrfx" type="range" min="-3" max="3" step="0.1"></div>
+      <div class="row"><label for="xrfy">Up / down <b id="xrfyv"></b></label><input id="xrfy" type="range" min="-4" max="4" step="0.1"></div>
+      <div class="row"><label for="xrfz">Forward / back <b id="xrfzv"></b></label><input id="xrfz" type="range" min="-4" max="4" step="0.1"></div>
+      <button class="linkbtn" id="xrfitreset" type="button">Reset ukuran</button>
+      <p class="small" style="margin-top:8px">Tip: pick the Solid look and set "Real me showing through" to about half, then line the skull up with your face.</p>
+    </div>
+
+    <p class="small">The anatomy is a real 3D dataset of one adult, scaled and pinned to your head. It shows where structures typically sit, not a scan of you, and it is not a medical tool. Video is processed on this computer and never uploaded.</p>
+    <p class="small">Anatomy models: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan. Models were simplified and re-aligned.</p>
+  </aside>
+</div>
+    </div>
+    <script id="xrMeshMeta" type="application/json">{"labels":[{"t":"Frontal bone","layer":"skull","jaw":0,"pts":[[0.13,8.05,4.35]]},{"t":"Parietal bone","layer":"skull","jaw":0,"pts":[[5.63,10.85,-10.69],[-5.47,11.12,-10.66]]},{"t":"Temporal bone","layer":"skull","jaw":0,"pts":[[6.38,-0.13,-6.21],[-6.6,0.03,-6.1]]},{"t":"Occipital bone","layer":"skull","jaw":0,"pts":[[0.14,3.45,-15.35]]},{"t":"Nasal bone","layer":"skull","jaw":0,"pts":[[0.04,2.18,5.59]]},{"t":"Zygomatic bone (cheekbone)","layer":"skull","jaw":0,"pts":[[4.93,0.15,2.29],[-5.08,0.39,2.32]]},{"t":"Maxilla (upper jaw)","layer":"skull","jaw":0,"pts":[[4.22,-0.84,2.54],[-4.33,-0.71,2.66]]},{"t":"Teeth","layer":"skull","jaw":0,"pts":[[0.4,-2.32,4.68]]},{"t":"Mandible (lower jaw)","layer":"skull","jaw":1,"pts":[[-0.12,-7.4,4.22]]},{"t":"Eyeball","layer":"eyes","jaw":0,"pts":[[2.93,2.86,3.75],[-2.87,2.84,3.83]]},{"t":"Frontal lobe","layer":"brain","jaw":0,"pts":[[2.42,12.69,-2.63],[-2.33,12.71,-2.53]]},{"t":"Parietal lobe","layer":"brain","jaw":0,"pts":[[3.41,10.88,-11.74],[-3.34,11.02,-11.69]]},{"t":"Temporal lobe","layer":"brain","jaw":0,"pts":[[7.19,5.91,-7.62],[-7.22,6.0,-7.49]]},{"t":"Occipital lobe","layer":"brain","jaw":0,"pts":[[2.05,4.5,-14.64],[-2.11,4.65,-14.67]]},{"t":"Cerebellum","layer":"brain","jaw":0,"pts":[[0.6,0.53,-12.15]]},{"t":"Pons (brainstem)","layer":"brain","jaw":0,"pts":[[0.37,1.98,-3.98]]},{"t":"Medulla oblongata","layer":"brain","jaw":0,"pts":[[0.15,-0.13,-5.05]]},{"t":"Frontalis","layer":"muscles","jaw":0,"pts":[[2.96,9.03,3.77],[-3.2,8.84,3.79]]},{"t":"Temporalis","layer":"muscles","jaw":0,"pts":[[7.21,6.5,-2.2],[-7.18,6.61,-2.04]]},{"t":"Orbicularis oculi","layer":"muscles","jaw":0,"pts":[[3.55,3.05,3.93],[-3.56,3.15,3.97]]},{"t":"Nasalis","layer":"muscles","jaw":0,"pts":[[0.76,1.35,5.84],[-0.83,1.38,5.78]]},{"t":"Zygomaticus major","layer":"muscles","jaw":0,"pts":[[3.79,-2.44,2.51],[-3.99,-2.12,2.58]]},{"t":"Masseter","layer":"muscles","jaw":0,"pts":[[4.77,-3.52,-1.16],[-5.02,-3.45,-1.03]]},{"t":"Orbicularis oris","layer":"muscles","jaw":0,"pts":[[-0.13,-5.21,5.28]]},{"t":"Depressor anguli oris","layer":"muscles","jaw":0,"pts":[[2.3,-6.84,3.02],[-2.54,-6.82,3.06]]},{"t":"Mentalis","layer":"muscles","jaw":0,"pts":[[0.32,-7.32,4.33]]}],"meshes":[{"name":"eyes","nv":1254,"ni":7500,"min":[-4.76334,0.62965,0.30675],"size":[9.47643,3.45766,3.65389],"offV":0,"offI":7524},{"name":"cerebrum","nv":35147,"ni":210000,"min":[-7.32884,-0.86487,-14.84434],"size":[14.57788,14.45369,18.48818],"offV":22524,"offI":233406},{"name":"hindbrain","nv":7935,"ni":48000,"min":[-5.59772,-3.60263,-12.35683],"size":[10.98145,8.56924,8.83706],"offV":653406,"offI":701016},{"name":"muscles","nv":18249,"ni":108000,"min":[-8.53622,-7.44273,-15.80511],"size":[17.01531,21.85613,21.8896],"offV":797016,"offI":906510},{"name":"cranium","nv":29041,"ni":174000,"min":[-7.88628,-6.31993,-15.58531],"size":[15.71378,20.47834,21.6928],"offV":1122510,"offI":1296756},{"name":"jaw","nv":7030,"ni":42000,"min":[-5.57383,-7.58392,-4.30182],"size":[10.96519,8.48303,9.39369],"offV":1644756,"offI":1686936},{"name":"skin","nv":7039,"ni":41997,"min":[-10.80432,-12.58601,-16.04237],"size":[21.01798,27.13753,23.99497],"offV":1770936,"offI":1813170},{"name":"hand_b_10_11","nv":252,"ni":1500,"min":[-0.04814,-0.21446,-0.15287],"size":[1.06997,0.44246,0.3697],"offV":1897164,"offI":1898676},{"name":"hand_b_11_12","nv":227,"ni":1350,"min":[-0.02603,-0.27909,-0.17109],"size":[1.03968,0.53336,0.37797],"offV":1901676,"offI":1903038},{"name":"hand_b_13_14","nv":302,"ni":1800,"min":[-0.00089,-0.15577,-0.14316],"size":[1.01187,0.32927,0.28317],"offV":1905738,"offI":1907550},{"name":"hand_b_14_15","nv":252,"ni":1500,"min":[-0.03389,-0.17127,-0.13024],"size":[1.05481,0.4227,0.34346],"offV":1911150,"offI":1912662},{"name":"hand_b_15_16","nv":227,"ni":1350,"min":[-0.02581,-0.18058,-0.1152],"size":[1.03946,0.54145,0.36292],"offV":1915662,"offI":1917024},{"name":"hand_b_17_18","nv":302,"ni":1800,"min":[-0.00896,-0.21682,-0.1521],"size":[1.02553,0.41408,0.29188],"offV":1919724,"offI":1921536},{"name":"hand_b_18_19","nv":252,"ni":1500,"min":[-0.03655,-0.22737,-0.14118],"size":[1.06255,0.48686,0.37812],"offV":1925136,"offI":1926648},{"name":"hand_b_19_20","nv":229,"ni":1350,"min":[-0.05012,-0.30381,-0.12629],"size":[1.08485,0.54557,0.31962],"offV":1929648,"offI":1931022},{"name":"hand_b_1_2","nv":352,"ni":2100,"min":[-0.01899,-0.16574,-0.18275],"size":[1.04498,0.38453,0.38832],"offV":1933722,"offI":1935834},{"name":"hand_b_2_3","nv":302,"ni":1800,"min":[-0.02877,-0.20091,-0.31536],"size":[1.08572,0.43863,0.49883],"offV":1940034,"offI":1941846},{"name":"hand_b_3_4","nv":251,"ni":1500,"min":[-0.05513,-0.21006,-0.28024],"size":[1.07646,0.39298,0.56316],"offV":1945446,"offI":1946952},{"name":"hand_b_5_6","nv":302,"ni":1800,"min":[-0.01889,-0.18973,-0.13943],"size":[1.04026,0.41403,0.32194],"offV":1949952,"offI":1951764},{"name":"hand_b_6_7","nv":252,"ni":1500,"min":[-0.05728,-0.23945,-0.18893],"size":[1.09549,0.47103,0.44262],"offV":1955364,"offI":1956876},{"name":"hand_b_7_8","nv":227,"ni":1350,"min":[-0.04338,-0.22439,-0.20641],"size":[1.05255,0.48264,0.37806],"offV":1959876,"offI":1961238},{"name":"hand_b_9_10","nv":302,"ni":1800,"min":[-0.01526,-0.1629,-0.11915],"size":[1.03104,0.36391,0.2888],"offV":1963938,"offI":1965750},{"name":"hand_palm","nv":3522,"ni":21000,"min":[-0.24803,-0.56149,-0.14988],"size":[1.29643,1.62833,0.3469],"offV":1969350,"offI":1990482}],"jawPivot":[0.0,0.8408003349546529,-3.800182937390197],"demoHand":[[-248.6,-116.19,811.79],[-278.75,-121.72,803.68],[-305.81,-145.71,775.22],[-314.44,-157.55,749.44],[-323.17,-167.71,730.49],[-288.95,-133.61,731.3],[-299.21,-149.93,697.44],[-306.37,-168.0,683.89],[-308.75,-182.73,673.18],[-267.93,-134.47,732.4],[-272.89,-156.64,695.03],[-276.21,-176.1,674.12],[-278.41,-191.1,664.84],[-247.81,-135.59,737.37],[-249.81,-154.79,700.59],[-251.36,-175.56,680.8],[-250.7,-190.4,676.3],[-230.44,-137.97,744.3],[-226.64,-153.35,714.51],[-223.07,-166.19,698.03],[-222.17,-177.45,687.47]],"fit":{"33":[-4.446,2.664,3.173],"263":[4.446,2.664,3.173],"133":[-1.856,2.585,3.758],"362":[1.856,2.585,3.758],"1":[0.0,-1.127,7.476],"2":[0.0,-2.089,6.058],"168":[0.0,3.271,5.236],"10":[0.0,8.262,4.482],"152":[0.0,-9.403,4.264],"234":[-7.664,0.673,-2.436],"454":[7.664,0.673,-2.436],"61":[-2.456,-4.343,4.284],"291":[2.456,-4.343,4.284]}}</script>
+    <script id="xrayModSrc" type="text/plain">
+const $ = id => document.getElementById(id);
+const statusEl = $("xrstatus"), video = $("xrvideo"), stage = $("xrstage");
+function setStatus(text, cls) { statusEl.textContent = text; statusEl.className = cls || ""; }
+const DEMO = location.hash === "#demo";            // built-in test scene, no camera needed
+const THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
+const MODELS = "https://storage.googleapis.com/mediapipe-models/";
+const FACE_MODEL = MODELS + "face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+const HAND_MODEL = MODELS + "hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
+const META = JSON.parse($("xrMeshMeta").textContent);
+
+// ------------------------------ settings ------------------------------
+const DEFAULTS = { skull: true, brain: false, muscles: false, eyes: true, outline: true, hands: true,
+                   style: "xray", bright: 1, real: 0.12, feather: 0.2, reveal: "whole", cut: 0.5, showdata: false,
+                   fs: 1, fw: 1, fh: 1, fd: 1, fx: 0, fy: 0, fz: 0, labels: false };
+let S = Object.assign({}, DEFAULTS);
+try { Object.assign(S, JSON.parse(localStorage.getItem("xr_settings") || "{}")); } catch (e) {}
+function save() { try { localStorage.setItem("xr_settings", JSON.stringify(S)); } catch (e) {} }
+const LAYERS = ["skull", "brain", "muscles", "eyes", "outline", "hands"];
+const SLIDERS = ["bright", "real", "feather", "cut", "fs", "fw", "fh", "fd", "fx", "fy", "fz"];
+
+function syncUI() {
+  for (const k of LAYERS) $("xrL_" + k).checked = S[k];
+  for (const b of $("xrstyle").children) b.classList.toggle("on", b.dataset.style === S.style);
+  for (const k of SLIDERS) $("xr" + k).value = S[k];
+  for (const k of ["fs", "fw", "fh", "fd"]) $("xr" + k + "v").textContent = Math.round(S[k] * 100) + "%";
+  for (const k of ["fx", "fy", "fz"]) $("xr" + k + "v").textContent = (S[k] > 0 ? "+" : "") + S[k].toFixed(1) + " cm";
+  $("xrfeatherv").textContent = Math.round(S.feather * 100) + "%";
+  $("xrlabels").checked = S.labels;
+  $("xrreveal").value = S.reveal; $("xrshowdata").checked = S.showdata; $("xrdata").hidden = !S.showdata;
+  $("xrcutrow").hidden = S.reveal === "whole";
+  $("xrcutlabel").textContent = S.reveal === "lens" ? "Lens size" : "Posisi potong";
+}
+for (const k of LAYERS) $("xrL_" + k).onchange = e => { S[k] = e.target.checked; save(); };
+for (const b of $("xrstyle").children) b.onclick = () => { S.style = b.dataset.style; save(); syncUI(); applyStyle(); };
+for (const k of SLIDERS) $("xr" + k).oninput = e => { S[k] = parseFloat(e.target.value); save(); syncUI(); };
+$("xrlabels").onchange = e => { S.labels = e.target.checked; save(); };
+$("xrreveal").onchange = e => { S.reveal = e.target.value; S.cut = 0.5; save(); syncUI(); };
+$("xrshowdata").onchange = e => { S.showdata = e.target.checked; save(); syncUI(); };
+$("xrfitreset").onclick = () => { S.fs = S.fw = S.fh = S.fd = 1; S.fx = S.fy = S.fz = 0; save(); syncUI(); };
+for (const b of document.querySelectorAll("#xrayNative [data-preset]")) b.onclick = () => {
+  const p = b.dataset.preset;
+  S.skull = p === "skull" || p === "all"; S.brain = p === "brain" || p === "all";
+  S.muscles = p === "muscles" || p === "all"; S.eyes = p !== "brain"; S.outline = true;
+  save(); syncUI();
+};
+syncUI();
+
+// ------------------------------ 3D scene ------------------------------
+let THREE, renderer, headScene, handScene, cam, ortho, headGroup, jawPivot, baseProj;
+let W = 640, H = 480;
+const meshes = {};                 // name -> { mesh, layer, xray color, solid color }
+const handRigs = [];               // two hands, each: { group, palm, bones[] }
+const BONES = [[1,2],[2,3],[3,4],[5,6],[6,7],[7,8],[9,10],[10,11],[11,12],[13,14],[14,15],[15,16],[17,18],[18,19],[19,20]];
+
+const VERT = `
+uniform mat4 uToHead; uniform float uOrtho;
+varying vec3 vN; varying vec3 vV; varying vec3 vL;
+void main() {
+  vL = (uToHead * vec4(position, 1.0)).xyz;
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vN = normalize(normalMatrix * normal);
+  vV = uOrtho > 0.5 ? vec3(0.0, 0.0, 1.0) : normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}`;
+const FRAG = `
+uniform vec3 uColor; uniform vec3 uSolidColor;
+uniform float uOpacity, uGain, uMode, uClipOn, uFade, uFeather, uCutSoft; uniform vec4 uClip;
+varying vec3 vN; varying vec3 vV; varying vec3 vL;
+void main() {
+  float soft = 1.0;                                    // edge feather: 1 = fully drawn, 0 = faded out
+  if (uClipOn > 0.5) {
+    float dcut = dot(uClip.xyz, vL) - uClip.w;         // distance (cm) inside the cut
+    if (dcut < 0.0) discard;
+    if (uCutSoft > 0.001) soft *= smoothstep(0.0, uCutSoft, dcut);
+  }
+  vec3 n = normalize(vN);
+  float ndv = abs(dot(n, normalize(vV)));
+  if (uFeather > 0.001) soft *= smoothstep(0.0, uFeather, ndv);   // surfaces turning away at the outline fade out
+  float fade = uFade > 0.5 ? smoothstep(-12.4, -9.2, vL.y) : 1.0;   // the neck fades out instead of ending in a hard edge
+  if (uMode > 1.5) {                                   // flat veil that hides the real face
+    gl_FragColor = vec4(uColor, uOpacity * fade * soft);
+  } else if (uMode > 0.5) {                            // solid, lit
+    vec3 fn = gl_FrontFacing ? n : -n;
+    float d = max(dot(fn, normalize(vec3(0.35, 0.55, 0.76))), 0.0);
+    float rim = pow(1.0 - ndv, 2.5);
+    gl_FragColor = vec4(uSolidColor * (0.28 + 0.78 * d) * uGain + vec3(0.25) * rim, uOpacity * soft);
+  } else {                                             // x-ray: edges glow, flat areas stay see-through
+    float rim = pow(1.0 - ndv, 2.1);
+    float a = clamp((0.035 + 0.95 * rim) * uGain * uOpacity * fade, 0.0, 1.0);
+    gl_FragColor = vec4(uColor, a * soft);
+  }
+}`;
+
+function makeMat(xray, solid, mode) {
+  return new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: new THREE.Color(xray) }, uSolidColor: { value: new THREE.Color(solid) },
+                uOpacity: { value: 1 }, uGain: { value: 1 }, uMode: { value: mode || 0 }, uOrtho: { value: 0 }, uFade: { value: 0 }, uFeather: { value: 0 }, uCutSoft: { value: 0 },
+                uClipOn: { value: 0 }, uClip: { value: new THREE.Vector4(1, 0, 0, 0) }, uToHead: { value: new THREE.Matrix4() } },
+    vertexShader: VERT, fragmentShader: FRAG, side: THREE.DoubleSide, transparent: true,
+    depthTest: false, depthWrite: false, blending: mode === 2 ? THREE.NormalBlending : THREE.AdditiveBlending
+  });
+}
+
+function decodeMeshes() {
+  const bin = atob($("xrMeshData").textContent.trim());
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const out = {};
+  for (const m of META.meshes) {
+    const q = new Uint16Array(u8.buffer, m.offV, m.nv * 3), pos = new Float32Array(m.nv * 3);
+    for (let i = 0; i < q.length; i++) pos[i] = m.min[i % 3] + q[i] / 65535 * m.size[i % 3];
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(new Uint16Array(u8.buffer, m.offI, m.ni).slice(), 1));
+    geo.computeVertexNormals();
+    out[m.name] = geo;
+  }
+  return out;
+}
+
+function buildScene() {
+  renderer = new THREE.WebGLRenderer({ canvas: $("xrgl"), alpha: true, antialias: true });
+  renderer.setClearColor(0x000000, 0);
+  renderer.autoClear = false;
+  headScene = new THREE.Scene(); handScene = new THREE.Scene();
+  // MediaPipe places the face for a camera with a 63 degree vertical field of view.
+  cam = new THREE.PerspectiveCamera(63, W / H, 1, 10000);
+  ortho = new THREE.OrthographicCamera(0, W, H, 0, -5000, 5000);
+  const geos = decodeMeshes();
+
+  headGroup = new THREE.Group(); headGroup.matrixAutoUpdate = false; headGroup.visible = false;
+  headScene.add(headGroup);
+  jawPivot = new THREE.Group(); jawPivot.position.fromArray(META.jawPivot); headGroup.add(jawPivot);
+  const add = (name, geo, layer, xray, solid, order, parent, mode) => {
+    const mesh = new THREE.Mesh(geo, makeMat(xray, solid, mode));
+    mesh.renderOrder = order; mesh.frustumCulled = false;
+    (parent || headGroup).add(mesh);
+    meshes[name] = { mesh, layer, fixedMode: mode };
+    return mesh;
+  };
+  add("veil", geos.skin, "veil", 0x04070d, 0x04070d, -10, null, 2).material.uniforms.uFade.value = 1;
+  add("outline", geos.skin, "outline", 0x6fb6ff, 0x6fb6ff, 1, null, 0).material.uniforms.uFade.value = 1;
+  add("muscles", geos.muscles, "muscles", 0xff6b5e, 0xb5453c, 2);
+  add("cranium", geos.cranium, "skull", 0xbfe3ff, 0xe9e2cf, 3);
+  const jaw = add("jaw", geos.jaw, "skull", 0xbfe3ff, 0xe9e2cf, 3, jawPivot);
+  jaw.position.fromArray(META.jawPivot).multiplyScalar(-1);
+  add("eyes", geos.eyes, "eyes", 0xfff3a8, 0xf4f4ee, 4);
+  add("cerebrum", geos.cerebrum, "brain", 0xff9fc0, 0xe2a39d, 5);
+  add("hindbrain", geos.hindbrain, "brain", 0xffc37a, 0xd6ad84, 5);
+
+  for (let h = 0; h < 2; h++) {
+    const group = new THREE.Group(); group.visible = false; handScene.add(group);
+    const mk = geo => { const m = new THREE.Mesh(geo, makeMat(0xd9f0ff, 0xe9e2cf)); m.material.uniforms.uOrtho.value = 1;
+                        m.matrixAutoUpdate = false; m.frustumCulled = false; group.add(m); return m; };
+    handRigs.push({ group, palm: mk(geos.hand_palm), bones: BONES.map(([a, b]) => mk(geos["hand_b_" + a + "_" + b])),
+                    pts: null, seen: 0 });
+  }
+  applyStyle(); resize();
+}
+
+function eachMat(fn) {
+  for (const k in meshes) fn(meshes[k].mesh.material, meshes[k]);
+  for (const r of handRigs) { fn(r.palm.material, { layer: "hands" }); for (const b of r.bones) fn(b.material, { layer: "hands" }); }
+}
+function applyStyle() {
+  if (!renderer) return;
+  const solid = S.style === "solid";
+  eachMat((m, info) => {
+    if (info.fixedMode !== undefined) return;            // veil and outline keep their own look
+    m.uniforms.uMode.value = solid ? 1 : 0;
+    m.blending = solid ? THREE.NormalBlending : THREE.AdditiveBlending;
+    m.depthTest = solid; m.depthWrite = solid; m.needsUpdate = true;
+  });
+}
+
+function resize() {
+  const r = stage.getBoundingClientRect();
+  W = Math.max(2, Math.round(r.width)); H = Math.max(2, Math.round(r.height));
+  if (renderer) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix(); baseProj = cam.projectionMatrix.clone();
+    ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
+  }
+  for (const id of ["shade", "hud"]) { const c = $("xr" + id); c.width = W; c.height = H; }
+}
+new ResizeObserver(resize).observe(stage);
+
+// ------------------------------ head tracking ------------------------------
+const head = { found: false, pos: null, quat: null, scl: null, fitS: 1, fitX: 0, fitY: 0, jaw: 0, lms: null };
+let tmpM, tmpP, tmpQ, tmpS, tmpV, fitM, corr;
+function initMath() {
+  tmpM = new THREE.Matrix4(); tmpP = new THREE.Vector3(); tmpQ = new THREE.Quaternion(); tmpS = new THREE.Vector3();
+  tmpV = new THREE.Vector3(); fitM = new THREE.Matrix4(); corr = new THREE.Matrix4(); jawM = new THREE.Matrix4();
+  head.pos = new THREE.Vector3(); head.quat = new THREE.Quaternion(); head.scl = new THREE.Vector3(1, 1, 1);
+}
+const FIT_IDS = Object.keys(META.fit).map(Number);
+
+function updateHead(matrixData, lms, jawOpen) {
+  tmpM.fromArray(matrixData);
+  const e = tmpM.elements;                               // accept either memory layout
+  if (Math.abs(e[12]) + Math.abs(e[13]) + Math.abs(e[14]) < 1e-6 && Math.abs(e[3]) + Math.abs(e[7]) + Math.abs(e[11]) > 1e-3) tmpM.transpose();
+  tmpM.decompose(tmpP, tmpQ, tmpS);
+  if (!head.found) { head.pos.copy(tmpP); head.quat.copy(tmpQ); head.scl.copy(tmpS); head.fitS = 1; head.fitX = head.fitY = 0; }
+  else { head.pos.lerp(tmpP, 0.6); head.quat.slerp(tmpQ, 0.55); head.scl.lerp(tmpS, 0.5); }
+  head.found = true; head.lms = lms;
+  head.jaw += (jawOpen - head.jaw) * 0.6;
+  tmpM.compose(head.pos, head.quat, head.scl);           // smoothed pose
+
+  // Pin the model to the face on screen: compare where key face points land with where the tracker saw them.
+  let pmx = 0, pmy = 0, qmx = 0, qmy = 0; const P = [], Q = [];
+  for (const id of FIT_IDS) {
+    tmpV.fromArray(META.fit[id]).applyMatrix4(tmpM).applyMatrix4(baseProj);
+    const q = lms[id]; if (!q) continue;
+    P.push([tmpV.x, tmpV.y]); Q.push([q.x * 2 - 1, 1 - q.y * 2]);
+  }
+  for (let i = 0; i < P.length; i++) { pmx += P[i][0]; pmy += P[i][1]; qmx += Q[i][0]; qmy += Q[i][1]; }
+  pmx /= P.length; pmy /= P.length; qmx /= P.length; qmy /= P.length;
+  let num = 0, den = 0;
+  for (let i = 0; i < P.length; i++) {
+    const ax = P[i][0] - pmx, ay = P[i][1] - pmy;
+    num += ax * (Q[i][0] - qmx) + ay * (Q[i][1] - qmy); den += ax * ax + ay * ay;
+  }
+  const s = Math.max(0.6, Math.min(1.6, den > 1e-9 ? num / den : 1));
+  head.fitS += (s - head.fitS) * 0.5;
+  head.fitX += (qmx - head.fitS * pmx - head.fitX) * 0.7;
+  head.fitY += (qmy - head.fitS * pmy - head.fitY) * 0.7;
+  corr.set(head.fitS, 0, 0, head.fitX,  0, head.fitS, 0, head.fitY,  0, 0, 1, 0,  0, 0, 0, 1);
+  cam.projectionMatrix.copy(baseProj).premultiply(corr);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+
+  // the user's manual fit: overall size, per-axis stretch and position (local +x is your left, so the mirror view flips it)
+  fitM.makeScale(S.fs * S.fw, S.fs * S.fh, S.fs * S.fd).setPosition(-S.fx, S.fy, S.fz);
+  headGroup.matrix.copy(tmpM).multiply(fitM);
+  headGroup.matrixWorldNeedsUpdate = true;          // we set the matrix by hand, so tell three.js it changed
+  headGroup.visible = true;
+  jawPivot.rotation.x = Math.min(1, Math.max(0, head.jaw)) * 0.36;
+}
+
+const clipState = { on: 0, x: 1, y: 0, w: 0 };
+let jawM = null;
+const XRAY_GAIN = { outline: 0.55, muscles: 0.5, cerebrum: 0.36, hindbrain: 0.6, eyes: 0.9 };
+function applyLayers() {
+  const reveal = S.reveal;
+  let clipOn = 0, cx = 1, cy = 0, cz = 0, cw = 0;
+  if (reveal === "left")   { clipOn = 1; cx = 1;  cy = 0; cw = (S.cut - 0.5) * 16; }      // your left = +x
+  if (reveal === "right")  { clipOn = 1; cx = -1; cy = 0; cw = (S.cut - 0.5) * 16; }
+  if (reveal === "top")    { clipOn = 1; cx = 0; cy = 1;  cw = -9 + (1 - S.cut) * 22; }
+  if (reveal === "bottom") { clipOn = 1; cx = 0; cy = -1; cw = -(-9 + S.cut * 22); }
+  clipState.on = clipOn; clipState.x = cx; clipState.y = cy; clipState.w = cw;
+  jawPivot.updateMatrix(); meshes.jaw.mesh.updateMatrix();
+  jawM.copy(jawPivot.matrix).multiply(meshes.jaw.mesh.matrix);
+  const heavy = (S.skull ? 1 : 0) + (S.brain ? 1 : 0) + (S.muscles ? 1 : 0);
+  const share = 1 / (0.4 + 0.6 * Math.max(1, heavy));        // several glowing layers at once would wash out to white
+  for (const k in meshes) {
+    const { mesh, layer } = meshes[k], u = mesh.material.uniforms;
+    mesh.visible = layer === "veil" ? true : !!S[layer];
+    // x-ray light adds up, so layers with many overlapping surfaces get a lower share
+    u.uGain.value = (S.style === "solid" && k !== "outline") ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * (XRAY_GAIN[k] || 1) * (layer === "outline" ? 1 : share);
+    u.uOpacity.value = layer === "veil" ? 1 - S.real : 1;
+    u.uClipOn.value = clipOn; u.uClip.value.set(cx, cy, cz, cw);
+    u.uFeather.value = S.feather * 0.75; u.uCutSoft.value = S.feather * 5;   // outline softness, and up to 5 cm of fade at a cut
+    if (k === "jaw") u.uToHead.value.copy(jawPivot.matrix).multiply(mesh.matrix); else u.uToHead.value.identity();
+  }
+}
+
+// ------------------------------ hands ------------------------------
+let vA, vB, vC, e1, e2, e3, hm;
+function initHandMath() {
+  lp = new THREE.Vector3(); ln = new THREE.Vector3(); lc = new THREE.Vector3();
+  vA = new THREE.Vector3(); vB = new THREE.Vector3(); vC = new THREE.Vector3();
+  e1 = new THREE.Vector3(); e2 = new THREE.Vector3(); e3 = new THREE.Vector3(); hm = new THREE.Matrix4();
+}
+function updateHand(rig, lms, isRight) {
+  // tracker coordinates -> stage pixels, with depth scaled like x (closer to the camera = larger z)
+  if (!rig.pts) rig.pts = lms.map(() => new THREE.Vector3());
+  const fresh = !rig.group.visible;
+  lms.forEach((p, i) => { tmpV.set(p.x * W, (1 - p.y) * H, -p.z * W); if (fresh) rig.pts[i].copy(tmpV); else rig.pts[i].lerp(tmpV, 0.65); });
+  const P = rig.pts, sign = isRight ? 1 : -1;
+  // palm block (wrist bones + the four finger metacarpals) follows wrist, index knuckle and little-finger knuckle
+  e1.subVectors(P[5], P[0]); e2.subVectors(P[17], P[0]);
+  e3.crossVectors(e1, e2).normalize().multiplyScalar(sign * Math.sqrt(e1.length() * e2.length()));
+  rig.palm.matrix.makeBasis(e1, e2, e3).setPosition(P[0]);
+  rig.palm.matrixWorldNeedsUpdate = true;
+  // every finger bone spans two tracked joints; its roll comes from the line across the knuckles
+  vC.subVectors(P[17], P[5]).normalize();
+  BONES.forEach(([a, b], i) => {
+    vA.subVectors(P[b], P[a]);
+    let len = vA.length(); if (len < 1e-6) len = 1e-6;
+    vA.divideScalar(len);
+    vB.copy(vC).addScaledVector(vA, -vC.dot(vA));
+    if (vB.lengthSq() < 1e-6) vB.set(1, 0, 0); vB.normalize();
+    e3.crossVectors(vA, vB).multiplyScalar(sign);
+    const L = len * (b % 4 === 0 ? 0.8 : 1);              // fingertip points sit past the end of the bone
+    hm.makeBasis(e1.copy(vA).multiplyScalar(L), e2.copy(vB).multiplyScalar(L), e3.multiplyScalar(L)).setPosition(P[a]);
+    rig.bones[i].matrix.copy(hm);
+    rig.bones[i].matrixWorldNeedsUpdate = true;
+  });
+  rig.group.visible = true;
+}
+
+// the dark "veil" that hides the real hand so the bones read clearly (drawn on the 2D layer under the 3D one)
+function drawHandVeil(g, lms, alpha) {
+  const px = i => lms[i].x * W, py = i => lms[i].y * H;
+  const d = Math.hypot(px(5) - px(17), py(5) - py(17)) || 1;
+  g.fillStyle = g.strokeStyle = "rgba(4,7,13," + alpha.toFixed(3) + ")";
+  g.lineJoin = g.lineCap = "round";
+  const path = new Path2D();
+  [0, 1, 2, 5, 9, 13, 17].forEach((i, k) => k ? path.lineTo(px(i), py(i)) : path.moveTo(px(i), py(i)));
+  path.closePath();
+  const fingers = new Path2D();
+  for (const c of [[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16],[17,18,19,20]])
+    c.forEach((i, k) => k ? fingers.lineTo(px(i), py(i)) : fingers.moveTo(px(i), py(i)));
+  // draw opaque on a scratch canvas first so overlapping strokes do not darken twice
+  const sc = drawHandVeil.sc || (drawHandVeil.sc = document.createElement("canvas"));
+  if (sc.width !== W || sc.height !== H) { sc.width = W; sc.height = H; }
+  const s = sc.getContext("2d");
+  s.clearRect(0, 0, W, H); s.fillStyle = s.strokeStyle = "#04070d"; s.lineJoin = s.lineCap = "round";
+  s.lineWidth = d * 0.34; s.fill(path); s.stroke(path); s.lineWidth = d * 0.36; s.stroke(fingers);
+  const blur = S.feather * d * 0.22;                     // soften the hand's dark outline by the same setting
+  g.filter = blur > 0.5 ? "blur(" + blur.toFixed(1) + "px)" : "none";
+  g.globalAlpha = alpha; g.drawImage(sc, 0, 0); g.globalAlpha = 1; g.filter = "none";
+}
+
+// ------------------------------ labels ------------------------------
+const LABEL_COLOR = { skull: "#d9f0ff", brain: "#ffc2d6", muscles: "#ffb3aa", eyes: "#fff3a8", hands: "#d9f0ff" };
+const HEAD_C = [0, 3.2, -4.8];                    // rough centre of the head, in head coordinates (cm)
+const labelState = {};                            // text -> { side, y } so labels glide instead of jumping
+let lp, ln, lc;
+function toScreen(v) {                            // head/view-space point -> heads-up layer pixels (mirrored like the picture)
+  lc.copy(v).applyMatrix4(cam.projectionMatrix);
+  return { x: W - (lc.x + 1) / 2 * W, y: (1 - lc.y) / 2 * H };
+}
+function collectHeadLabels(lens) {
+  const out = [], solid = S.style === "solid", M = headGroup.matrix;
+  for (const L of META.labels) {
+    if (!S[L.layer]) continue;
+    if (solid && S.muscles && (L.layer === "skull" || L.layer === "brain")) continue;   // hidden under the muscles
+    if (solid && S.skull && L.layer === "brain") continue;                               // hidden inside the skull
+    let best = null;
+    for (const p of L.pts) {
+      lp.fromArray(p); if (L.jaw) lp.applyMatrix4(jawM);
+      if (clipState.on && clipState.x * lp.x + clipState.y * lp.y < clipState.w) continue;   // cut away
+      ln.set(lp.x - HEAD_C[0], lp.y - HEAD_C[1], lp.z - HEAD_C[2]).transformDirection(M);
+      lp.applyMatrix4(M);
+      const facing = -(ln.x * lp.x + ln.y * lp.y + ln.z * lp.z) / (lp.length() || 1);
+      if (solid && facing < 0.12) continue;                                                // on the far side
+      const s = toScreen(lp);
+      if (lens && Math.hypot(s.x - lens.x, s.y - lens.y) > lens.r) continue;
+      if (!best || facing > best.facing) best = { text: L.t, color: LABEL_COLOR[L.layer], ax: s.x, ay: s.y, facing };
+    }
+    if (best) out.push(best);
+  }
+  return out;
+}
+function layoutLabels(g, items, cx, halfWidth, key, splitX) {
+  if (splitX === undefined) splitX = cx;            // where "left of the subject" ends and "right" begins
+  // two columns beside the subject; each label joins the column on its own side, then they are spread so none overlap
+  const cols = { left: [], right: [] };
+  for (const it of items) {
+    const st = labelState[key + it.text] || (labelState[key + it.text] = { side: it.ax < splitX ? "left" : "right", y: null, seen: 0 });
+    if (st.side === "left" && it.ax > splitX + halfWidth * 0.15) st.side = "right";
+    else if (st.side === "right" && it.ax < splitX - halfWidth * 0.15) st.side = "left";
+    it.st = st; cols[st.side].push(it);
+  }
+  g.font = "600 12.5px system-ui,-apple-system,Segoe UI,Roboto,sans-serif"; g.textBaseline = "middle"; g.lineJoin = "round";
+  for (const side of ["left", "right"]) {
+    const list = cols[side], gap = 18;
+    // Smooth each label's wanted height, and keep last frame's order unless two labels are clearly the other way round,
+    // so labels neither overlap nor flicker between slots.
+    for (const it of list) {
+      const st = it.st;
+      if (st.wy === undefined || frameNo - st.seen > 3) { st.wy = it.ay; st.rank = undefined; } else st.wy += (it.ay - st.wy) * 0.5;
+      st.seen = frameNo;
+    }
+    list.sort((p, q) => (p.st.rank === undefined || q.st.rank === undefined || p.st.side !== p.st.rankSide || q.st.side !== q.st.rankSide)
+                        ? p.st.wy - q.st.wy : p.st.rank - q.st.rank);
+    for (let swapped = true, guard = 0; swapped && guard < 40; guard++) {
+      swapped = false;
+      for (let i = 0; i + 1 < list.length; i++)
+        if (list[i].st.wy > list[i + 1].st.wy + 7) { const tmp = list[i]; list[i] = list[i + 1]; list[i + 1] = tmp; swapped = true; }
+    }
+    list.forEach((it, i) => { it.st.rank = i; it.st.rankSide = side; });
+    let prev = -1e9;
+    for (const it of list) { it.ty = Math.max(it.st.wy, prev + gap); prev = it.ty; }
+    const over = prev - (H - 12); if (over > 0) for (const it of list) it.ty -= over;      // keep the stack on screen
+    const tx = side === "left" ? Math.max(8, cx - halfWidth - 22) : Math.min(W - 8, cx + halfWidth + 22);
+    for (const it of list) {
+      const y = it.ty;
+      g.strokeStyle = it.color; g.globalAlpha = 0.75; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(it.ax, it.ay); g.lineTo(tx + (side === "left" ? 5 : -5), y); g.stroke();
+      g.globalAlpha = 1; g.fillStyle = it.color; g.beginPath(); g.arc(it.ax, it.ay, 2.6, 0, 6.3); g.fill();
+      g.textAlign = side === "left" ? "right" : "left";
+      g.strokeStyle = "rgba(4,7,13,.9)"; g.lineWidth = 3.5; g.strokeText(it.text, tx, y);
+      g.fillText(it.text, tx, y);
+    }
+  }
+}
+let frameNo = 0, headSplit = 0;
+function drawLabels(g, lens) {
+  frameNo++;
+  let hx = W / 2, halfW = W * 0.16;
+  if (head.found && headGroup.visible) {
+    lp.fromArray(HEAD_C).applyMatrix4(headGroup.matrix);
+    const c = toScreen(lp); lp.x += 10.5 * S.fs * S.fw; const e = toScreen(lp);
+    hx = c.x; halfW = Math.abs(e.x - c.x);
+    const items = collectHeadLabels(lens);
+    // when the head is turned most points sit on one side, so split nearer the middle of the points to balance the columns
+    const xs = items.map(it => it.ax).sort((a, b) => a - b), med = xs.length ? xs[xs.length >> 1] : hx;
+    headSplit += ((hx + med) / 2 - headSplit) * 0.2;
+    layoutLabels(g, items, hx, halfW, "h:", headSplit);
+  }
+  if (S.hands) handRigs.forEach((rig, i) => {
+    if (!rig.group.visible || !rig.pts) return;
+    const P = rig.pts, at = (a, b, k) => ({ ax: W - (P[a].x + (P[b].x - P[a].x) * k), ay: H - (P[a].y + (P[b].y - P[a].y) * k) });
+    const items = [["Distal phalanx", 11, 12, 0.5], ["Middle phalanx", 10, 11, 0.5], ["Proximal phalanx", 9, 10, 0.5],
+                   ["Metacarpal", 0, 9, 0.62], ["Carpal bones (wrist)", 0, 9, 0.1]]
+      .map(([text, a, b, k]) => Object.assign({ text, color: LABEL_COLOR.hands }, at(a, b, k)))
+      .filter(it => !lens || Math.hypot(it.ax - lens.x, it.ay - lens.y) <= lens.r);
+    let lo = 1e9, hi = -1e9; for (const p of P) { lo = Math.min(lo, W - p.x); hi = Math.max(hi, W - p.x); }
+    // put all of a hand's labels on its outer side, away from the head
+    const mid = (lo + hi) / 2, outerRight = mid > hx, far = outerRight ? lo - 1e4 : hi + 1e4;
+    layoutLabels(g, items, far, outerRight ? hi - far : far - lo, "hand" + i + ":");
+  });
+}
+
+// ------------------------------ per-frame update ------------------------------
+let pointer = null, frames = 0, fps = 0, fpsAt = 0, dataAt = 0;
+stage.addEventListener("pointermove", e => { const r = stage.getBoundingClientRect(); pointer = { x: e.clientX - r.left, y: e.clientY - r.top }; });
+stage.addEventListener("pointerleave", () => { pointer = null; });
+
+function renderFrame(now, faceLms, hands, sides) {
+  // hands
+  const sg = $("xrshade").getContext("2d"); sg.clearRect(0, 0, W, H);
+  handRigs.forEach((rig, i) => {
+    const lms = hands[i];
+    if (lms && S.hands) {
+      updateHand(rig, lms, sides[i]);
+      drawHandVeil(sg, lms, (1 - S.real) * 0.92);
+      for (const m of [rig.palm, ...rig.bones]) { m.material.uniforms.uGain.value = S.style === "solid" ? Math.min(1.25, 0.6 + 0.4 * S.bright) : S.bright * 1.15;
+                                                 m.material.uniforms.uFeather.value = S.feather * 0.75; }
+    } else rig.group.visible = false;
+  });
+  if (!head.found) headGroup.visible = false;
+  applyLayers();
+
+  // x-ray lens: a round window; outside it you see the plain camera picture
+  let mask = "none", lens = null;
+  if (S.reveal === "lens") {
+    const rad = (0.07 + 0.38 * S.cut) * W;
+    let cx, cy;                                              // in the canvas's own (unmirrored) pixel space
+    if (hands[0]) { cx = hands[0][8].x * W; cy = hands[0][8].y * H; }
+    else if (pointer) { cx = W - pointer.x; cy = pointer.y; }
+    else if (faceLms) { cx = faceLms[1].x * W; cy = faceLms[1].y * H; }
+    else { cx = W / 2; cy = H / 2; }
+    mask = "radial-gradient(circle " + rad.toFixed(1) + "px at " + cx.toFixed(1) + "px " + cy.toFixed(1) + "px, #000 " + (98 - 78 * S.feather).toFixed(0) + "%, transparent 100%)";
+    lens = { x: W - cx, y: cy, r: rad };
+  }
+  for (const id of ["gl", "shade"]) { const st = $("xr" + id).style; st.maskImage = mask; st.webkitMaskImage = mask; }
+
+  renderer.clear();
+  renderer.render(headScene, cam);
+  renderer.clearDepth();
+  renderer.render(handScene, ortho);
+
+  // heads-up layer: lens ring, and the tracking points when switched on
+  const g = $("xrhud").getContext("2d"); g.clearRect(0, 0, W, H);
+  if (lens) { g.strokeStyle = "rgba(127,209,255,.8)"; g.lineWidth = 2; g.beginPath(); g.arc(lens.x, lens.y, lens.r, 0, 6.3); g.stroke(); }
+  if (S.labels) drawLabels(g, lens);
+  if (S.showdata) {
+    if (faceLms) { g.fillStyle = "rgba(127,255,170,.85)"; for (const p of faceLms) g.fillRect((1 - p.x) * W - 1, p.y * H - 1, 2, 2); }
+    g.strokeStyle = "rgba(255,183,3,.9)"; g.fillStyle = "#ffb703"; g.lineWidth = 1.5;
+    for (const lms of hands) {
+      for (const c of [[0,1,2,3,4],[0,5,6,7,8],[5,9,10,11,12],[9,13,14,15,16],[13,17,18,19,20],[0,17]]) {
+        g.beginPath(); c.forEach((i, k) => { const x = (1 - lms[i].x) * W, y = lms[i].y * H; k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke();
+      }
+      for (const p of lms) { g.beginPath(); g.arc((1 - p.x) * W, p.y * H, 3, 0, 6.3); g.fill(); }
+    }
+    if (now - dataAt > 120) {
+      dataAt = now;
+      const pad = k => (k + "                  ").slice(0, 18), rows = [];
+      if (head.found) {
+        const eu = new THREE.Euler().setFromQuaternion(head.quat, "YXZ"), deg = r => (r * 57.2958).toFixed(0) + "°";
+        rows.push(["face", "tracked, " + (faceLms ? faceLms.length : 0) + " points"],
+                  ["distance", (-head.pos.z).toFixed(0) + " cm (estimate)"],
+                  ["turn / nod / tilt", deg(eu.y) + " / " + deg(eu.x) + " / " + deg(eu.z)],
+                  ["jaw open", head.jaw.toFixed(2)],
+                  ["screen fit", "scale " + head.fitS.toFixed(3) + ", shift " + head.fitX.toFixed(3) + ", " + head.fitY.toFixed(3)]);
+      } else rows.push(["face", "not found"]);
+      rows.push(["hands", hands.length ? hands.map((h, i) => sides[i] ? "right" : "left").join(" + ") : "none"]);
+      if (hands[0]) rows.push(["index fingertip", (1 - hands[0][8].x).toFixed(2) + ", " + hands[0][8].y.toFixed(2)]);
+      rows.push(["layers", LAYERS.filter(k => S[k]).join(", ") || "none"], ["speed", fps + " frames/s"]);
+      $("xrdata").textContent = rows.map(r => pad(r[0]) + r[1]).join("\n");
+    }
+  }
+  frames++;
+  if (now - fpsAt >= 1000) { fps = Math.round(frames * 1000 / (now - fpsAt)); frames = 0; fpsAt = now; }
+}
+
+// ------------------------------ start-up ------------------------------
+let faceTracker = null, handTracker = null;
+async function loadTrackers() {
+  const vision = await import(MP + "/vision_bundle.mjs");
+  const files = await vision.FilesetResolver.forVisionTasks(MP + "/wasm");
+  const mkFace = d => vision.FaceLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: FACE_MODEL, delegate: d },
+    runningMode: "VIDEO", numFaces: 1, outputFacialTransformationMatrixes: true, outputFaceBlendshapes: true });
+  const mkHand = d => vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: HAND_MODEL, delegate: d },
+    runningMode: "VIDEO", numHands: 2 });
+  try { faceTracker = await mkFace("GPU"); } catch (e) { faceTracker = await mkFace("CPU"); }
+  try { try { handTracker = await mkHand("GPU"); } catch (e) { handTracker = await mkHand("CPU"); } }
+  catch (e) { handTracker = null; }                        // the head view still works without hand tracking
+}
+
+function liveLoop() {
+  let lastTime = -1, lostAt = 0, said = "";
+  const say = (t, c) => { if (said !== t) { said = t; setStatus(t, c); } };
+  function tick() {
+    requestAnimationFrame(tick);
+    if (video.readyState < 2 || video.currentTime === lastTime) return;
+    lastTime = video.currentTime;
+    const now = performance.now();
+    let faceLms = null, hands = [], sides = [];
+    try {
+      const fr = faceTracker.detectForVideo(video, now);
+      faceLms = fr.faceLandmarks && fr.faceLandmarks[0];
+      const mat = fr.facialTransformationMatrixes && fr.facialTransformationMatrixes[0];
+      if (faceLms && mat) {
+        let jaw = 0;
+        const bs = fr.faceBlendshapes && fr.faceBlendshapes[0];
+        if (bs) for (const c of bs.categories) if (c.categoryName === "jawOpen") jaw = c.score;
+        updateHead(mat.data, faceLms, jaw); lostAt = 0;
+      } else { faceLms = null; if (!lostAt) lostAt = now; if (now - lostAt > 250) head.found = false; }
+      if (handTracker && (S.hands || S.reveal === "lens" || S.showdata)) {
+        const hr = handTracker.detectForVideo(video, now);
+        hands = hr.landmarks || [];
+        const hd = hr.handedness || hr.handednesses || [];
+        // The tracker names hands as if the picture were mirrored; ours is not, so the names are swapped.
+        sides = hands.map((h, i) => !!(hd[i] && hd[i][0] && hd[i][0].categoryName === "Left"));
+      }
+    } catch (e) { say("The tracker hit an error: " + e.message, "bad"); return; }
+    say(head.found ? "Tracking your head." + (hands.length ? " Hand bones on." : "")
+                   : hands.length ? "Hand found. Face the camera to see inside your head."
+                   : "Wajah belum terdeteksi. Hadapkan wajah ke kamera dengan cahaya cukup.", head.found || hands.length ? "ok" : "bad");
+    renderFrame(now, faceLms, hands, sides);
+  }
+  tick();
+}
+
+// Built-in test scene (open the page with #demo): a pretend head and the dataset's own hand, no camera.
+function demoLoop() {
+  $("xrintro").hidden = true;
+  setStatus("Demo scene (no camera).", "ok");
+  const params = new URLSearchParams(location.search), still = params.has("still");
+  const base = META.demoHand, cx = base[9][0], cy = base[9][1], cz = base[9][2];
+  function tick() {
+    if (!still) requestAnimationFrame(tick);
+    const now = performance.now(), t = still ? 1.2 : now / 1000;
+    const m = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(-0.06 + 0.05 * Math.sin(t * 0.7), 0.42 * Math.sin(t * 0.5 + 0.9), 0.04, "YXZ"));
+    m.setPosition(-5 + 2 * Math.sin(t * 0.4), 1.5, -46);
+    const lms = [];
+    for (const id of FIT_IDS) { const v = new THREE.Vector3().fromArray(META.fit[id]).applyMatrix4(m).applyMatrix4(baseProj); lms[id] = { x: (v.x + 1) / 2, y: (1 - v.y) / 2, z: 0 }; }
+    updateHead(m.elements, lms, 0.5 + 0.5 * Math.sin(t * 1.3));
+    // the dataset's right hand, fingers pointing up, palm to the camera, placed at the side of the picture
+    const k = 0.0021 * H / W * (4 / 3), hand = base.map(p => ({ x: 0.2 - (p[0] - cx) * k, y: 0.56 + (p[2] - cz) * k * W / H, z: (p[1] - cy) * k }));
+    renderFrame(now, FIT_IDS.map(id => lms[id]), [hand], [true]);
+    if (params.has("dump") && now > 1500 && !demoLoop.dumped) {      // flatten the layers into one picture for testing
+      demoLoop.dumped = true;
+      const c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+      x.fillStyle = "#0b1220"; x.fillRect(0, 0, W, H);
+      x.save(); x.translate(W, 0); x.scale(-1, 1); x.drawImage($("xrshade"), 0, 0, W, H); x.drawImage($("xrgl"), 0, 0, W, H); x.restore();
+      x.drawImage($("xrhud"), 0, 0);
+      const img = new Image(); img.src = c.toDataURL("image/png");
+      img.style.cssText = "position:fixed;left:0;top:0;z-index:99;width:" + W + "px;height:" + H + "px";
+      document.body.appendChild(img);
+      console.log("DEMO dumped", W, H, "fit", head.fitS.toFixed(3), head.fitX.toFixed(3), head.fitY.toFixed(3));
+    }
+  }
+  tick();
+}
+
+async function boot() {
+  THREE = await import(DEMO && new URLSearchParams(location.search).get("three") || THREE_URL);
+  initMath(); initHandMath(); buildScene();
+}
+
+$("xrstart").onclick = async () => {
+  $("xrstart").disabled = true;
+  let stageName = "camera";
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
+      throw new Error("this browser will not give this page a camera. Try Chrome or Edge.");
+    setStatus("Meminta izin kamera…");
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    video.srcObject = stream;
+    await video.play();
+    if (video.videoWidth && video.videoHeight) stage.style.setProperty("--ar", (video.videoWidth / video.videoHeight).toFixed(4));
+    $("xrintro").hidden = true;
+    stageName = "3D engine";
+    setStatus("Memuat anatomi 3D…");
+    await boot();
+    stageName = "trackers";
+    setStatus("Memuat pelacak wajah dan tangan (pertama kali perlu beberapa detik)…");
+    await loadTrackers();
+    if (!handTracker) $("xrL_hands").disabled = true;
+    resize();
+    liveLoop();
+  } catch (err) {
+    $("xrstart").disabled = false; $("xrintro").hidden = false;
+    const denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+    const msg = err && err.message ? err.message : String(err);
+    setStatus(denied ? "Kamera diblokir. Izinkan akses kamera lalu tekan Mulai kamera lagi."
+            : "Could not load the " + stageName + ": " + msg, "bad");
+  }
+};
+
+if (DEMO) boot().then(demoLoop).catch(e => setStatus("Demo failed: " + e.message, "bad"));
+</script>
+    <div id="xrayResize" title="Ubah ukuran panel"></div>
+  </div>
+<div class="ov" id="ovXray"><div class="card">
+    <header><h3><small>PENGATURAN</small>Animasi X-Ray</h3><button class="x" data-close="ovXray">&#10005;</button></header>
+    <div class="body">
+      <div class="grp"><h4>Status</h4>
+        <div class="row" style="justify-content:space-between"><label style="flex:0 0 auto">Aktifkan animasi X-Ray</label>
+          <input id="xrOn" type="checkbox" style="width:auto;flex:0 0 auto"></div>
+        <div class="row" style="justify-content:space-between;margin-top:8px"><label style="flex:0 0 auto" id="xrCamState">Kamera X-Ray mati</label>
+          <button class="mini" id="xrCamBtn">Aktifkan kamera</button></div>
+        <p style="color:var(--dim);font-size:12px;margin:6px 0 0">Kamera hanya bisa dipakai satu mode pada satu waktu. Saat kamera X-Ray dinyalakan, kamera senar dimatikan otomatis, dan sebaliknya.</p>
+        <p style="color:var(--dim);font-size:12px;margin:8px 0 0">Saat aktif, panel X-Ray menampilkan kamera dengan tengkorak, otak, otot, dan tulang tangan yang mengikuti gerakan Anda. Kamera hanya berjalan selama panel menyala.</p>
+      </div>
+      <div class="grp"><h4>Ukuran &amp; tampilan</h4>
+        <div class="row"><label>Lebar panel</label><input id="xrW" type="range" min="260" max="900" step="10"><output id="xrWv"></output></div>
+        <div class="row"><label>Tinggi panel</label><input id="xrH" type="range" min="220" max="820" step="10"><output id="xrHv"></output></div>
+        <div class="row"><label>Opasitas</label><input id="xrOp" type="range" min="30" max="100" step="1"><output id="xrOpv"></output></div>
+      </div>
+      <div class="grp"><h4>Lapisan anatomi</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="mini" data-preset="skull">Tengkorak</button>
+          <button class="mini" data-preset="brain">Otak</button>
+          <button class="mini" data-preset="muscles">Otot</button>
+          <button class="mini" data-preset="all">Semua</button>
+        </div>
+      </div>
+      <div class="grp"><h4>Aksi</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="mini" id="xrStart">Mulai kamera</button>
+          <button class="mini" id="xrSetPanel"><span id="xrSetState">Tampilkan menu</span></button>
+          <button class="mini" id="xrFullBtn">Perbesar panel</button>
+          <button class="mini" id="xrReload">Muat ulang</button>
+          <button class="mini" id="xrResetPos">Reset posisi</button>
+          <button class="mini" id="xrStop">Hentikan kamera</button>
+        </div>
+        <p style="color:var(--dim);font-size:12px;margin:8px 0 0">Panel bisa digeser lewat kepala panel dan diubah ukurannya dari sudut kanan bawah. Mesin X-Ray berjalan langsung di dalam aplikasi ini, jadi kamera memakai izin browser yang sama seperti fitur kamera lain.</p>
+      </div>
+    </div>
+  </div></div>
+<script>
+
+/* =========================================================
+   X-RAY MIRROR — port dari Air Strings Pro v3.4
+   ========================================================= */
+const xg = id => document.getElementById(id);
+const XS = { xray: Object.assign({on:false,x:null,y:null,w:470,h:560,op:100,setOpen:false,big:false}, LS.get('xray',{})||{}) };
+function saveS(){ LS.set('xray', XS.xray); }
+/* ===================== X-RAY MIRROR — terintegrasi native (tanpa iframe) ===================== */
+XS.xray=XS.xray||{on:false,x:null,y:null,w:460,h:560,op:100,setOpen:false};
+const XR_MESH_URL='https://base44.app/api/apps/6a48d0b8744792061258ff83/files/mp/public/6a48d0b8744792061258ff83/931484f47f279e498a6760cb01ff2c34_xray_meshdata.txt';
+const XR={drag:null,resize:null,loading:false,ready:false,modLoaded:false};
+
+function xrayEl(){return xg('xrayPanel')}
+function xrayNative(){return xg('xrayNative')}
+function xrayStatus(t){
+  const el=xg('xrayLoad');if(!el)return;
+  if(!t){el.style.display='none';return}
+  el.style.display='flex';el.textContent=t;
+}
+function xrayApply(){
+  const p=xrayEl();if(!p)return;
+  const st=XS.xray;
+  const w=clamp(st.w||460,280,Math.max(320,innerWidth-20));
+  const h=clamp(st.h||560,240,Math.max(280,innerHeight-110));
+  p.style.width=w+'px';p.style.height=h+'px';
+  p.style.opacity=(clamp(st.op||100,30,100))/100;
+  if(st.x!=null&&st.y!=null){
+    p.style.left=clamp(st.x,2,Math.max(2,innerWidth-w-2))+'px';
+    p.style.top=clamp(st.y,2,Math.max(2,innerHeight-h-2))+'px';
+    p.style.right='auto';p.style.bottom='auto';
+  }else{
+    p.style.left='auto';p.style.top='72px';p.style.right='12px';p.style.bottom='auto';
+  }
+  const b=xg('dkXray');if(b){b.classList.toggle('on',!!st.on);b.setAttribute('aria-pressed',st.on?'true':'false')}
+  const aside=xg('xrayNative')&&xg('xrayNative').querySelector('aside');
+  if(aside)aside.classList.toggle('open',!!st.setOpen);
+  const g=xg('xrayGear');if(g)g.classList.toggle('on',!!st.setOpen);
+  const tab=xg('xrayMenuTab');if(tab)tab.classList.toggle('hide',!!st.setOpen);
+  xrayDrawerHead();
+}
+function xrayDrawerHead(){
+  const a=xg('xrayNative')&&xg('xrayNative').querySelector('aside');
+  if(!a||a.querySelector('.xrDrawerHead'))return;
+  const h=document.createElement('div');
+  h.className='xrDrawerHead';
+  h.innerHTML='<b>PENGATURAN X-RAY</b><button type="button" id="xrDrawerClose" title="Sembunyikan menu pengaturan">&#10005;</button>';
+  a.insertBefore(h,a.firstChild);
+  const c=h.querySelector('#xrDrawerClose');
+  if(c)c.onclick=e=>{e.stopPropagation();xrayAsideToggle(false);toast('Menu pengaturan X-Ray disembunyikan')};
+  if(!a.querySelector('#xrModalBtn')){
+    const mb=document.createElement('button');
+    mb.id='xrModalBtn';mb.type='button';mb.className='xrDrawerBtn';
+    mb.textContent='\u2699 UKURAN, OPASITAS & POSISI PANEL';
+    mb.onclick=()=>xrayOpenSettings();
+    h.insertAdjacentElement('afterend',mb);
+  }
+}
+function xrayAsideToggle(force){
+  XS.xray.setOpen=force===undefined?!XS.xray.setOpen:!!force;
+  const aside=xg('xrayNative')&&xg('xrayNative').querySelector('aside');
+  if(aside)aside.classList.toggle('open',XS.xray.setOpen);
+  const g=xg('xrayGear');if(g)g.classList.toggle('on',XS.xray.setOpen);
+  const tab=xg('xrayMenuTab');if(tab)tab.classList.toggle('hide',XS.xray.setOpen);
+  xrayDrawerHead();
+  saveS();
+}
+/* muat mesh + modul X-Ray sekali saja */
+async function xrayLoad(){
+  if(XR.modLoaded){xrayStatus('');return}
+  if(XR.loading)return;
+  XR.loading=true;
+  try{
+    if(!document.getElementById('xrMeshData')){
+      xrayStatus('Menyiapkan mesin X-Ray…');
+      const r=await fetch(XR_MESH_URL,{cache:'force-cache'});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+      const txt=await r.text();
+      if(txt.length<100000)throw new Error('data mesh kosong');
+      const sc=document.createElement('script');
+      sc.id='xrMeshData';sc.type='application/octet-stream';sc.textContent=txt;
+      document.body.appendChild(sc);
+    }
+    if(!XR.modLoaded){
+      xrayStatus('Menyalakan mesin X-Ray…');
+      const src=document.getElementById('xrayModSrc');
+      if(!src)throw new Error('modul tidak ditemukan');
+      const code=src.textContent;
+      const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+      const sc=document.createElement('script');
+      sc.type='module';sc.src=url;
+      sc.onerror=()=>xrayStatus('Modul X-Ray gagal dijalankan.');
+      document.head.appendChild(sc);
+      XR.modLoaded=true;
+      setTimeout(()=>{const i=xg('xrstart');if(i)i.disabled=false},600);
+    }
+    xrayStatus('');
+  }catch(e){
+    xrayStatus('Gagal memuat mesin X-Ray. Periksa koneksi lalu tekan Muat ulang.');
+  }
+  XR.loading=false;
+}
+function xrayStopCam(){
+  const v=xg('xrvideo');
+  if(v&&v.srcObject){try{v.srcObject.getTracks().forEach(t=>t.stop())}catch(e){}v.srcObject=null}
+}
+function xraySet(on){
+  const st=XS.xray;
+  st.on=on===undefined?!st.on:!!on;
+  const p=xrayEl();
+  if(st.on){
+    if(p)p.classList.add('show');
+    xrayApply();
+    xrayLoad();
+    toast('X-Ray Mirror aktif. Tekan tombol kamera di kepala panel, lalu izinkan akses kamera.');
+  }else{
+    if(p)p.classList.remove('show');
+    xrayStopCam();
+    xrayStatus('');
+    if(typeof xrayCamSync==='function')xrayCamSync();
+    toast('X-Ray Mirror dimatikan');
+  }
+  saveS();xrayApply();
+}
+
+/* ---------- status kamera ---------- */
+function xrayCamLive(){
+  const v=xg('xrvideo');
+  if(!v||!v.srcObject)return false;
+  try{
+    const t=v.srcObject.getVideoTracks?v.srcObject.getVideoTracks():[];
+    return t.some(x=>x.readyState==='live');
+  }catch(e){return false}
+}
+function xrayCamSync(){
+  const live=xrayCamLive();
+  const b=xg('xrayCam');
+  if(b){b.classList.toggle('on',live);b.title=live?'Matikan kamera X-Ray':'Aktifkan kamera X-Ray';b.setAttribute('aria-pressed',live?'true':'false')}
+  const pill=xg('xrayCamPill');
+  if(pill){pill.textContent=live?'KAMERA AKTIF':'KAMERA MATI';pill.classList.toggle('on',live)}
+  const st=xg('xrCamState');if(st)st.textContent=live?'Kamera X-Ray aktif':'Kamera X-Ray mati';
+  const mb=xg('xrCamBtn');if(mb)mb.textContent=live?'Matikan kamera':'Aktifkan kamera';
+}
+async function xrayCamOn(){
+  if(xrayCamLive()){xrayCamSync();return}
+  await xrayLoad();
+  const b=xg('xrstart');
+  if(!b){toast('Mesin X-Ray belum siap, coba lagi sebentar');return}
+  b.disabled=false;
+  b.click();
+  for(let i=0;i<24;i++){
+    await new Promise(r=>setTimeout(r,500));
+    if(xrayCamLive())break;
+  }
+  xrayCamSync();
+  if(!xrayCamLive()){
+    const st=xg('xrstatus');
+    if(st&&/diblokir|Gagal|gagal|denied|blocked/i.test(st.textContent))
+      toast('Kamera X-Ray gagal dibuka. Tutup aplikasi lain yang memakai kamera, lalu tekan tombol kamera lagi.');
+  }
+}
+function xrayCamOff(){
+  const v=xg('xrvideo');
+  if(v&&v.srcObject){try{v.srcObject.getTracks().forEach(t=>t.stop())}catch(e){}v.srcObject=null}
+  const intro=xg('xrintro');if(intro)intro.hidden=false;
+  const st=xg('xrstatus');
+  if(st){st.textContent='Kamera X-Ray dimatikan. Tekan tombol kamera untuk menyalakan lagi.';st.className=''}
+  xrayCamSync();
+}
+function xrayCamToggle(){
+  if(xrayCamLive()){xrayCamOff();toast('Kamera X-Ray dimatikan')}
+  else xrayCamOn();
+}
+if(xg('xrayCam'))xg('xrayCam').onclick=xrayCamToggle;
+if(xg('xrCamBtn'))xg('xrCamBtn').onclick=xrayCamToggle;
+setInterval(()=>{if(XS.xray.on)xrayCamSync()},1000);
+
+if(xg('dkXray'))xg('dkXray').onclick=()=>xraySet();
+if(xg('xrayClose'))xg('xrayClose').onclick=()=>xraySet(false);
+if(xg('xrayGear'))xg('xrayGear').onclick=()=>xrayAsideToggle();
+if(xg('xrayMenuTab'))xg('xrayMenuTab').onclick=()=>{xrayAsideToggle(true);toast('Menu pengaturan X-Ray ditampilkan')};
+addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(!XS.xray.on)return;
+  const o=xg('ovXray');
+  if(o&&o.classList.contains('open'))return;
+  if(XS.xray.setOpen){xrayAsideToggle(false);e.preventDefault()}
+});
+if(xg('xrayFull'))xg('xrayFull').onclick=()=>{
+  const p=xrayEl();if(!p)return;
+  const on=p.classList.toggle('big');
+  XS.xray.big=on;saveS();xrayApply();
+  toast(on?'Panel X-Ray diperbesar':'Panel X-Ray normal');
+};
+/* geser + ubah ukuran panel */
+function xrayBind(){
+  const p=xrayEl(),hd=xg('xrayHead'),rs=xg('xrayResize');if(!p)return;
+  hd&&hd.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;
+    const r=p.getBoundingClientRect();
+    XR.drag={id:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top};
+    try{hd.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  hd&&hd.addEventListener('pointermove',e=>{
+    if(!XR.drag||e.pointerId!==XR.drag.id)return;
+    const w=p.offsetWidth,h=p.offsetHeight;
+    XS.xray.x=clamp(e.clientX-XR.drag.ox,2,Math.max(2,innerWidth-w-2));
+    XS.xray.y=clamp(e.clientY-XR.drag.oy,2,Math.max(2,innerHeight-h-2));
+    xrayApply();
+  });
+  const endDrag=e=>{if(!XR.drag||(e&&e.pointerId!==XR.drag.id))return;XR.drag=null;saveS()};
+  hd&&hd.addEventListener('pointerup',endDrag);hd&&hd.addEventListener('pointercancel',endDrag);
+  rs&&rs.addEventListener('pointerdown',e=>{
+    e.preventDefault();e.stopPropagation();
+    const r=p.getBoundingClientRect();
+    XR.resize={id:e.pointerId,w:r.width,h:r.height,x:e.clientX,y:e.clientY};
+    try{rs.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  rs&&rs.addEventListener('pointermove',e=>{
+    if(!XR.resize||e.pointerId!==XR.resize.id)return;
+    XS.xray.w=Math.round(XR.resize.w+(e.clientX-XR.resize.x));
+    XS.xray.h=Math.round(XR.resize.h+(e.clientY-XR.resize.y));
+    xrayApply();
+  });
+  const endRs=e=>{if(!XR.resize||(e&&e.pointerId!==XR.resize.id))return;XR.resize=null;saveS()};
+  rs&&rs.addEventListener('pointerup',endRs);rs&&rs.addEventListener('pointercancel',endRs);
+  xrayApply();
+}
+/* pengaturan */
+function xraySyncUI(){
+  const st=XS.xray;
+  const sw=xg('xrOn');if(sw)sw.checked=!!st.on;
+  const w=xg('xrW');if(w){w.value=st.w||460;const o=xg('xrWv');if(o)o.textContent=(st.w||460)+' px'}
+  const h=xg('xrH');if(h){h.value=st.h||560;const o=xg('xrHv');if(o)o.textContent=(st.h||560)+' px'}
+  const op=xg('xrOp');if(op){op.value=st.op||100;const o=xg('xrOpv');if(o)o.textContent=(st.op||100)+'%'}
+  const sb=xg('xrSetState');if(sb)sb.textContent=st.setOpen?'Sembunyikan menu':'Tampilkan menu';
+  const g=xg('xrayGear');if(g)g.classList.toggle('on',!!st.setOpen);
+}
+function xrayOpenSettings(){
+  const o=xg('ovXray');if(!o)return;
+  xraySyncUI();o.classList.add('open');
+  if(typeof measurePiano==='function')setTimeout(measurePiano,60);
+}
+if(xg('xrOn'))xg('xrOn').onchange=e=>xraySet(e.target.checked);
+if(xg('xrW'))xg('xrW').oninput=e=>{XS.xray.w=+e.target.value;xrayApply();xraySyncUI()};
+if(xg('xrH'))xg('xrH').oninput=e=>{XS.xray.h=+e.target.value;xrayApply();xraySyncUI()};
+if(xg('xrOp'))xg('xrOp').oninput=e=>{XS.xray.op=+e.target.value;xrayApply();xraySyncUI()};
+if(xg('xrStart'))xg('xrStart').onclick=async()=>{
+  if(!XS.xray.on)xraySet(true);
+  toast('Meminta izin kamera…');
+  await xrayCamOn();
+};
+if(xg('xrSetPanel'))xg('xrSetPanel').onclick=()=>{xrayAsideToggle();xraySyncUI();toast(XS.xray.setOpen?'Menu pengaturan X-Ray ditampilkan':'Menu pengaturan X-Ray disembunyikan')};
+if(xg('xrFullBtn'))xg('xrFullBtn').onclick=()=>{const p=xrayEl();if(!p)return;const on=p.classList.toggle('big');XS.xray.big=on;saveS();xrayApply()};
+if(xg('xrReload'))xg('xrReload').onclick=()=>{xrayLoad();toast('Mesin X-Ray disiapkan ulang')};
+if(xg('xrStop'))xg('xrStop').onclick=()=>{xrayStopCam();toast('Kamera X-Ray dihentikan')};
+if(xg('xrResetPos'))xg('xrResetPos').onclick=()=>{
+  XS.xray.x=null;XS.xray.y=null;XS.xray.w=460;XS.xray.h=560;XS.xray.op=100;saveS();xrayApply();xraySyncUI();
+  toast('Posisi dan ukuran X-Ray direset');
+};
+document.querySelectorAll('#ovXray [data-preset]').forEach(b=>b.onclick=()=>{
+  if(!XS.xray.on)xraySet(true);
+  const t=xg('xrayNative')&&xg('xrayNative').querySelector('[data-preset="'+b.dataset.preset+'"]');
+  if(t)t.click();
+  toast('Lapisan X-Ray: '+b.textContent);
+});
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',xrayBind);else xrayBind();
+addEventListener('resize',()=>{if(XS.xray.on)xrayApply()});
+setTimeout(()=>{if(XS.xray.on)xraySet(true)},700);
+
+
+/* =========================================================
+   CHATBOT: topik X-RAY MIRROR
+   ========================================================= */
+AI_KB.push({
+  k:['xray','x-ray','x ray','sinar x','xray mirror','tengkorak','skull','anatomi','tembus pandang','kamera xray'],
+  t:'X-Ray Mirror',
+  r:'Tombol ikon <b>X-RAY</b> di dock menyalakan atau mematikan panel kamera tembus pandang. Di dalamnya ada tengkorak, otak, otot, dan tulang tangan yang menempel pada kepala dan tangan Anda sendiri lewat pelacakan wajah dan tangan dari kamera.',
+  d:'Mesinnya tiga lapis: <b>three.js 0.160</b> untuk anatomi 3D (mesh BodyParts3D yang disederhanakan), <b>MediaPipe Tasks Vision</b> untuk face landmarker dan hand landmarker (GPU, mundur ke CPU bila perlu), dan kanvas 2D untuk efek X-ray, garis kepala, serta HUD. Wajah memberi posisi, rotasi, dan skala tengkorak; tangan memberi posisi 21 titik sehingga tulang jari ikut bergerak. Panel bisa digeser dari judul, diubah ukurannya dari sudut kanan bawah, diperbesar dengan tombol ⛶, dan diatur opasitasnya. Kamera hanya hidup selama panel menyala; mematikannya langsung melepas lensa.',
+  s:'Buka panel dengan tombol X-RAY, tekan tombol kamera di kepala panel, lalu izinkan akses kamera. Tab MENU di tepi kanan membuka pengaturan: lapisan (tengkorak, otak, otot, mata, garis kepala, tulang tangan), gaya X-ray atau pejal, kecerahan, realitas campuran, mode penampakan (separuh kiri/kanan, atas, bawah, atau lensa yang mengikuti ujung jari), serta penyetelan ukuran kepala. Tombol gear menyembunyikan menu, tombol ⚙ UKURAN di dalam menu membuka pengaturan panel.',
+  c:'Ini visualisasi edukasi: anatomi berasal dari dataset satu orang dewasa dewasa yang diskalakan ke kepala Anda, bukan hasil pemindaian tubuh Anda, dan bukan alat medis. Semua proses video berjalan di perangkat Anda.',
+  src:'xray mirror anatomi'
+});
+(function(){
+  const box=$('#aiChips');
+  if(box && ![...box.children].some(c=>c.textContent==='X-Ray Mirror')){
+    const b=document.createElement('button'); b.type='button'; b.textContent='X-Ray Mirror';
+    b.addEventListener('click',()=>aiAsk('X-Ray Mirror')); box.appendChild(b);
+  }
+})();
+
+/* tutup modal pengaturan panel */
+(function(){
+  const o=xg('ovXray');
+  if(o) o.addEventListener('click',e=>{
+    if(e.target===o||e.target.closest('[data-close]')) o.classList.remove('open');
+  });
+})();
 
 </script>
 </body>
