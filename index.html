@@ -602,7 +602,7 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 #ovXray .mini{padding:6px 11px;border-radius:9px;border:1px solid rgba(127,209,255,.32);background:rgba(127,209,255,.08);
   color:#cfe6ff;font-size:calc(11.5px * var(--ts));cursor:pointer}
 #ovXray .mini:hover{border-color:#7fd1ff;color:#7fd1ff}
-@media(max-width:640px){#xrayPanel{width:min(94vw,430px)!important;height:min(62vh,520px)!important}}
+@media(max-width:640px){#xrayPanel{width:min(94vw,430px)!important;max-height:min(74vh,620px)!important}}
 /* ---- X-Ray native ---- */
 #xrayNative aside{width:min(300px,80%)}
 .xrDrawerHead{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:6px 2px 8px;
@@ -623,6 +623,7 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 .xrPill{font-size:calc(8.5px * var(--ts));letter-spacing:.1em;padding:2px 6px;border-radius:99px;border:1px solid rgba(255,255,255,.16);
   color:#8aa2b8;background:rgba(255,255,255,.05);white-space:nowrap}
 .xrPill.on{color:#7ef0c4;border-color:rgba(126,240,196,.5);background:rgba(126,240,196,.12)}
+.xrPill.warn{color:#ff9aa6;border-color:rgba(255,85,104,.55);background:rgba(255,85,104,.14)}
 #xrayHead .xrCam svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #xrayHead .xrCam .xrCamOff{opacity:.75}
 #xrayHead .xrCam.on{background:rgba(126,240,196,.18);border-color:rgba(126,240,196,.55);color:#7ef0c4}
@@ -639,7 +640,10 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
            background:radial-gradient(ellipse at 50% 40%, #131a2b, #05070c 75%); border:1px solid var(--line);
            border-radius:16px; overflow:hidden;}
 #xrayNative .stage video, #xrayNative .stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block;}
-#xrayNative #xrvideo{object-fit:cover; transform:scaleX(-1);}
+#xrayNative #xrvideo{object-fit:contain; transform:scaleX(-1); background:#03060c;}
+#xrayNative .wrap{padding:8px; gap:8px; align-items:stretch;}
+#xrayNative .stagecol{align-items:center; justify-content:center; min-height:0; overflow:hidden;}
+#xrayNative .stage{align-self:center; flex:0 0 auto; max-width:100%; max-height:100%;}
 #xrayNative #xrshade, #xrayNative #xrgl{transform:scaleX(-1); pointer-events:none;}
 #xrayNative #xrhud{pointer-events:none;}
 #xrayNative #xrintro{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -817,6 +821,289 @@ html{-webkit-text-size-adjust:100%}
   #dockScroll .dbtn{padding:0 5px}
 }
 @media(max-width:1366px){#dText{width:32px}#dockScroll .dbtn{padding:0 5px}}
+</style>
+
+<style id="xrProCss">
+/* =====================================================================
+   v1.6 — X-RAY MIRROR · antarmuka profesional, modern, futuristik
+   Panel kaca gelap, aksen mengikuti tema HUD, bingkai HUD di atas
+   kamera, kontrol neon, dan bilah status langsung.
+   ===================================================================== */
+#xrayPanel{
+  --xg: var(--g, #3dff9a);
+  --xg2: var(--g2, #9dffcf);
+  --xgr: var(--g-rgb, 61,255,154);
+  border-radius:16px;
+  background:linear-gradient(180deg, rgba(9,15,25,.975), rgba(4,8,15,.995));
+  border:1px solid rgba(var(--xgr),.30);
+  box-shadow:0 28px 80px rgba(0,0,0,.72), 0 0 0 1px rgba(var(--xgr),.05),
+             0 0 46px rgba(var(--xgr),.10), inset 0 1px 0 rgba(255,255,255,.05);
+}
+#xrayPanel::after{                       /* garis aksen berjalan di tepi atas */
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;pointer-events:none;z-index:60;
+  background:linear-gradient(90deg,transparent,rgba(var(--xgr),.95),transparent);
+  background-size:44% 100%;background-repeat:no-repeat;
+  animation:xrEdge 4.8s linear infinite;opacity:.85;
+}
+@keyframes xrEdge{0%{background-position:-46% 0}100%{background-position:146% 0}}
+
+/* ---------- kepala panel ---------- */
+#xrayHead{
+  flex-wrap:wrap;row-gap:5px;gap:7px;padding:8px 9px;cursor:grab;
+  background:linear-gradient(180deg, rgba(var(--xgr),.13), rgba(7,11,19,.98) 78%);
+  border-bottom:1px solid rgba(var(--xgr),.20);
+}
+#xrayHead b{
+  font-size:calc(10px * var(--ts));font-weight:800;letter-spacing:.20em;
+  background:linear-gradient(90deg, var(--xg), #ffffff 55%, var(--xg2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 8px rgba(var(--xgr),.35));
+}
+#xrayHead .xrDot{
+  width:8px;height:8px;border-radius:50%;background:var(--xg);
+  box-shadow:0 0 0 3px rgba(var(--xgr),.14), 0 0 12px rgba(var(--xgr),.9);
+  animation:xrPulse 2.1s ease-in-out infinite;
+}
+@keyframes xrPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+#xrayHead button{
+  width:27px;height:27px;border-radius:9px;
+  border:1px solid rgba(var(--xgr),.26);background:rgba(var(--xgr),.07);color:#d6e9ff;
+  transition:background .16s, border-color .16s, transform .12s, box-shadow .16s;
+}
+#xrayHead button:hover{
+  border-color:rgba(var(--xgr),.75);color:#ffffff;background:rgba(var(--xgr),.18);
+  box-shadow:0 0 16px rgba(var(--xgr),.35);transform:translateY(-1px);
+}
+#xrayHead button:active{transform:translateY(0) scale(.96)}
+#xrayHead .xrCam.on{background:rgba(var(--xgr),.20);border-color:rgba(var(--xgr),.65);color:#eafff4;
+  box-shadow:0 0 16px rgba(var(--xgr),.35)}
+
+#xrayHead .xrSp{flex:1 1 auto;min-width:0}
+.xrStatRow{flex:1 0 100%;display:flex;align-items:center;gap:6px;order:9;min-width:0}
+.xrStatRow .xrPill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* pil status */
+.xrPill{
+  font-size:calc(8px * var(--ts));font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  padding:4px 8px 4px 7px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;
+  border:1px solid rgba(255,255,255,.14);color:#8ea6bd;background:rgba(255,255,255,.045);
+  transition:color .2s, border-color .2s, background .2s, box-shadow .2s;
+}
+.xrPill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.75;flex:0 0 auto}
+.xrPill.on{color:#8bffd0;border-color:rgba(var(--xgr),.55);background:rgba(var(--xgr),.13);
+  box-shadow:0 0 14px rgba(var(--xgr),.22)}
+.xrPill.on::before{animation:xrPulse 1.6s ease-in-out infinite}
+.xrPill.warn{color:#ffa3b1;border-color:rgba(255,93,115,.55);background:rgba(255,93,115,.14);
+  box-shadow:0 0 14px rgba(255,93,115,.20)}
+
+/* ---------- panggung kamera ---------- */
+#xrayNative{background:radial-gradient(ellipse at 50% 38%, #0b1220, #04070d 78%)}
+/* isi panel mengisi sisa tinggi di bawah kepala, tidak meluber ke bawah */
+#xrayPanel > #xrayNative{flex:1 1 auto;min-height:0;height:auto;width:100%}
+#xrayPanel > #xrayNative > .wrap{height:100%}
+#xrayPanel > #xrayNative > .wrap > .stagecol{height:100%}
+#xrayNative .stage{
+  border-radius:10px;
+  box-shadow:inset 0 0 0 1px rgba(var(--xgr),.16), inset 0 0 60px rgba(0,0,0,.55);
+}
+#xrayNative #xrvideo{filter:saturate(.96) contrast(1.03)}
+.xrHudLayer{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;border-radius:10px}
+.xrBr{position:absolute;width:16px;height:16px;border:2px solid rgba(var(--xgr),.62);opacity:.75;
+  filter:drop-shadow(0 0 6px rgba(var(--xgr),.55))}
+.xrBr.tl{left:8px;top:8px;border-right:0;border-bottom:0;border-radius:5px 0 0 0}
+.xrBr.tr{right:8px;top:8px;border-left:0;border-bottom:0;border-radius:0 5px 0 0}
+.xrBr.bl{left:8px;bottom:8px;border-right:0;border-top:0;border-radius:0 0 0 5px}
+.xrBr.br{right:8px;bottom:8px;border-left:0;border-top:0;border-radius:0 0 5px 0}
+.xrScan{position:absolute;left:0;right:0;top:-36%;height:36%;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(180deg,transparent,rgba(var(--xgr),.09),rgba(var(--xgr),.02))}
+.xrScan::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--xgr),.85),transparent);
+  box-shadow:0 0 12px rgba(var(--xgr),.7)}
+#xrayPanel.xrLive .xrScan{opacity:1;animation:xrSweep 4.8s linear infinite}
+@keyframes xrSweep{0%{transform:translateY(0)}100%{transform:translateY(390%)}}
+.xrCross{position:absolute;left:50%;top:50%;width:26px;height:26px;transform:translate(-50%,-50%);opacity:.20}
+.xrCross::before,.xrCross::after{content:"";position:absolute;background:var(--xg)}
+.xrCross::before{left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%)}
+.xrCross::after{top:50%;left:0;right:0;height:1px;transform:translateY(-50%)}
+.xrMeta{position:absolute;left:11px;right:11px;bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font:800 calc(8px * var(--ts))/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase;
+  text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.xrMeta b{color:#f2fff9;font-weight:800}
+.xrMeta i{font-style:normal;color:rgba(190,215,235,.62)}
+#xrayPanel.xrLive .xrMeta b::before{content:"● ";color:var(--xg);animation:xrPulse 1.8s infinite}
+
+/* layar pembuka */
+#xrayNative #xrintro{
+  gap:12px;padding:20px;
+  background:radial-gradient(ellipse at 50% 26%, rgba(var(--xgr),.10), transparent 72%);
+}
+#xrayNative #xrintro h2{
+  font-size:clamp(19px,5vw,30px);letter-spacing:.20em;font-weight:800;
+  background:linear-gradient(90deg, var(--xg), #ffffff 52%, var(--xg2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(var(--xgr),.30));
+}
+#xrayNative #xrintro p{font-size:calc(12.5px * var(--ts));color:#a8bed4;max-width:34ch;line-height:1.5}
+#xrayNative button.big{
+  position:relative;overflow:hidden;border-radius:12px;padding:12px 24px;
+  font-size:calc(13px * var(--ts));font-weight:800;letter-spacing:.10em;text-transform:uppercase;
+  color:#03140c;background:linear-gradient(135deg, var(--xg), var(--xg2));
+  box-shadow:0 12px 34px rgba(var(--xgr),.32), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .14s, box-shadow .18s, filter .18s;
+}
+#xrayNative button.big:hover{transform:translateY(-1px);filter:brightness(1.07);
+  box-shadow:0 16px 42px rgba(var(--xgr),.45), inset 0 1px 0 rgba(255,255,255,.5)}
+#xrayNative button.big:active{transform:translateY(0) scale(.985)}
+#xrayNative button.big::after{
+  content:"";position:absolute;inset:0;transform:translateX(-130%);
+  background:linear-gradient(100deg,transparent 32%,rgba(255,255,255,.55) 50%,transparent 68%);
+  animation:xrShine 3.6s ease-in-out infinite;
+}
+@keyframes xrShine{0%{transform:translateX(-130%)}58%{transform:translateX(130%)}100%{transform:translateX(130%)}}
+.xrFeat{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:2px 0 2px}
+.xrFeat span{
+  font-size:calc(8.5px * var(--ts));font-weight:700;letter-spacing:.11em;text-transform:uppercase;
+  padding:4px 9px;border-radius:99px;color:#c2ebd8;
+  border:1px solid rgba(var(--xgr),.26);background:rgba(var(--xgr),.07);
+}
+
+/* ---------- tab MENU di tepi ---------- */
+#xrayMenuTab{
+  border-radius:10px 0 0 10px;border:1px solid rgba(var(--xgr),.40);border-right:0;
+  background:linear-gradient(180deg, rgba(var(--xgr),.20), rgba(10,16,26,.94));
+  color:var(--xg);font-weight:800;letter-spacing:.12em;padding:10px 5px;
+  box-shadow:-8px 0 22px rgba(0,0,0,.45), 0 0 18px rgba(var(--xgr),.14);
+  transition:background .18s, color .18s, box-shadow .18s;
+}
+#xrayMenuTab:hover{background:linear-gradient(180deg, rgba(var(--xgr),.34), rgba(14,24,36,.96));
+  color:#eafff4;border-color:rgba(var(--xgr),.8);box-shadow:-8px 0 26px rgba(0,0,0,.5), 0 0 22px rgba(var(--xgr),.30)}
+
+/* ---------- laci pengaturan ---------- */
+#xrayNative aside{
+  width:min(306px,90%);padding:10px 10px 20px;
+  background:linear-gradient(180deg, rgba(10,16,26,.985), rgba(4,8,15,.995));
+  border-left:1px solid rgba(var(--xgr),.24);
+  box-shadow:-20px 0 48px rgba(0,0,0,.6), inset 1px 0 0 rgba(var(--xgr),.08);
+  animation:xrSlide .22s ease-out;
+}
+@keyframes xrSlide{from{transform:translateX(18px);opacity:.4}to{transform:none;opacity:1}}
+#xrayNative aside::-webkit-scrollbar{width:6px}
+#xrayNative aside::-webkit-scrollbar-thumb{background:rgba(var(--xgr),.32);border-radius:99px}
+#xrayNative aside::-webkit-scrollbar-track{background:transparent}
+#xrayNative .xrDrawerHead{
+  padding:4px 2px 9px;margin-bottom:4px;
+  background:linear-gradient(rgba(8,13,22,.99), rgba(8,13,22,.86));
+  border-bottom:1px solid rgba(var(--xgr),.16);
+}
+#xrayNative .xrDrawerHead b{
+  font-size:calc(9.5px * var(--ts));letter-spacing:.19em;color:var(--xg);
+  text-shadow:0 0 12px rgba(var(--xgr),.35);
+}
+#xrayNative .xrDrawerHead button{
+  border-radius:8px;border:1px solid rgba(255,93,115,.32);background:rgba(255,93,115,.10);color:#ffc7d1;
+  transition:background .16s, border-color .16s, color .16s;
+}
+#xrayNative .xrDrawerHead button:hover{background:rgba(255,93,115,.22);border-color:rgba(255,93,115,.6);color:#fff}
+#xrayNative .panel{
+  background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  border:1px solid rgba(var(--xgr),.13);border-radius:12px;padding:10px 11px;margin:8px 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+#xrayNative h3,#xrayNative .panel h3{
+  font-size:calc(9px * var(--ts));letter-spacing:.19em;text-transform:uppercase;
+  color:var(--xg);opacity:.92;margin:0 0 8px;font-weight:800;
+}
+#xrayNative #xrstatus{
+  font-size:calc(11.5px * var(--ts));line-height:1.45;color:#b6cbdf;
+  padding-left:9px;border-left:2px solid rgba(var(--xgr),.45);
+}
+#xrayNative #xrstatus.ok{color:#8bffd0;border-left-color:rgba(var(--xgr),.85)}
+#xrayNative #xrstatus.bad{color:#ffa3b1;border-left-color:rgba(255,93,115,.8)}
+
+/* tombol & chip */
+#xrayNative .chips button,#xrayNative .seg button{
+  font-size:calc(11px * var(--ts));font-weight:700;letter-spacing:.03em;padding:6px 10px;border-radius:99px;
+  border:1px solid rgba(var(--xgr),.24);background:rgba(var(--xgr),.06);color:#cfe6ff;
+  transition:background .15s, border-color .15s, color .15s, box-shadow .15s, transform .12s;
+}
+#xrayNative .chips button:hover,#xrayNative .seg button:hover{
+  border-color:rgba(var(--xgr),.65);background:rgba(var(--xgr),.14);color:#fff;
+  box-shadow:0 0 14px rgba(var(--xgr),.22);transform:translateY(-1px);
+}
+#xrayNative .seg button.on{
+  background:linear-gradient(135deg, var(--xg), var(--xg2));color:#03140c;border-color:transparent;
+  box-shadow:0 6px 18px rgba(var(--xgr),.30);
+}
+#xrayNative .xrDrawerBtn{
+  border-radius:10px;border:1px solid rgba(var(--xgr),.28);background:rgba(var(--xgr),.09);color:#d6ecff;
+  font-weight:700;letter-spacing:.07em;transition:background .16s, border-color .16s, box-shadow .16s;
+}
+#xrayNative .xrDrawerBtn:hover{background:rgba(var(--xgr),.18);border-color:rgba(var(--xgr),.7);
+  box-shadow:0 0 16px rgba(var(--xgr),.22)}
+#xrayNative .linkbtn{color:var(--xg);font-weight:700;letter-spacing:.04em}
+#xrayNative .linkbtn:hover{text-decoration:underline}
+
+/* saklar lapisan */
+#xrayNative label.ck{font-size:calc(11.5px * var(--ts));color:#d3e3f2;gap:7px}
+#xrayNative label.ck i{width:7px;height:7px;box-shadow:0 0 8px currentColor}
+#xrayNative input[type=checkbox]{
+  -webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;
+  width:28px;height:16px;border-radius:99px;margin:0;cursor:pointer;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.10);
+  transition:background .18s, border-color .18s, box-shadow .18s;
+}
+#xrayNative input[type=checkbox]::before{
+  content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;
+  background:#c9d8e6;transition:transform .18s, background .18s;
+}
+#xrayNative input[type=checkbox]:checked{
+  background:rgba(var(--xgr),.55);border-color:rgba(var(--xgr),.7);box-shadow:0 0 12px rgba(var(--xgr),.28);
+}
+#xrayNative input[type=checkbox]:checked::before{transform:translateX(12px);background:#f2fff9}
+#xrayNative input[type=checkbox]:disabled{opacity:.45;cursor:not-allowed}
+
+/* slider neon */
+#xrayNative .row input[type=range]{
+  -webkit-appearance:none;appearance:none;height:4px;border-radius:99px;cursor:pointer;
+  background:linear-gradient(90deg, rgba(var(--xgr),.75), rgba(var(--xgr),.14));
+  outline:none;
+}
+#xrayNative .row input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:13px;height:13px;border-radius:50%;border:0;
+  background:var(--xg);box-shadow:0 0 0 3px rgba(var(--xgr),.18), 0 0 12px rgba(var(--xgr),.65);
+  transition:transform .12s;
+}
+#xrayNative .row input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+#xrayNative .row input[type=range]::-moz-range-thumb{
+  width:13px;height:13px;border-radius:50%;border:0;background:var(--xg);
+  box-shadow:0 0 0 3px rgba(var(--xgr),.18), 0 0 12px rgba(var(--xgr),.65);
+}
+#xrayNative .row label b{color:var(--xg);font-weight:700}
+#xrayNative select{
+  border-radius:8px;border:1px solid rgba(var(--xgr),.26);background:rgba(8,13,22,.96);color:#dbeaf7;
+  padding:6px 8px;font-size:calc(11px * var(--ts));
+}
+#xrayNative select:focus{outline:none;border-color:rgba(var(--xgr),.7);box-shadow:0 0 0 2px rgba(var(--xgr),.16)}
+#xrayNative #xrdata{
+  background:rgba(3,7,13,.9);border:1px solid rgba(var(--xgr),.16);border-radius:9px;color:#9fe8c9;
+  font-size:calc(10px * var(--ts));
+}
+#xrayNative .small{font-size:calc(10.5px * var(--ts));color:#7f93a8;line-height:1.5}
+
+/* pegangan ubah ukuran */
+#xrayResize{
+  width:16px;height:16px;border-radius:0 0 14px 0;opacity:.75;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(var(--xgr),.9) 0 2px, transparent 2px) 0 0/6px 6px repeat;
+  background-position:2px 2px;
+}
+#xrayResize:hover{opacity:1}
+
+/* lapisan muat */
+#xrayLoad{
+  background:radial-gradient(ellipse at 50% 40%, rgba(var(--xgr),.10), rgba(3,6,12,.96) 70%);
+  color:#bfe8d5;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:calc(10px * var(--ts));
+}
 </style>
 </head>
 <body>
@@ -1023,7 +1310,7 @@ html{-webkit-text-size-adjust:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =========================================================
-   HACKER SCREEN HUD PRO v1.4
+   HACKER SCREEN HUD PRO v1.6
    Bumi 3D realistis + wireframe, jendela HUD, My Aplikasi,
    Color Theme 5 palet, chatbot Hacker AI bersumber
    ========================================================= */
@@ -3333,7 +3620,8 @@ if(typeof aiAsk === 'function'){
 <div id="xrayPanel" aria-hidden="true">
     <div id="xrayHead">
       <span class="xrDot"></span><b>X-RAY MIRROR</b>
-      <span id="xrayCamPill" class="xrPill">KAMERA MATI</span><span class="xrSp"></span>
+      <span id="xrayCamPill" class="xrPill">KAMERA MATI</span>
+      <span id="xrayHandPill" class="xrPill" title="Status pelacakan tulang tangan">TANGAN: −</span><span class="xrSp"></span>
       <button id="xrayCam" class="xrCam" title="Aktifkan kamera X-Ray" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h7A2.5 2.5 0 0 1 15 8.5v7A2.5 2.5 0 0 1 12.5 18h-7A2.5 2.5 0 0 1 3 15.5z"/><path d="M15 10.5l5-3v9l-5-3z"/><path class="xrCamOff" d="M3 3l18 18"/></svg></button>
       <button id="xrayGear" title="Menu pengaturan X-Ray">&#9881;</button>
       <button id="xrayFull" title="Perbesar / normal">&#9974;</button>
@@ -4290,7 +4578,7 @@ if(xg('xrayFull'))xg('xrayFull').onclick=()=>{
 function xrayBind(){
   const p=xrayEl(),hd=xg('xrayHead'),rs=xg('xrayResize');if(!p)return;
   hd&&hd.addEventListener('pointerdown',e=>{
-    if(e.target.closest('button'))return;
+    if(e.target.closest('button,.xrPill'))return;   /* pil status bisa diklik */
     const r=p.getBoundingClientRect();
     XR.drag={id:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top};
     try{hd.setPointerCapture(e.pointerId)}catch(err){}
@@ -4426,6 +4714,202 @@ AI_KB.push({
     if(e.key==='_'){ e.preventDefault(); const v=apply(idx-1,true);
       if(window.toast) toast('Ukuran teks '+Math.round(v*100)+'%'); }
   });
+})();
+</script>
+
+<script>
+/* =========================================================
+   v1.5 — PERBAIKAN TULANG TANGAN & JARI
+   1) Bingkai kamera dipaksa mengikuti rasio video (seperti
+      source asli X-Ray Mirror Pro v2.3). Sebelumnya panel
+      meregangkan bingkai jadi portrait, video dipotong
+      (object-fit:cover) tetapi titik tulang dipetakan ke
+      seluruh frame video, sehingga tangan di sisi kiri/kanan
+      jatuh di luar bingkai dan tulangnya tidak terlihat.
+   2) Pil status pelacakan tangan + tombol coba lagi bila
+      model tangan gagal dimuat.
+   ========================================================= */
+(function(){
+  const panel = document.getElementById('xrayPanel');
+  const stage = document.getElementById('xrstage');
+  const col   = panel && panel.querySelector('#xrayNative .stagecol');
+  if(!panel || !stage || !col) return;
+  let lastW = 0, lastH = 0, lastAr = 0;
+
+  function fit(){
+    if(!panel.classList.contains('show')) return;
+    let ar = parseFloat(stage.style.getPropertyValue('--ar')) || 0;
+    if(!isFinite(ar) || ar < 0.2 || ar > 5) ar = 4/3;
+    const box = col.getBoundingClientRect();
+    if(box.width < 40 || box.height < 40) return;
+    const availW = box.width - 10, availH = box.height - 10;
+    let w = availW, h = w / ar;
+    if(h > availH){ h = availH; w = h * ar; }
+    w = Math.round(w); h = Math.round(h);
+    if(w === lastW && h === lastH && ar === lastAr) return;
+    lastW = w; lastH = h; lastAr = ar;
+    stage.style.width  = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.left   = Math.round((box.width - w) / 2) + 'px';
+    stage.style.top    = Math.round((box.height - h) / 2) + 'px';
+    autoHeight(ar);
+  }
+
+  /* tinggi panel mengikuti bingkai kamera supaya tidak ada ruang kosong,
+     sampai pengguna mengubah ukuran panel sendiri */
+  function autoHeight(ar){
+    const st = (typeof XS !== 'undefined' && XS && XS.xray) ? XS.xray : null;
+    if(!st || st.autoH === false) return;
+    const head = document.getElementById('xrayHead');
+    const w = panel.offsetWidth || st.w || 460;
+    const target = Math.round(w / ar + (head ? head.offsetHeight : 34) + 6);
+    const capped = Math.min(target, Math.max(300, window.innerHeight - 120));
+    if(Math.abs((st.h || 0) - capped) < 10) return;
+    st.h = capped;
+    if(typeof xrayApply === 'function') xrayApply();
+  }
+  window.xrFitStage = fit;
+
+  /* ubah ukuran manual = hormati pilihan pengguna */
+  const rs = document.getElementById('xrayResize');
+  if(rs) rs.addEventListener('pointerdown', ()=>{
+    if(typeof XS !== 'undefined' && XS && XS.xray) XS.xray.autoH = false;
+  }, true);
+
+  if(window.ResizeObserver){
+    new ResizeObserver(fit).observe(panel);
+    new ResizeObserver(fit).observe(col);
+  }
+  /* rasio video dipasang modul lewat style --ar */
+  new MutationObserver(fit).observe(stage, {attributes:true, attributeFilter:['style']});
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', ()=>setTimeout(fit,300));
+  setInterval(fit, 900);                       /* jaring pengaman ringan */
+
+  /* ---- pil status tangan ---- */
+  const pill = document.getElementById('xrayHandPill');
+  const statusEl = document.getElementById('xrstatus');
+  const handsBox = document.getElementById('xrL_hands');
+  let tries = 0;
+  function poll(){
+    if(!pill || !panel.classList.contains('show')) return;
+    const txt = (statusEl && statusEl.textContent || '').trim();
+    const noModel = !!(handsBox && handsBox.disabled);
+    const layerOff = !!(handsBox && !handsBox.checked);
+    const camPill = document.getElementById('xrayCamPill');
+    const camOn = !!(camPill && camPill.classList.contains('on'));
+    if(!noModel && layerOff){
+      pill.textContent = 'TANGAN: MATI';
+      pill.classList.remove('on'); pill.classList.add('warn');
+      pill.style.cursor = 'pointer';
+      pill.title = 'Lapisan tulang tangan sedang dimatikan. Klik untuk menyalakan.';
+      return;
+    }
+    if(!noModel && !camOn){
+      pill.textContent = 'TANGAN: KAMERA MATI';
+      pill.classList.remove('on','warn');
+      pill.style.cursor = 'default';
+      pill.title = 'Nyalakan kamera X-Ray dulu.';
+      return;
+    }
+    if(noModel){
+      pill.textContent = 'TANGAN: MODEL GAGAL';
+      pill.classList.remove('on'); pill.classList.add('warn');
+      pill.style.cursor = 'pointer';
+      pill.title = 'Model pelacak tangan gagal dimuat. Klik untuk coba lagi.';
+    } else if(/hand bones on|hand found/i.test(txt)){
+      pill.textContent = 'TANGAN: TERDETEKSI';
+      pill.classList.add('on'); pill.classList.remove('warn');
+      pill.style.cursor = 'default';
+      pill.title = 'Tulang tangan dan jari sedang dilacak.';
+    } else {
+      pill.textContent = 'TANGAN: −';
+      pill.classList.remove('on','warn');
+      pill.style.cursor = 'default';
+      pill.title = 'Angkat tangan ke depan kamera, telapak menghadap kamera, semua jari masuk bingkai.';
+    }
+  }
+  setInterval(poll, 400);
+
+  if(pill) pill.addEventListener('click', ()=>{
+    if(handsBox && !handsBox.disabled && !handsBox.checked){
+      handsBox.checked = true;
+      handsBox.dispatchEvent(new Event('change', {bubbles:true}));
+      return;
+    }
+    if(!(handsBox && handsBox.disabled)) return;
+    const btn = document.getElementById('xrstart');
+    if(!btn) return;
+    tries++;
+    btn.disabled = false; btn.click();
+  });
+})();
+</script>
+
+<script>
+/* =========================================================
+   v1.6 — bingkai HUD futuristik di atas kamera X-Ray,
+   chip fitur di layar pembuka, dan bilah status langsung.
+   ========================================================= */
+(function(){
+  const panel = document.getElementById('xrayPanel');
+  const stage = document.getElementById('xrstage');
+  if(!panel || !stage) return;
+
+  /* --- lapisan HUD (sudut, garis pindai, bidik, bilah status) --- */
+  if(!stage.querySelector('.xrHudLayer')){
+    const layer = document.createElement('div');
+    layer.className = 'xrHudLayer';
+    layer.setAttribute('aria-hidden','true');
+    layer.innerHTML =
+      '<span class="xrBr tl"></span><span class="xrBr tr"></span>' +
+      '<span class="xrBr bl"></span><span class="xrBr br"></span>' +
+      '<span class="xrScan"></span><span class="xrCross"></span>' +
+      '<div class="xrMeta"><b id="xrMetaL">STANDBY</b><i id="xrMetaR">X-RAY · 01</i></div>';
+    const intro = stage.querySelector('#xrintro');
+    if(intro) stage.insertBefore(layer, intro); else stage.appendChild(layer);
+  }
+
+  /* --- pil status pindah ke baris kedua kepala panel --- */
+  const head = document.getElementById('xrayHead');
+  const camPill = document.getElementById('xrayCamPill');
+  const handPill = document.getElementById('xrayHandPill');
+  if(head && camPill && handPill && !head.querySelector('.xrStatRow')){
+    const row = document.createElement('div');
+    row.className = 'xrStatRow';
+    row.appendChild(camPill);
+    row.appendChild(handPill);
+    head.appendChild(row);
+  }
+
+  /* --- chip fitur di layar pembuka --- */
+  const intro = stage.querySelector('#xrintro');
+  if(intro && !intro.querySelector('.xrFeat')){
+    const feat = document.createElement('div');
+    feat.className = 'xrFeat';
+    feat.innerHTML = '<span>Tengkorak &amp; otak</span><span>Tulang tangan</span><span>100% lokal</span>';
+    const btn = intro.querySelector('button');
+    if(btn) intro.insertBefore(feat, btn); else intro.appendChild(feat);
+  }
+
+  /* --- bilah status: LIVE + resolusi kamera --- */
+  const vid = document.getElementById('xrvideo');
+  const metaL = document.getElementById('xrMetaL');
+  const metaR = document.getElementById('xrMetaR');
+  let last = '';
+  function tick(){
+    if(!panel.classList.contains('show')) return;
+    const live = !!(vid && vid.srcObject && vid.readyState >= 2 && vid.videoWidth);
+    panel.classList.toggle('xrLive', live);
+    const txt = live ? ('LIVE · ' + vid.videoWidth + '×' + vid.videoHeight) : 'STANDBY';
+    if(txt !== last){ last = txt; if(metaL) metaL.textContent = txt; }
+    if(metaR && live){
+      const ar = vid.videoWidth / vid.videoHeight;
+      metaR.textContent = (ar > 1.15 ? 'LANDSCAPE' : ar < 0.87 ? 'PORTRAIT' : 'SQUARE') + ' · ' + ar.toFixed(2);
+    } else if(metaR) metaR.textContent = 'X-RAY · 01';
+  }
+  setInterval(tick, 500);
+  tick();
 })();
 </script>
 </body>
