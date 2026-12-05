@@ -4,24 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hacker Screen HUD Pro — Cyber Command Center</title>
-<meta name="description" content="Hacker Screen HUD Pro: simulasi layar hacker dengan Bumi 3D realistis on/off, jendela HUD interaktif, konsol terminal, radar, dekripsi, dan direktori My Aplikasi.">
-<meta name="theme-color" content="#02060a">
+<meta name="description" content="Hacker Screen HUD Pro: simulasi layar hacker dengan Bumi 3D realistis on/off, 14 jendela HUD interaktif, 5 tema warna, chatbot Hacker AI bersumber, dan direktori My Aplikasi.">
+<meta name="theme-color" content="var(--bg0)">
 <style>
 :root{
-  --bg:#02060a; --panel:rgba(3,16,11,.76); --panel2:rgba(4,24,16,.9);
-  --g:#3dff9a; --g2:#00ffc8; --dim:#57a986; --faint:rgba(61,255,154,.18);
-  --line:rgba(61,255,154,.30); --line2:rgba(61,255,154,.55);
+  --bg:var(--bg0); --panel:rgba(var(--panel-rgb),.76); --panel2:rgba(var(--panel2-rgb),.9);
+  --g:#3dff9a; --g2:#00ffc8; --dim:#57a986; --faint:rgba(var(--g-rgb),.18);
+  --line:rgba(var(--g-rgb),.30); --line2:rgba(var(--g-rgb),.55);
   --amber:#ffc857; --red:#ff5470; --cyan:#5eead4; --violet:#a78bfa;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  /* tema aktif (diisi oleh applyTheme) */
+  --g-rgb:61,255,154; --g2-rgb:0,255,200; --dim-rgb:87,169,134;
+  --panel-rgb:3,16,11; --panel2-rgb:4,24,16; --hdr-rgb:2,12,9; --ov-rgb:2,16,12;
+  --ink:var(--ink); --onbg:var(--onbg); --gdark:var(--gdark);
+  --bg0:var(--bg0); --bg1:var(--bg1); --bg2:var(--bg2); --bg3:var(--bg3);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--g);font:12.5px/1.45 var(--mono);overflow:hidden}
 body{overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 input{font:inherit;color:inherit}
-::selection{background:rgba(61,255,154,.28)}
+::selection{background:rgba(var(--g-rgb),.28)}
 #app{position:fixed;inset:0;overflow:hidden;background:
-  radial-gradient(120% 90% at 50% 42%,#062018 0%,#02080c 58%,#01050a 100%)}
+  radial-gradient(120% 90% at 50% 42%,var(--bg1) 0%,var(--bg2) 58%,var(--bg3) 100%)}
 
 /* ---------- scanline + vignette ---------- */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9000;
@@ -29,13 +34,13 @@ input{font:inherit;color:inherit}
     repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,rgba(0,0,0,0) 1px 3px),
     radial-gradient(115% 85% at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);
   mix-blend-mode:multiply;opacity:.55}
-#fx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(61,255,154,.05),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,rgba(61,255,154,.05));
+#fx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--g-rgb),.05),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,rgba(var(--g-rgb),.05));
   animation:flick 7s infinite steps(1)}
 @keyframes flick{0%,97%{opacity:0}97.5%{opacity:.5}98%{opacity:0}98.6%{opacity:.35}99%{opacity:0}}
 
 /* ---------- header ---------- */
 #hdr{position:fixed;top:0;left:0;right:0;height:44px;z-index:8000;display:flex;align-items:center;gap:12px;
-  padding:0 12px;background:linear-gradient(180deg,rgba(2,12,9,.94),rgba(2,12,9,.62));
+  padding:0 12px;background:linear-gradient(180deg,rgba(var(--hdr-rgb),.94),rgba(var(--hdr-rgb),.62));
   border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
 #hdr .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.14em;font-size:12px;white-space:nowrap}
 #hdr .brand i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g);animation:pulse 1.7s infinite}
@@ -44,15 +49,15 @@ input{font:inherit;color:inherit}
 #hdr .mode b{color:var(--g);font-weight:600}
 #hdr .spacer{flex:1}
 #hdr .stat{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.08em;color:var(--dim);
-  border:1px solid var(--line);border-radius:6px;padding:3px 8px;white-space:nowrap;background:rgba(61,255,154,.05)}
+  border:1px solid var(--line);border-radius:6px;padding:3px 8px;white-space:nowrap;background:rgba(var(--g-rgb),.05)}
 #hdr .stat b{color:var(--g)}
 #hdr .stat.warn{border-color:rgba(255,200,87,.5);color:var(--amber)}
 #hdr .stat.warn b{color:var(--amber)}
-#hClock{font-size:13px;letter-spacing:.14em;color:var(--g);text-shadow:0 0 14px rgba(61,255,154,.6);white-space:nowrap}
+#hClock{font-size:13px;letter-spacing:.14em;color:var(--g);text-shadow:0 0 14px rgba(var(--g-rgb),.6);white-space:nowrap}
 #hDate{font-size:10px;color:var(--dim);white-space:nowrap}
 .iconbtn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;
-  background:rgba(61,255,154,.06);transition:.16s;flex:0 0 auto}
-.iconbtn:hover{background:rgba(61,255,154,.16);border-color:var(--line2);box-shadow:0 0 14px rgba(61,255,154,.28)}
+  background:rgba(var(--g-rgb),.06);transition:.16s;flex:0 0 auto}
+.iconbtn:hover{background:rgba(var(--g-rgb),.16);border-color:var(--line2);box-shadow:0 0 14px rgba(var(--g-rgb),.28)}
 .iconbtn svg{width:15px;height:15px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:820px){
   #hdr .mode,#hdr #hDate,#hdr .stat#hThreat,#hdr .stat#hEarth{display:none}
@@ -69,27 +74,27 @@ input{font:inherit;color:inherit}
 #globeHost canvas{display:block;width:100%;height:100%;touch-action:none}
 #globeLbl{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .glabel{position:absolute;transform:translate(-50%,-50%);font-size:9.5px;letter-spacing:.16em;color:var(--g2);
-  text-shadow:0 0 10px rgba(0,255,200,.85);white-space:nowrap;padding:1px 4px;border-left:1px solid var(--g2);
+  text-shadow:0 0 10px rgba(var(--g2-rgb),.85);white-space:nowrap;padding:1px 4px;border-left:1px solid var(--g2);
   opacity:0;transition:opacity .3s}
 .glabel.on{opacity:.95}
-.glabel b{color:#eafff6;font-weight:600}
+.glabel b{color:var(--ink);font-weight:600}
 #globeTip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:3;font-size:9.5px;color:var(--dim);
   letter-spacing:.1em;pointer-events:none;text-align:center;text-shadow:0 0 8px #000}
 
 /* globe control cluster */
 #gctl{position:absolute;right:12px;top:12px;z-index:40;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-#gctl .grp{display:flex;gap:5px;background:rgba(3,16,11,.82);border:1px solid var(--line);border-radius:8px;padding:5px;backdrop-filter:blur(7px)}
+#gctl .grp{display:flex;gap:5px;background:rgba(var(--panel-rgb),.82);border:1px solid var(--line);border-radius:8px;padding:5px;backdrop-filter:blur(7px)}
 #gctl button{min-width:30px;height:28px;padding:0 8px;border:1px solid var(--line);border-radius:6px;font-size:10.5px;
-  letter-spacing:.08em;color:var(--g);background:rgba(61,255,154,.06);transition:.15s}
-#gctl button:hover{background:rgba(61,255,154,.18);border-color:var(--line2)}
-#gctl button.act{background:rgba(61,255,154,.26);border-color:var(--g);color:#031a10;font-weight:700;box-shadow:0 0 14px rgba(61,255,154,.4)}
+  letter-spacing:.08em;color:var(--g);background:rgba(var(--g-rgb),.06);transition:.15s}
+#gctl button:hover{background:rgba(var(--g-rgb),.18);border-color:var(--line2)}
+#gctl button.act{background:rgba(var(--g-rgb),.26);border-color:var(--g);color:var(--onbg);font-weight:700;box-shadow:0 0 14px rgba(var(--g-rgb),.4)}
 #gctl .tag{font-size:9px;color:var(--dim);letter-spacing:.14em;padding:0 3px}
 
 /* ---------- windows ---------- */
 .win{position:absolute;z-index:20;min-width:150px;min-height:74px;display:flex;flex-direction:column;
-  background:linear-gradient(180deg,rgba(4,22,15,.88),rgba(2,12,9,.86));
+  background:linear-gradient(180deg,rgba(var(--panel2-rgb),.88),rgba(var(--hdr-rgb),.86));
   border:1px solid var(--line);border-radius:9px;backdrop-filter:blur(8px);
-  box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 22px rgba(61,255,154,.045);
+  box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 22px rgba(var(--g-rgb),.045);
   animation:winIn .32s cubic-bezier(.2,.8,.3,1) both}
 @keyframes winIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
 .win::before,.win::after{content:"";position:absolute;width:9px;height:9px;border:1px solid var(--g);opacity:.5;pointer-events:none}
@@ -100,28 +105,28 @@ input{font:inherit;color:inherit}
 .win.min{min-height:0}
 .win.drag{box-shadow:0 18px 46px rgba(0,0,0,.66),0 0 0 1px var(--line2);z-index:60;transition:none}
 .win .hd{display:flex;align-items:center;gap:6px;padding:5px 7px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(61,255,154,.12),rgba(61,255,154,.02));cursor:grab;user-select:none;border-radius:8px 8px 0 0;flex:0 0 auto}
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.12),rgba(var(--g-rgb),.02));cursor:grab;user-select:none;border-radius:8px 8px 0 0;flex:0 0 auto}
 .win .hd:active{cursor:grabbing}
 .win .ttl{flex:1;font-size:10px;letter-spacing:.14em;color:var(--g);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-shadow:0 0 10px rgba(61,255,154,.45)}
+  text-shadow:0 0 10px rgba(var(--g-rgb),.45)}
 .win .hd b{color:var(--dim);font-weight:400}
 .win .hb{width:16px;height:16px;display:grid;place-items:center;border:1px solid var(--faint);border-radius:4px;
   font-size:10px;line-height:1;color:var(--dim);transition:.15s;flex:0 0 auto}
-.win .hb:hover{color:var(--g);border-color:var(--line2);background:rgba(61,255,154,.14)}
+.win .hb:hover{color:var(--g);border-color:var(--line2);background:rgba(var(--g-rgb),.14)}
 .win .body{flex:1;overflow:auto;padding:7px 8px;font-size:11px;line-height:1.5;scrollbar-width:thin;
-  scrollbar-color:rgba(61,255,154,.5) transparent}
+  scrollbar-color:rgba(var(--g-rgb),.5) transparent}
 .win .body::-webkit-scrollbar{width:5px;height:5px}
-.win .body::-webkit-scrollbar-thumb{background:rgba(61,255,154,.4);border-radius:3px}
+.win .body::-webkit-scrollbar-thumb{background:rgba(var(--g-rgb),.4);border-radius:3px}
 .win .rs{position:absolute;right:0;bottom:0;width:14px;height:14px;cursor:nwse-resize;z-index:3}
 .win .rs::after{content:"";position:absolute;right:3px;bottom:3px;width:6px;height:6px;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
 .win .body p{margin:0 0 5px}
-.row{display:flex;justify-content:space-between;gap:8px;padding:1px 0;border-bottom:1px dashed rgba(61,255,154,.10)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:1px 0;border-bottom:1px dashed rgba(var(--g-rgb),.10)}
 .row:last-child{border-bottom:0}
 .row .k{color:var(--dim);font-size:10px;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row .v{color:var(--g);text-align:right;white-space:nowrap}
 .v.ok{color:var(--g2)}.v.warn{color:var(--amber)}.v.bad{color:var(--red)}
 .bar{height:5px;border:1px solid var(--faint);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.4);margin-top:1px}
-.bar>i{display:block;height:100%;background:linear-gradient(90deg,#0f8f5f,var(--g));box-shadow:0 0 10px rgba(61,255,154,.6);
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gdark),var(--g));box-shadow:0 0 10px rgba(var(--g-rgb),.6);
   transition:width .5s ease}
 .bar.w>i{background:linear-gradient(90deg,#8a6a12,var(--amber));box-shadow:0 0 10px rgba(255,200,87,.5)}
 .bar.b>i{background:linear-gradient(90deg,#8a1630,var(--red));box-shadow:0 0 10px rgba(255,84,112,.5)}
@@ -132,58 +137,58 @@ input{font:inherit;color:inherit}
 #consoleOut .c-warn{color:var(--amber)}
 #consoleOut .c-ok{color:var(--g2)}
 #consoleOut .c-bad{color:var(--red)}
-#consoleOut .c-cmd{color:#eafff6}
+#consoleOut .c-cmd{color:var(--ink)}
 .caret{display:inline-block;width:6px;height:11px;background:var(--g);vertical-align:-1px;animation:blink 1s steps(1) infinite;box-shadow:0 0 8px var(--g)}
 @keyframes blink{50%{opacity:0}}
 .cmdline{display:flex;align-items:center;gap:5px;margin-top:5px;border-top:1px solid var(--faint);padding-top:5px}
 .cmdline span{color:var(--g2);font-size:10.5px;white-space:nowrap}
 #cmdIn{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--g);font-size:10.5px;padding:2px 0}
-#cmdIn::placeholder{color:rgba(87,169,134,.6)}
+#cmdIn::placeholder{color:rgba(var(--dim-rgb),.6)}
 .logline{font-size:10px;line-height:1.5;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   animation:logIn .3s ease both}
 @keyframes logIn{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:none}}
 .logline b{color:var(--g)}
-.logline .t{color:rgba(87,169,134,.85)}
+.logline .t{color:rgba(var(--dim-rgb),.85)}
 .logline.alert b{color:var(--amber)}
 .logline.bad b{color:var(--red)}
 .file{display:flex;align-items:center;gap:6px;padding:3px 5px;border-radius:5px;cursor:pointer;transition:.14s;font-size:10.5px}
-.file:hover{background:rgba(61,255,154,.12)}
+.file:hover{background:rgba(var(--g-rgb),.12)}
 .file .ic{color:var(--g2);opacity:.9}
 .file .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .file .sz{color:var(--dim);font-size:9px}
-.node{display:flex;align-items:center;gap:6px;font-size:9.5px;padding:0.5px 0;border-bottom:1px dashed rgba(61,255,154,.09)}
+.node{display:flex;align-items:center;gap:6px;font-size:9.5px;padding:0.5px 0;border-bottom:1px dashed rgba(var(--g-rgb),.09)}
 .node .dot{width:6px;height:6px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g);flex:0 0 auto}
 .node .dot.warn{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .node .dot.bad{background:var(--red);box-shadow:0 0 8px var(--red);animation:pulse .9s infinite}
 .node .nm{flex:1;color:var(--g)}
 .node .st{font-size:9px;letter-spacing:.1em;color:var(--dim)}
 .btnline{width:100%;margin-top:5px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;font-size:10px;
-  letter-spacing:.1em;color:var(--g);background:rgba(61,255,154,.07);transition:.15s}
-.btnline:hover{background:rgba(61,255,154,.18);border-color:var(--line2);box-shadow:0 0 14px rgba(61,255,154,.25)}
+  letter-spacing:.1em;color:var(--g);background:rgba(var(--g-rgb),.07);transition:.15s}
+.btnline:hover{background:rgba(var(--g-rgb),.18);border-color:var(--line2);box-shadow:0 0 14px rgba(var(--g-rgb),.25)}
 .btnline.danger{border-color:rgba(255,84,112,.5);color:#ffb3c0;background:rgba(255,84,112,.10)}
 .btnline.danger:hover{background:rgba(255,84,112,.22);box-shadow:0 0 16px rgba(255,84,112,.3)}
 .sw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;font-size:10px;cursor:pointer}
 .sw .k{color:var(--dim);letter-spacing:.06em}
 .sw .val{font-size:9.5px;letter-spacing:.1em;padding:1px 6px;border-radius:20px;border:1px solid var(--line);
-  color:var(--g);background:rgba(61,255,154,.12)}
+  color:var(--g);background:rgba(var(--g-rgb),.12)}
 .sw .val.off{color:var(--red);border-color:rgba(255,84,112,.45);background:rgba(255,84,112,.12)}
 canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid var(--faint);border-radius:5px;background:rgba(0,0,0,.35)}
 #radarCv{display:block;width:100%;height:calc(100% - 18px);min-height:80px}
-#accessBig{font-size:12px;letter-spacing:.2em;color:var(--g2);text-align:center;text-shadow:0 0 16px rgba(0,255,200,.7);
+#accessBig{font-size:12px;letter-spacing:.2em;color:var(--g2);text-align:center;text-shadow:0 0 16px rgba(var(--g2-rgb),.7);
   padding:1px 0 0;animation:accessGlow 2.4s ease-in-out infinite}
-@keyframes accessGlow{50%{opacity:.62;text-shadow:0 0 26px rgba(0,255,200,.9)}}
+@keyframes accessGlow{50%{opacity:.62;text-shadow:0 0 26px rgba(var(--g2-rgb),.9)}}
 
 /* ---------- dock ---------- */
 #dock{position:fixed;left:0;right:0;bottom:0;height:56px;z-index:8000;display:flex;align-items:center;gap:6px;
-  padding:0 8px;background:linear-gradient(180deg,rgba(2,12,9,.66),rgba(2,12,9,.96));
+  padding:0 8px;background:linear-gradient(180deg,rgba(var(--hdr-rgb),.66),rgba(var(--hdr-rgb),.96));
   border-top:1px solid var(--line);backdrop-filter:blur(10px)}
 #dock .lead{font-size:9.5px;letter-spacing:.16em;color:var(--dim);padding-right:4px;flex:0 0 auto}
 #dockScroll{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;flex:1;min-width:0;padding:3px 0;scrollbar-width:none}
 #dockScroll::-webkit-scrollbar{display:none}
-.dbtn{flex:0 0 auto;height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;font-size:9px;
-  letter-spacing:.1em;color:var(--dim);background:rgba(61,255,154,.05);transition:.15s;display:flex;align-items:center;gap:5px;white-space:nowrap}
-.dbtn:hover{color:var(--g);border-color:var(--line2);background:rgba(61,255,154,.14)}
-.dbtn.on{color:#031a10;background:var(--g);border-color:var(--g);font-weight:700;box-shadow:0 0 14px rgba(61,255,154,.45)}
+.dbtn{flex:0 0 auto;height:30px;padding:0 6px;border:1px solid var(--line);border-radius:6px;font-size:8.5px;
+  letter-spacing:.1em;color:var(--dim);background:rgba(var(--g-rgb),.05);transition:.15s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.dbtn:hover{color:var(--g);border-color:var(--line2);background:rgba(var(--g-rgb),.14)}
+.dbtn.on{color:var(--onbg);background:var(--g);border-color:var(--g);font-weight:700;box-shadow:0 0 14px rgba(var(--g-rgb),.45)}
 .dbtn svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #dock .pinned{display:flex;gap:5px;flex:0 0 auto;padding-left:5px;border-left:1px solid var(--faint)}
 .dbtn.hot{color:var(--amber);border-color:rgba(255,200,87,.42);background:rgba(255,200,87,.08)}
@@ -199,74 +204,74 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 }
 
 /* ---------- boot ---------- */
-#boot{position:fixed;inset:0;z-index:9500;background:#01050a;display:flex;flex-direction:column;
+#boot{position:fixed;inset:0;z-index:9500;background:var(--bg3);display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;padding:6vh 5vw;overflow:hidden;transition:opacity .7s,visibility .7s}
 #boot.gone{opacity:0;visibility:hidden;pointer-events:none}
 #bootEarth{position:absolute;inset:0;z-index:0}
 #bootEarth canvas{display:block;width:100%;height:100%}
 #boot .veil{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:radial-gradient(75% 62% at 50% 48%,rgba(0,0,0,0) 40%,rgba(1,6,10,.82) 100%)}
+  background:radial-gradient(75% 62% at 50% 48%,rgba(0,0,0,0) 40%,rgba(var(--bg3-rgb),.82) 100%)}
 #boot .btop,#boot .bbot{position:relative;z-index:2;width:100%;max-width:820px;text-align:center}
 #boot .btop{display:flex;flex-direction:column;align-items:center;gap:5px}
 #boot h1{margin:0;font-size:clamp(17px,3.4vw,30px);letter-spacing:.3em;color:var(--g);
-  text-shadow:0 0 22px rgba(61,255,154,.7);font-weight:700}
+  text-shadow:0 0 22px rgba(var(--g-rgb),.7);font-weight:700}
 #boot .sub{font-size:clamp(9px,1.5vw,11px);letter-spacing:.24em;color:var(--dim)}
 #boot .bbot{display:flex;flex-direction:column;align-items:center;gap:12px}
-#bootClock{font-size:clamp(38px,10vw,84px);letter-spacing:.1em;line-height:1;color:#eafff6;
-  text-shadow:0 0 30px rgba(61,255,154,.55),0 0 70px rgba(0,255,200,.25)}
+#bootClock{font-size:clamp(38px,10vw,84px);letter-spacing:.1em;line-height:1;color:var(--ink);
+  text-shadow:0 0 30px rgba(var(--g-rgb),.55),0 0 70px rgba(var(--g2-rgb),.25)}
 #bootDate{font-size:clamp(10px,1.8vw,12px);letter-spacing:.14em;color:var(--dim)}
 #bootDate b{color:var(--g)}
 #bootBar{width:min(420px,72vw);height:4px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:rgba(0,0,0,.5)}
-#bootBar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f8f5f,var(--g));box-shadow:0 0 14px var(--g);transition:width .3s}
+#bootBar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gdark),var(--g));box-shadow:0 0 14px var(--g);transition:width .3s}
 #bootStep{font-size:10px;letter-spacing:.16em;color:var(--dim);min-height:14px}
 #bootGo{padding:9px 26px;border:1px solid var(--line2);border-radius:8px;font-size:11px;letter-spacing:.24em;
-  color:var(--g);background:rgba(61,255,154,.1);transition:.18s}
-#bootGo:hover{background:var(--g);color:#031a10;box-shadow:0 0 26px rgba(61,255,154,.55)}
+  color:var(--g);background:rgba(var(--g-rgb),.1);transition:.18s}
+#bootGo:hover{background:var(--g);color:var(--onbg);box-shadow:0 0 26px rgba(var(--g-rgb),.55)}
 
 /* ---------- overlays / modals ---------- */
 .ov{position:fixed;inset:0;z-index:9200;display:none;place-items:center;padding:18px;
-  background:radial-gradient(90% 80% at 50% 40%,rgba(2,16,12,.86),rgba(0,4,8,.95));backdrop-filter:blur(6px)}
+  background:radial-gradient(90% 80% at 50% 40%,rgba(var(--ov-rgb),.86),rgba(0,4,8,.95));backdrop-filter:blur(6px)}
 .ov.open{display:grid;animation:ovIn .25s ease both}
 @keyframes ovIn{from{opacity:0}to{opacity:1}}
 .card{width:min(980px,96vw);max-height:min(88vh,900px);display:flex;flex-direction:column;
-  background:linear-gradient(180deg,rgba(4,24,17,.97),rgba(2,10,8,.98));
-  border:1px solid var(--line2);border-radius:12px;box-shadow:0 26px 80px rgba(0,0,0,.7),inset 0 0 40px rgba(61,255,154,.06);
+  background:linear-gradient(180deg,rgba(var(--panel2-rgb),.97),rgba(var(--panel-rgb),.98));
+  border:1px solid var(--line2);border-radius:12px;box-shadow:0 26px 80px rgba(0,0,0,.7),inset 0 0 40px rgba(var(--g-rgb),.06);
   overflow:hidden;animation:cardIn .3s cubic-bezier(.2,.8,.3,1) both}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 .card .ch{display:flex;align-items:center;gap:9px;padding:10px 13px;border-bottom:1px solid var(--line);
-  background:linear-gradient(180deg,rgba(61,255,154,.14),rgba(61,255,154,.02));flex:0 0 auto}
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.14),rgba(var(--g-rgb),.02));flex:0 0 auto}
 .card .ch h3{margin:0;font-size:11.5px;letter-spacing:.18em;color:var(--g);font-weight:700}
-.card .ch .badge{font-size:9px;letter-spacing:.1em;color:var(--g2);border:1px solid var(--line);border-radius:20px;padding:2px 8px;background:rgba(61,255,154,.1)}
+.card .ch .badge{font-size:9px;letter-spacing:.1em;color:var(--g2);border:1px solid var(--line);border-radius:20px;padding:2px 8px;background:rgba(var(--g-rgb),.1)}
 .card .ch .spacer{flex:1}
-.card .cb{padding:12px 13px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(61,255,154,.5) transparent}
+.card .cb{padding:12px 13px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(var(--g-rgb),.5) transparent}
 .card .cb::-webkit-scrollbar{width:6px}
-.card .cb::-webkit-scrollbar-thumb{background:rgba(61,255,154,.42);border-radius:3px}
+.card .cb::-webkit-scrollbar-thumb{background:rgba(var(--g-rgb),.42);border-radius:3px}
 .xbtn{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;color:var(--dim);transition:.15s}
 .xbtn:hover{color:var(--red);border-color:rgba(255,84,112,.55);background:rgba(255,84,112,.12)}
 
 /* apps directory */
 #appsQ{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.4);
   outline:0;color:var(--g);font-size:11px;letter-spacing:.04em;transition:.15s}
-#appsQ:focus{border-color:var(--g);box-shadow:0 0 18px rgba(61,255,154,.28)}
-#appsQ::placeholder{color:rgba(87,169,134,.7)}
+#appsQ:focus{border-color:var(--g);box-shadow:0 0 18px rgba(var(--g-rgb),.28)}
+#appsQ::placeholder{color:rgba(var(--dim-rgb),.7)}
 #appsChips{display:flex;gap:5px;overflow-x:auto;padding:9px 0 3px;scrollbar-width:none}
 #appsChips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;padding:4px 9px;border:1px solid var(--line);border-radius:20px;font-size:9.5px;letter-spacing:.06em;
-  color:var(--dim);background:rgba(61,255,154,.05);transition:.15s;white-space:nowrap}
-.chip:hover{color:var(--g);border-color:var(--line2);background:rgba(61,255,154,.14)}
-.chip.on{color:#031a10;background:var(--g);border-color:var(--g);font-weight:700;box-shadow:0 0 12px rgba(61,255,154,.4)}
+  color:var(--dim);background:rgba(var(--g-rgb),.05);transition:.15s;white-space:nowrap}
+.chip:hover{color:var(--g);border-color:var(--line2);background:rgba(var(--g-rgb),.14)}
+.chip.on{color:var(--onbg);background:var(--g);border-color:var(--g);font-weight:700;box-shadow:0 0 12px rgba(var(--g-rgb),.4)}
 #appsCount{font-size:9.5px;letter-spacing:.1em;color:var(--dim);padding:6px 0 2px}
 #appsCount b{color:var(--g2)}
 #appsGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding-top:4px}
 @media(max-width:900px){#appsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){#appsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .appcard{position:relative;display:flex;flex-direction:column;gap:3px;padding:8px 9px 8px 10px;border:1px solid var(--line);
-  border-radius:8px;background:linear-gradient(150deg,rgba(61,255,154,.09),rgba(61,255,154,.02));
+  border-radius:8px;background:linear-gradient(150deg,rgba(var(--g-rgb),.09),rgba(var(--g-rgb),.02));
   text-decoration:none;color:inherit;transition:.16s;overflow:hidden;min-height:56px}
-.appcard:hover{transform:translateY(-2px);border-color:var(--g);background:linear-gradient(150deg,rgba(61,255,154,.2),rgba(94,234,212,.06));
-  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(61,255,154,.35)}
-.appcard .num{position:absolute;right:6px;top:5px;font-size:8.5px;color:rgba(87,169,134,.65)}
-.appcard .nm{font-size:10px;line-height:1.3;color:#eafff6;font-weight:600;padding-right:16px;
+.appcard:hover{transform:translateY(-2px);border-color:var(--g);background:linear-gradient(150deg,rgba(var(--g-rgb),.2),rgba(94,234,212,.06));
+  box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 1px rgba(var(--g-rgb),.35)}
+.appcard .num{position:absolute;right:6px;top:5px;font-size:8.5px;color:rgba(var(--dim-rgb),.65)}
+.appcard .nm{font-size:10px;line-height:1.3;color:var(--ink);font-weight:600;padding-right:16px;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .appcard .cat{font-size:8.5px;letter-spacing:.05em;color:var(--g2);opacity:.85;display:-webkit-box;-webkit-line-clamp:1;
   -webkit-box-orient:vertical;overflow:hidden}
@@ -286,19 +291,19 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 
 /* toast */
 #toast{position:fixed;left:50%;bottom:74px;transform:translate(-50%,14px);z-index:9400;opacity:0;pointer-events:none;
-  padding:7px 14px;border:1px solid var(--line2);border-radius:7px;background:rgba(3,20,14,.95);color:var(--g);
-  font-size:10px;letter-spacing:.1em;transition:.28s;box-shadow:0 0 22px rgba(61,255,154,.28);max-width:86vw;text-align:center}
+  padding:7px 14px;border:1px solid var(--line2);border-radius:7px;background:rgba(var(--panel-rgb),.95);color:var(--g);
+  font-size:10px;letter-spacing:.1em;transition:.28s;box-shadow:0 0 22px rgba(var(--g-rgb),.28);max-width:86vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* help */
 .hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
-.hcard{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:rgba(61,255,154,.05)}
+.hcard{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:rgba(var(--g-rgb),.05)}
 .hcard h4{margin:0 0 3px;font-size:10px;letter-spacing:.12em;color:var(--g)}
 .hcard p{margin:0;font-size:9.5px;line-height:1.55;color:var(--dim)}
 .kbd{display:inline-block;padding:0 5px;border:1px solid var(--line);border-radius:4px;font-size:9px;color:var(--g);background:rgba(0,0,0,.35)}
 .cred{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 0 2px;font-size:9.5px;color:var(--dim);letter-spacing:.06em}
-.cred a{color:var(--g2);text-decoration:none;border-bottom:1px dotted rgba(0,255,200,.45)}
-.cred a:hover{color:#eafff6}
+.cred a{color:var(--g2);text-decoration:none;border-bottom:1px dotted rgba(var(--g2-rgb),.45)}
+.cred a:hover{color:var(--ink)}
 
 /* ---------- compact (layar pendek) ---------- */
 @media (max-height:820px) and (min-width:901px){
@@ -338,6 +343,107 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 }
 @media(min-width:901px){#winWrap{position:absolute;inset:0;pointer-events:none}
   #winWrap .win{pointer-events:auto}}
+
+/* ---------- dock terpusat + tombol tema ---------- */
+#dock{justify-content:center;gap:5px;padding:0 6px}
+@media(max-width:1560px){
+  #dock .lead{display:none}
+  #dock{gap:4px}
+  #dFs{width:32px;padding:0;justify-content:center;font-size:0}
+}
+#dockScroll{flex:0 1 auto;max-width:max-content}
+#dTheme .swdot{width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);flex:0 0 auto}
+
+/* palet tema */
+#themePop{position:fixed;left:50%;bottom:64px;z-index:8600;width:min(300px,calc(100vw - 20px));display:none;padding:8px;
+  border:1px solid var(--line2);border-radius:12px;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(var(--panel2-rgb),.98),rgba(var(--panel-rgb),.99));
+  box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 30px rgba(var(--g-rgb),.06);backdrop-filter:blur(12px)}
+#themePop.open{display:block;animation:tpop .22s ease both}
+@keyframes tpop{from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#themePop .tp-hd{font-size:9px;letter-spacing:.2em;color:var(--dim);padding:2px 6px 7px;display:flex;justify-content:space-between;align-items:center}
+#themePop .tp-hd b{color:var(--g);letter-spacing:.14em}
+.themeRow{display:flex;align-items:center;gap:9px;width:100%;padding:7px 8px;border-radius:8px;font-size:10px;
+  letter-spacing:.1em;color:var(--dim);transition:.15s;border:1px solid transparent}
+.themeRow:hover{background:rgba(var(--g-rgb),.10);color:var(--g);border-color:var(--line)}
+.themeRow.on{color:var(--g);border-color:var(--line2);background:rgba(var(--g-rgb),.14)}
+.themeRow .sw2{width:24px;height:13px;border-radius:4px;flex:0 0 auto;box-shadow:0 0 12px currentColor}
+.themeRow .nm{flex:1;text-align:left}
+.themeRow .ck{font-size:11px;opacity:0}
+.themeRow.on .ck{opacity:1}
+
+/* ---------- HACKER AI ---------- */
+#aiPanel{position:fixed;right:14px;bottom:66px;z-index:8550;width:min(430px,calc(100vw - 20px));height:min(70vh,600px);
+  display:none;flex-direction:column;border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--panel2-rgb),.985),rgba(var(--panel-rgb),.99));
+  box-shadow:0 26px 70px rgba(0,0,0,.7),inset 0 0 46px rgba(var(--g-rgb),.06);backdrop-filter:blur(14px)}
+#aiPanel.open{display:flex;animation:aiIn .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes aiIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+#aiPanel .ah{display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.16),rgba(var(--g-rgb),.02));flex:0 0 auto}
+#aiPanel .ah .dot{width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:pulse 1.6s infinite;flex:0 0 auto}
+#aiPanel .ah h3{margin:0;font-size:11px;letter-spacing:.18em;color:var(--g)}
+#aiPanel .ah .badge{font-size:8px;letter-spacing:.1em;color:var(--g2);border:1px solid var(--line);border-radius:20px;padding:1px 7px;background:rgba(var(--g-rgb),.10)}
+#aiPanel .ah .spacer{flex:1}
+#aiLog{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:9px;scrollbar-width:thin;scrollbar-color:rgba(var(--g-rgb),.45) transparent}
+#aiLog::-webkit-scrollbar{width:5px}
+#aiLog::-webkit-scrollbar-thumb{background:rgba(var(--g-rgb),.4);border-radius:3px}
+.msg{font-size:11px;line-height:1.55;animation:mIn .28s ease both}
+@keyframes mIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.u{align-self:flex-end;max-width:86%;padding:7px 10px;border-radius:10px 10px 3px 10px;
+  background:rgba(var(--g-rgb),.16);border:1px solid var(--line);color:var(--g);word-break:break-word}
+.msg.b{align-self:stretch}
+.aiCard{position:relative;border:1px solid var(--line);border-radius:11px;padding:10px 11px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(var(--g-rgb),.07),rgba(0,0,0,.22))}
+.aiCard::before{content:"";position:absolute;inset:0;border-radius:11px;padding:1px;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(var(--g-rgb),0),rgba(var(--g-rgb),.8),rgba(var(--g2-rgb),.55),rgba(var(--g-rgb),0));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.5;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.aiCard h5{margin:9px 0 3px;font-size:8.5px;letter-spacing:.18em;color:var(--g2)}
+.aiCard h5:first-of-type{margin-top:1px}
+.aiCard p{margin:0;color:var(--ink);opacity:.93;word-break:break-word}
+.aiCard .ttl{font-size:10.5px;letter-spacing:.1em;color:var(--g);font-weight:700;margin:0 0 6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.aiCard .tag{font-size:7.5px;letter-spacing:.1em;border:1px solid var(--line);border-radius:20px;padding:1px 6px;color:var(--dim);font-weight:400}
+.aiThumb{width:100%;max-height:130px;object-fit:cover;border-radius:8px;border:1px solid var(--line);margin:6px 0 2px;display:block}
+.aiVis{margin:8px 0 2px;border:1px solid var(--faint);border-radius:8px;padding:7px 8px;background:rgba(0,0,0,.25)}
+.aiVis .cap{font-size:8px;letter-spacing:.12em;color:var(--dim);margin-top:4px}
+.aiVis svg{display:block;width:100%;height:auto}
+.srcs{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.srcs a{font-size:8px;letter-spacing:.06em;padding:3px 7px;border-radius:20px;border:1px solid var(--line);
+  color:var(--g);background:rgba(var(--g-rgb),.08);text-decoration:none;transition:.15s}
+.srcs a:hover{background:rgba(var(--g-rgb),.2);box-shadow:0 0 12px rgba(var(--g-rgb),.3)}
+.aiActs{display:flex;gap:5px;margin-top:8px}
+.aiActs button{font-size:8px;letter-spacing:.1em;padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--g);background:rgba(var(--g-rgb),.07);transition:.15s}
+.aiActs button:hover{background:rgba(var(--g-rgb),.2)}
+.typing{display:inline-flex;gap:3px;align-items:center;padding:4px 2px}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--g);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+#aiForm{display:flex;gap:6px;padding:8px 9px;border-top:1px solid var(--line);background:rgba(0,0,0,.28);flex:0 0 auto}
+#aiIn{flex:1;min-width:0;background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:0;color:var(--g);font-size:11px}
+#aiIn:focus{border-color:var(--g);box-shadow:0 0 0 2px rgba(var(--g-rgb),.12)}
+#aiSend{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border:1px solid var(--line2);border-radius:9px;
+  background:rgba(var(--g-rgb),.14);color:var(--g);transition:.15s}
+#aiSend:hover{background:var(--g);color:var(--onbg);box-shadow:0 0 18px rgba(var(--g-rgb),.5)}
+#aiSend svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.aiChips{display:flex;gap:4px;flex-wrap:wrap;padding:0 9px 8px;flex:0 0 auto}
+.aiChips button{font-size:8px;letter-spacing:.06em;padding:3px 7px;border-radius:20px;border:1px solid var(--faint);color:var(--dim);transition:.15s}
+.aiChips button:hover{color:var(--g);border-color:var(--line2);background:rgba(var(--g-rgb),.1)}
+@media(max-width:1400px){
+  #dAi{width:32px;padding:0;justify-content:center;font-size:0;gap:0}
+}
+@media(max-width:900px){
+  #dockScroll{flex:1 1 auto;max-width:none}
+  #radarCv{height:150px}
+}
+@media(max-width:640px){
+  #aiPanel{left:8px;right:8px;bottom:62px;width:auto;height:min(64vh,520px)}
+  #aiIn{font-size:16px}
+  #dTheme,#dAi{width:34px;padding:0;justify-content:center;font-size:0;gap:0}
+  #dApps{font-size:8px;padding:0 6px}
+}
 </style>
 </head>
 <body>
@@ -388,6 +494,14 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
     <span class="lead">HUD:</span>
     <div id="dockScroll"></div>
     <div class="pinned">
+      <button class="dbtn" id="dTheme" title="Color Theme (T)">
+        <span class="swdot"></span>
+        COLOR THEME
+      </button>
+      <button class="dbtn" id="dAi" title="Chatbot Hacker AI (C)">
+        <svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3a4 4 0 0 0 4 4h1"/><path d="M12 3a7 7 0 0 1 7 7v3a4 4 0 0 1-4 4h-1"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="9.5" r="1"/><path d="M9 17v2.5a1.5 1.5 0 0 0 3 0V17"/></svg>
+        HACKER AI
+      </button>
       <button class="dbtn hot" id="dApps" title="My Aplikasi (A)">
         <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
         MY APLIKASI
@@ -398,6 +512,32 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
       </button>
     </div>
   </nav>
+
+  <!-- PALET TEMA -->
+  <div id="themePop">
+    <div class="tp-hd"><span>COLOR THEME</span><b id="themeNow">METRIC GREEN</b></div>
+    <div id="themeList"></div>
+  </div>
+
+  <!-- CHATBOT HACKER AI -->
+  <section id="aiPanel">
+    <div class="ah">
+      <span class="dot"></span>
+      <h3>HACKER AI</h3>
+      <span class="badge" id="aiBadge">ONLINE</span>
+      <span class="spacer"></span>
+      <button class="xbtn" id="aiMin" title="Kecilkan">_</button>
+      <button class="xbtn" id="aiClose" title="Tutup">✕</button>
+    </div>
+    <div id="aiLog"></div>
+    <div class="aiChips" id="aiChips"></div>
+    <form id="aiForm" autocomplete="off">
+      <input id="aiIn" placeholder="Tanya apa saja…" aria-label="Pertanyaan untuk Hacker AI">
+      <button id="aiSend" type="submit" title="Kirim">
+        <svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 8 6 8-16-8z"/></svg>
+      </button>
+    </form>
+  </section>
 
   <!-- BOOT -->
   <div id="boot">
@@ -449,6 +589,8 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
           <div class="hcard"><h4>KONSOL</h4><p>Ketik perintah di konsol: <b>nmap</b>, <b>scan</b>, <b>trace</b>, <b>decrypt</b>, <b>earth</b>, <b>apps</b>, <b>alarm</b>, <b>clear</b>, <b>help</b>.</p></div>
           <div class="hcard"><h4>MY APLIKASI</h4><p>Tombol <b>MY APLIKASI</b> di dock atau tekan <span class="kbd">A</span> membuka direktori seluruh aplikasi Anda dengan pencarian dan kategori.</p></div>
           <div class="hcard"><h4>LAYAR PENUH</h4><p>Tekan <span class="kbd">F</span> atau tombol FULLSCREEN untuk menyembunyikan bilah browser, cocok untuk prank atau latar streaming.</p></div>
+          <div class="hcard"><h4>COLOR THEME</h4><p>Tombol <b>COLOR THEME</b> di dock atau tekan <span class="kbd">T</span> membuka palet lima tema: <b>Cyber Cyan</b>, <b>Amber Phosphor</b>, <b>Red Alert</b>, <b>Synth Purple</b>, dan <b>Metric Green</b>. Warna globe, canvas, dan seluruh panel ikut berubah.</p></div>
+          <div class="hcard"><h4>HACKER AI</h4><p>Tombol <b>HACKER AI</b> atau tekan <span class="kbd">C</span> membuka chatbot pintar: ringkasan, detail teknis, visual, saran, kesimpulan, dan tautan sumber Wikipedia, Google, serta AI lain. Bisa juga memerintah: "tema amber", "matikan bumi", "buka my aplikasi".</p></div>
           <div class="hcard"><h4>ALARM BREACH</h4><p>Tombol <b>TRIGGER BREACH ALARM</b> memicu alarm merah layar penuh. Tutup dengan klik atau <span class="kbd">Esc</span>.</p></div>
         </div>
         <div style="display:flex;justify-content:center;margin-top:12px">
@@ -486,8 +628,9 @@ canvas.mini{display:block;width:100%;height:38px;margin-top:3px;border:1px solid
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 /* =========================================================
-   HACKER SCREEN HUD PRO v1.0
-   Bumi 3D realistis + wireframe, jendela HUD, My Aplikasi
+   HACKER SCREEN HUD PRO v1.1
+   Bumi 3D realistis + wireframe, jendela HUD, My Aplikasi,
+   Color Theme 5 palet, chatbot Hacker AI bersumber
    ========================================================= */
 const $ = (s,r)=> (r||document).querySelector(s);
 const $$ = (s,r)=> Array.from((r||document).querySelectorAll(s));
@@ -610,6 +753,7 @@ class Globe {
     this.host.appendChild(this.renderer.domElement);
 
     this.group = new THREE.Group();
+    this.themed = [];
     this.group.rotation.x = this.rotX;
     this.scene.add(this.group);
 
@@ -617,6 +761,7 @@ class Globe {
     this.scene.add(new THREE.AmbientLight(0x9fb8d4, 1.9));
     const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(320, 140, 260); this.scene.add(key);
     const rim = new THREE.DirectionalLight(0x2affc8, 0.7); rim.position.set(-300,-120,-220); this.scene.add(rim);
+    this.rim = rim; this.themed.push({m:rim, k:'g2'});
     const fill = new THREE.DirectionalLight(0xffffff, 1.15); fill.position.set(0, 0, 520); this.scene.add(fill);
 
     /* bintang */
@@ -627,6 +772,7 @@ class Globe {
     }
     sg.setAttribute('position', new THREE.Float32BufferAttribute(sp,3));
     this.stars = new THREE.Points(sg, new THREE.PointsMaterial({color:0xbfffe6, size:2.2, transparent:true, opacity:.72, sizeAttenuation:true}));
+    this.themed.push({m:this.stars.material, k:'ink'});
     this.scene.add(this.stars);
 
     /* bola realistis */
@@ -661,6 +807,7 @@ class Globe {
       map: glowTex(), color:0x4fd6ff, transparent:true, opacity:0.85,
       blending:THREE.AdditiveBlending, depthWrite:false
     }));
+    this.themed.push({m:this.atmo.material, k:'g2'});
     this.atmo.scale.set(this.R*3.1, this.R*3.1, 1);
     this.group.add(this.atmo);
 
@@ -669,9 +816,13 @@ class Globe {
     this.wire.visible = false;
     this.group.add(this.wire);
     const wm = new THREE.LineBasicMaterial({color:0x2effa8, transparent:true, opacity:0.2});
-    this.wire.add(new THREE.Mesh(new THREE.SphereGeometry(this.R*1.001, 40, 26), new THREE.MeshBasicMaterial({color:0x0affa0, wireframe:true, transparent:true, opacity:0.17})));
+    this.themed.push({m:wm, k:'g'});
+    const wireMeshMat = new THREE.MeshBasicMaterial({color:0x0affa0, wireframe:true, transparent:true, opacity:0.17});
+    this.themed.push({m:wireMeshMat, k:'g'});
+    this.wire.add(new THREE.Mesh(new THREE.SphereGeometry(this.R*1.001, 40, 26), wireMeshMat));
     /* garis benua */
     const landMat = new THREE.LineBasicMaterial({color:0x6dffc0, transparent:true, opacity:0.98});
+    this.themed.push({m:landMat, k:'g'});
     const pts = [];
     LAND.forEach(poly=>{
       for(let i=0;i<poly.length-2;i+=2){
@@ -687,6 +838,7 @@ class Globe {
     /* lapisan kedua tipis: memberi kesan garis hologram lebih tebal */
     const glowMat = new THREE.LineBasicMaterial({color:0x9dffd0, transparent:true, opacity:0.45,
       blending:THREE.AdditiveBlending, depthWrite:false});
+    this.themed.push({m:glowMat, k:'g2'});
     const lg2 = new THREE.BufferGeometry();
     lg2.setAttribute('position', new THREE.Float32BufferAttribute(pts,3));
     const glowLines = new THREE.LineSegments(lg2, glowMat);
@@ -694,6 +846,7 @@ class Globe {
     this.wire.add(glowLines);
     /* grid lintang & bujur */
     const gm = new THREE.LineBasicMaterial({color:0x1de08c, transparent:true, opacity:0.24});
+    this.themed.push({m:gm, k:'g'});
     for(let lat=-60; lat<=60; lat+=30){
       const p=[]; for(let lon=-180; lon<=180; lon+=4){ const v=ll2v(lat,lon,this.R*1.002); p.push(v.x,v.y,v.z); }
       const g=new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p,3));
@@ -706,16 +859,25 @@ class Globe {
     }
     const eq = new THREE.Line(
       (()=>{ const p=[]; for(let lon=-180;lon<=180;lon+=2){ const v=ll2v(0,lon,this.R*1.006); p.push(v.x,v.y,v.z);} const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); return g; })(),
-      new THREE.LineBasicMaterial({color:0x3dff9a, transparent:true, opacity:0.7})
+      (()=>{ const m = new THREE.LineBasicMaterial({color:0x3dff9a, transparent:true, opacity:0.7}); this.themed.push({m, k:'g2'}); return m; })()
     );
     this.wire.add(eq);
 
     if(!this.boot) this.buildNodes();
+    this.applyTheme((typeof TH !== 'undefined' && TH.t) || null);
     this.setRealistic(this.realistic, true);
     this.resize();
     window.addEventListener('resize', ()=>this.resize());
     if(!this.boot) this.bindInput();
     this.loop();
+  }
+  applyTheme(t){
+    if(!t || !this.themed) return;
+    this.themed.forEach(({m,k})=>{
+      const hex = k==='g' ? t.g : k==='g2' ? t.g2 : t.ink;
+      try{ if(m && m.color) m.color.set(hex); }catch(e){}
+    });
+    if(this.arcObjs) this.arcObjs.forEach(o=>{ try{ if(o.dot&&o.dot.material&&o.dot.material.color) o.dot.material.color.set(t.g2);}catch(e){} });
   }
   fallbackTexture(mat){
     const c = document.createElement('canvas'); c.width=1024; c.height=512;
@@ -732,8 +894,8 @@ class Globe {
   }
   buildNodes(){
     this.nodeObjs = [];
-    const mkGlow = ()=> new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(), color:0x7dffc4, transparent:true,
-      opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false}));
+    const mkGlow = ()=>{ const m = new THREE.SpriteMaterial({map:glowTex(), color:0x7dffc4, transparent:true,
+      opacity:.9, blending:THREE.AdditiveBlending, depthWrite:false, depthTest:false}); this.themed.push({m, k:'g2'}); return new THREE.Sprite(m); };
     NODES.forEach(nd=>{
       const pos = ll2v(nd.lat, nd.lon, this.R*1.015);
       const s = mkGlow();
@@ -766,9 +928,12 @@ class Globe {
       const g = new THREE.BufferGeometry().setFromPoints(curve.getPoints(60));
       const mat = new THREE.LineBasicMaterial({color: i%3===0?0xffc857:0x3dff9a, transparent:true, opacity:0.34,
         blending:THREE.AdditiveBlending, depthWrite:false});
+      if(i%3!==0) this.themed.push({m:mat, k:'g2'});
       this.group.add(new THREE.Line(g, mat));
-      const dot = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(), color: i%3===0?0xffd27a:0x9dffd6,
-        transparent:true, opacity:.95, blending:THREE.AdditiveBlending, depthWrite:false}));
+      const dotMat = new THREE.SpriteMaterial({map:glowTex(), color: i%3===0?0xffd27a:0x9dffd6,
+        transparent:true, opacity:.95, blending:THREE.AdditiveBlending, depthWrite:false});
+      if(i%3!==0) this.themed.push({m:dotMat, k:'g2'});
+      const dot = new THREE.Sprite(dotMat);
       dot.scale.set(7,7,1);
       this.group.add(dot);
       this.arcObjs.push({curve, dot, t: Math.random(), speed: rnd(0.05,0.11)});
@@ -781,7 +946,9 @@ class Globe {
       const ringPts = [];
       for(let k=0;k<=128;k++){ const a = k/128*Math.PI*2; ringPts.push(new THREE.Vector3(Math.cos(a)*rad, 0, Math.sin(a)*rad)); }
       const rg = new THREE.BufferGeometry().setFromPoints(ringPts);
-      const ring = new THREE.Line(rg, new THREE.LineBasicMaterial({color:orbCols[i], transparent:true, opacity:.22}));
+      const ringMat = new THREE.LineBasicMaterial({color:orbCols[i], transparent:true, opacity:.22});
+      if(i===0) this.themed.push({m:ringMat, k:'g2'});
+      const ring = new THREE.Line(rg, ringMat);
       ring.rotation.x = 0.35 + i*0.42; ring.rotation.z = 0.2*i;
       this.group.add(ring);
       const dot = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(), color:orbCols[i], transparent:true,
@@ -934,10 +1101,10 @@ function fallback2D(host){
     const w = cv.width, h = cv.height, cx = w/2, cy = h/2;
     const R = Math.min(w,h)*0.33;
     x.clearRect(0,0,w,h);
-    x.strokeStyle = 'rgba(61,255,154,.24)'; x.lineWidth = devicePixelRatio;
+    x.strokeStyle = trgb(.26); x.lineWidth = devicePixelRatio;
     for(let lat=-60;lat<=60;lat+=30){ x.beginPath(); for(let lon=-180;lon<=180;lon+=5){ const p=proj(lat,lon,R); (lon===-180?x.moveTo:x.lineTo).call(x, cx+p.x, cy+p.y); } x.stroke(); }
     for(let lon=-180;lon<180;lon+=30){ x.beginPath(); for(let lat=-90;lat<=90;lat+=5){ const p=proj(lat,lon,R); (lat===-90?x.moveTo:x.lineTo).call(x, cx+p.x, cy+p.y); } x.stroke(); }
-    x.strokeStyle = 'rgba(125,255,205,.95)'; x.lineWidth = 1.5*devicePixelRatio;
+    x.strokeStyle = tlight(.95); x.lineWidth = 1.5*devicePixelRatio;
     LAND.forEach(poly=>{
       x.beginPath();
       for(let i=0;i<poly.length;i+=2){
@@ -947,7 +1114,7 @@ function fallback2D(host){
       }
       x.stroke();
     });
-    x.fillStyle = 'rgba(160,255,225,.98)';
+    x.fillStyle = tlight(.98);
     NODES.forEach(nd=>{ const p = proj(nd.lat, nd.lon, R); if(p.z>0){ x.beginPath(); x.arc(cx+p.x, cy+p.y, 2.4*devicePixelRatio, 0, 6.3); x.fill(); } });
     rot += 0.0025;
   }
@@ -1360,13 +1527,13 @@ function drawWave(){
   if(CV.wave.length !== 64) CV.wave = Array.from({length:64}, ()=>rnd(.2,.6));
   CV.wave.push(rnd(.12,.92)); CV.wave.shift();
   x.clearRect(0,0,w,h);
-  x.strokeStyle = 'rgba(61,255,154,.12)'; x.lineWidth = 1;
+  x.strokeStyle = trgb(.12); x.lineWidth = 1;
   for(let i=1;i<4;i++){ x.beginPath(); x.moveTo(0, h*i/4); x.lineTo(w, h*i/4); x.stroke(); }
   x.beginPath();
   CV.wave.forEach((v,i)=>{ const px = i/(CV.wave.length-1)*w, py = h - v*h*0.88 - 2; i?x.lineTo(px,py):x.moveTo(px,py); });
-  x.strokeStyle = '#3dff9a'; x.lineWidth = 1.6; x.shadowColor = 'rgba(61,255,154,.85)'; x.shadowBlur = 8; x.stroke();
+  x.strokeStyle = thHex('g'); x.lineWidth = 1.6; x.shadowColor = trgb(.85); x.shadowBlur = 8; x.stroke();
   x.shadowBlur = 0;
-  x.fillStyle = 'rgba(61,255,154,.10)';
+  x.fillStyle = trgb(.10);
   x.lineTo(w,h); x.lineTo(0,h); x.closePath(); x.fill();
 }
 function drawRadar(){
@@ -1375,7 +1542,7 @@ function drawRadar(){
   const {x, w, h} = s;
   const cx = w/2, cy = h/2, R = Math.min(w,h)/2 - 3;
   x.clearRect(0,0,w,h);
-  x.strokeStyle = 'rgba(61,255,154,.20)'; x.lineWidth = 1;
+  x.strokeStyle = trgb(.20); x.lineWidth = 1;
   for(let i=1;i<=3;i++){ x.beginPath(); x.arc(cx,cy,R*i/3,0,6.3); x.stroke(); }
   x.beginPath(); x.moveTo(cx-R,cy); x.lineTo(cx+R,cy); x.moveTo(cx,cy-R); x.lineTo(cx,cy+R); x.stroke();
   const a = CV.radarA;
@@ -1384,10 +1551,10 @@ function drawRadar(){
     x.beginPath(); x.moveTo(cx,cy);
     x.arc(cx,cy,R, t-0.045, t);
     x.closePath();
-    x.fillStyle = 'rgba(61,255,154,'+(0.20*(1-i/26)).toFixed(3)+')';
+    x.fillStyle = trgb((0.20*(1-i/26)).toFixed(3));
     x.fill();
   }
-  x.strokeStyle = 'rgba(180,255,220,.95)'; x.lineWidth = 1.4;
+  x.strokeStyle = tlight(.95); x.lineWidth = 1.4;
   x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R); x.stroke();
   if(Math.random() < .06){
     const ang = rnd(0,6.28), rr = rnd(0.18,0.95)*R;
@@ -1415,7 +1582,8 @@ function animCanvases(){
 /* =========================================================
    DAFTAR APLIKASI (My Aplikasi)
    ========================================================= */
-const APPS = [["https://adikds-byte.github.io/My-Profil/","My Profil","Animasi & AI"],["https://adikds-byte.github.io/MATRIX-ORBIT-3D/","MATRIX 3D ORBIT WORLD","Animasi & AI"],["https://adikds.github.io/jarvis-ai/","JARVIS AI","AI & Agent"],["https://adikds.github.io/-Doa-Digital-Pro/","Doa Digital Pro","Religi & Islami"],["https://adikds-byte.github.io/-Al-Qur-an-Digital/","Al-Quran Karim","Religi & Islami"],["https://adikds-byte.github.io/MASJID-AL-HUDA/","Masjid Al-Huda","Religi & Islami"],["https://adikds-byte.github.io/X-Ray_Mirror/","X-Ray Mirror","AI & Agent"],["https://adikds.github.io/ai-meeting-assistant/","AI Meeting Pro","AI & Produktivitas"],["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/","Nexus Page Agent","AI & Agent"],["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/","Mining SafetyToolbox","Geoteknik & Sipil"],["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/","Apex Foundations","Geoteknik & Sipil"],["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/","Analisis Pondasi","Geoteknik & Sipil"],["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/","AASHTO Soil","Geoteknik & Sipil"],["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/","Minning Geologist","Geoteknik & Sipil"],["https://adikds.github.io/ATLAS-GEOTEKNIK/","Atlas Geoteknik","Geoteknik & Sipil"],["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/","GeoStructPro 15","Geoteknik & Sipil"],["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/","GeoStruct Pro 20","Geoteknik & Sipil"],["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/","USCS Soil","Geoteknik & Sipil"],["https://adikds.github.io/WAY-APU-DAM/","Way Apu Dam","Bendungan & Hidrologi"],["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/","Dam Analytics","Bendungan & Hidrologi"],["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/","Monitoring Seismik","Seismik & Mitigasi"],["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/","El Nino La Nina","Klimatologi & Cuaca"],["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/","Monitoring Cuaca","Klimatologi & Cuaca"],["https://adikds.github.io/AERORADAR-PRO/","AeroRadar Pro","Radar & Navigasi"],["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/","HydraCanal Pro","Geoteknik & Sipil"],["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/","EDA AI Agents","AI & Agent"],["https://adikds.github.io/edu-market-pro/","EduMarket Pro","Edukasi & Pasar"],["https://adikds.github.io/iptv-terminal/","IPTV Terminal","Media & Streaming"],["https://adikds.github.io/TV-streaming-live/","TV Streaming Live","Media & Streaming"],["https://adikds-byte.github.io/TB-SINAR-MURIA/","Aplikasi Kasir TB. Sinar Muria","Bisnis & Kasir"],["https://adikds-byte.github.io/SEBLAK-ASMARA/","Aplikasi Kasir","Bisnis & Kasir"],["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/","Aplikasi Sistem Kasir","Bisnis & Kasir"],["https://adikds.github.io/pos-system/","POS Terminal Pro","Bisnis & Kasir"],["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/","POS Kasir","Bisnis & Kasir"],["https://adikds.github.io/business-suite/","Business Suite","Bisnis & Manajemen"],["https://adikds.github.io/stock-manager/","Stock Manager","Bisnis & Manajemen"],["https://adikds.github.io/financial-planner/","Financial Planner","Keuangan & Finansial"],["https://adikds.github.io/KEUANGANKU/","Keuanganku","Keuangan & Finansial"],["https://adikds.github.io/DOKTER-AI/","DOKTER AI EXPERT","Medis & Kesehatan"],["https://adikds-byte.github.io/HabitFlow_Pro/","HabitFlow","Medis & Kesehatan"],["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/","APOTIK DARUSSYIFA","Medis & Kesehatan"],["https://adikds.github.io/DARUSSYIFA-MEDIKA/","DARUSSYIFA V.5.0","Medis & Kesehatan"],["https://adikds.github.io/DARUSSYIFA_MEDIKA/","DARUSSYIFA V.2.0","Medis & Kesehatan"],["https://adikds.github.io/SMILE-SYIFA-AI/","SMILE SYIFA AI","Medis & Kesehatan"],["https://adikds.github.io/SKIN_SYIFA_AI/","SKIN SYIFA AI","Medis & Kesehatan"],["https://adikds.github.io/NEURO-PSYCH_AI/","NEURO-PSYCH AI","Medis & Kesehatan"],["https://adikds.github.io/-MEGA-ATLAS-FKG/","Mega Atlas FKG","Medis & Kesehatan"],["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/","Neurology Atlas","Medis & Kesehatan"],["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/","NutriTrackID Kuliner Makro Kalkulator","Medis & Kesehatan"],["https://adikds.github.io/STATISTICS_for_ENGINEERS-/","Statistics Engineers","Teknik & Sains"],["https://adikds.github.io/AI-VIDEO-EDITOR/","AI Video Editor","Multimedia & AI"],["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/","World Cup 2026","Olahraga & Hiburan"],["https://adikds.github.io/FREE-CLAUDE-CODE/","Free Claude Code","AI & Developer"],["https://adikds.github.io/konstruksi-ai/","KONAI Pro","Geoteknik & Sipil"],["https://adikds.github.io/pabrik-ai/","Pabrik AI Pro","AI & Industri"],["https://adikds.github.io/gudang-bulog/","Gudang Bulog FEM","Geoteknik & Sipil"],["https://adikds.github.io/Adi_Newbie/","ADI NEWBIE","Personal & Portofolio"],["https://famelack.com/radio/id","Famelack Radio ID","Media & Streaming"],["https://famelack.com/tv/id","Famelack TV ID","Media & Streaming"],["https://www.f15library.com/","F15 Library","Edukasi & Perpustakaan"],["https://adikds-byte.github.io/InaTEWS-Pro-v45/","InaTEWS Pro Tsunami","Seismik & Mitigasi"],["https://adikds-byte.github.io/Earth-Watch-Indonesia/","Earth-Watch-Indonesia","Seismik & Mitigasi"],["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/","ABRASI SHIELD","Seismik & Mitigasi"],["https://adikds-byte.github.io/Seismic_Site_Report_Pro/","Seismic Site Report Pro","Seismik & Mitigasi"],["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/","DSS Sedimen Pro","Pesisir & Sedimen"],["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/","Coastal SWI Engine","Pesisir & Coastal SWI"],["https://adikds-byte.github.io/Indonesia_Dams_DSS/","Indonesia Dams DSS","Bendungan & Energy"],["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/","GeoStruct Pro Master","Geoteknik & Sipil"],["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/","SoilLabKit Pro","Geoteknik & Sipil"],["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/","Kalkulator Budget Rumah","Budget & Home"],["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/","GeoTestKit-PRO","Geoteknik & Sipil"],["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/","AL FALAK RAMADAN","Religi & Islami"],["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/","Tailing Dam Command Centre","Geoteknik & Sipil"],["https://adikds-byte.github.io/DCPKit-Pro/","DCPKit Pro","Geoteknik & Sipil"],["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/","SaboDam Analisis","Geoteknik & Sipil"],["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/","Gravity Dam Analisis","Geoteknik & Sipil"],["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/","Analisis Struktur","Geoteknik & Sipil"],["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/","HYDROPOWER DSS DESIGN STUDIO","HydroPower & Sipil"],["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/","HYDROPOWER DSS Poso Energy Simulasi","HydroPower & Sipil"],["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/","USLE SDR SEDIMENT YIELD CONVERTER","Hidrologi & Sedimentasi"],["https://adikds-byte.github.io/MinePond-Studio-PRO/","MinePond Studio PRO","Hidrologi & Sedimentasi"],["https://adikds-byte.github.io/X-civil-Structure-Pro/","RAB Kontrol","Struktur & Sipil"],["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./","RAB Kontrol","Kalkulator & Rumah"],["https://newbieonline7.blogspot.com/","My Blog Engineering & AI","Blog Artikel & AI"],["https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/","HS-Gold SpectraGeo Pro","Geosains & Eksplorasi"],["https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP/","Pemodelan Instrumen dan Pad C Ext","Geoteknik & Sipil"],["https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/","Insklopedia Tata Surya","AI & Agent"],["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/","Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan","Geoteknik & Sipil"],["https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan/","Sistem Simulasi Analisis Borlog dan Pemodelan Litologi","Geoteknik & Sipil"],["https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/","Monitoring Cuaca","Klimatologi & Cuaca"]];
+const APPS = [["https://adikds-byte.github.io/My-Profil/","My Profil","Animasi & AI"],["https://adikds-byte.github.io/MATRIX-ORBIT-3D/","MATRIX 3D ORBIT WORLD","Animasi & AI"],["https://adikds.github.io/jarvis-ai/","JARVIS AI","AI & Agent"],["https://adikds.github.io/-Doa-Digital-Pro/","Doa Digital Pro","Religi & Islami"],["https://adikds-byte.github.io/-Al-Qur-an-Digital/","Al-Quran Karim","Religi & Islami"],["https://adikds-byte.github.io/MASJID-AL-HUDA/","Masjid Al-Huda","Religi & Islami"],["https://adikds-byte.github.io/X-Ray_Mirror/","X-Ray Mirror","AI & Agent"],["https://adikds.github.io/ai-meeting-assistant/","AI Meeting Pro","AI & Produktivitas"],["https://adikds.github.io/NEXUS-PAGE-AGENT-VER.1.0/","Nexus Page Agent","AI & Agent"],["https://adikds-byte.github.io/Mining-Safety-Toolbox-Pro-30/","Mining SafetyToolbox","Geoteknik & Sipil"],["https://adikds.github.io/APEX-Foundations-v3.1-Geotechnical-AI-/","Apex Foundations","Geoteknik & Sipil"],["https://adikds.github.io/ANALISIS-PONDASI-TELAPAK-/","Analisis Pondasi","Geoteknik & Sipil"],["https://adikds.github.io/AASHTO-SOIL-CLASSIFIER/","AASHTO Soil","Geoteknik & Sipil"],["https://adikds-byte.github.io/MINING-GEOLOGIST-PRO-v2.0/","Minning Geologist","Geoteknik & Sipil"],["https://adikds.github.io/ATLAS-GEOTEKNIK/","Atlas Geoteknik","Geoteknik & Sipil"],["https://adikds.github.io/GeoStructPro-15-Essential-Geotechnical-Formulas/","GeoStructPro 15","Geoteknik & Sipil"],["https://adikds.github.io/GEOSTRUCT-PRO-20-FORMULA-GEOTECHNICAL/","GeoStruct Pro 20","Geoteknik & Sipil"],["https://adikds.github.io/UNIFIED-SOIL-CLASSIFICATION-SYSTEM/","USCS Soil","Geoteknik & Sipil"],["https://adikds.github.io/WAY-APU-DAM/","Way Apu Dam","Bendungan & Hidrologi"],["https://adikds.github.io/INTEGRATED-DAM-ANALYTICS-ASSESSMENT-SYSTEM/","Dam Analytics","Bendungan & Hidrologi"],["https://adikds.github.io/SISTEM-MONITORING-SEISMIK-PERINGATAN-TSUNAMI/","Monitoring Seismik","Seismik & Mitigasi"],["https://adikds.github.io/MONITORING-PREDIKSI-STATUS-EI-NI-O-LA-NI-A/","El Nino La Nina","Klimatologi & Cuaca"],["https://adikds.github.io/MONITORING-PREDIKSI-ANGIN-MUSON-INDONESIA/","Monitoring Cuaca","Klimatologi & Cuaca"],["https://adikds.github.io/AERORADAR-PRO/","AeroRadar Pro","Radar & Navigasi"],["https://adikds.github.io/HYDRACANAL-PRO-GEOMETRIC-DESIGN/","HydraCanal Pro","Geoteknik & Sipil"],["https://adikds.github.io/EVENT-DRIVEN-ARCHITECTURE-FOR-AI-AGENTS/","EDA AI Agents","AI & Agent"],["https://adikds.github.io/edu-market-pro/","EduMarket Pro","Edukasi & Pasar"],["https://adikds.github.io/iptv-terminal/","IPTV Terminal","Media & Streaming"],
+["https://adikds-byte.github.io/Play-Music-X-Ray/","Play Music X Ray","Media & Streaming"],["https://adikds.github.io/TV-streaming-live/","TV Streaming Live","Media & Streaming"],["https://adikds-byte.github.io/TB-SINAR-MURIA/","Aplikasi Kasir TB. Sinar Muria","Bisnis & Kasir"],["https://adikds-byte.github.io/SEBLAK-ASMARA/","Aplikasi Kasir","Bisnis & Kasir"],["https://adikds-byte.github.io/Aplikasi-Point-of-Sale-POS-sistem-kasir/","Aplikasi Sistem Kasir","Bisnis & Kasir"],["https://adikds.github.io/pos-system/","POS Terminal Pro","Bisnis & Kasir"],["https://adikds.github.io/Aplikasi_Point_of_Sale_-POS-_atau_sistem_kasir/","POS Kasir","Bisnis & Kasir"],["https://adikds.github.io/business-suite/","Business Suite","Bisnis & Manajemen"],["https://adikds.github.io/stock-manager/","Stock Manager","Bisnis & Manajemen"],["https://adikds.github.io/financial-planner/","Financial Planner","Keuangan & Finansial"],["https://adikds.github.io/KEUANGANKU/","Keuanganku","Keuangan & Finansial"],["https://adikds.github.io/DOKTER-AI/","DOKTER AI EXPERT","Medis & Kesehatan"],["https://adikds-byte.github.io/HabitFlow_Pro/","HabitFlow","Medis & Kesehatan"],["https://adikds-byte.github.io/APOTEK-DARUSSYIFA/","APOTIK DARUSSYIFA","Medis & Kesehatan"],["https://adikds.github.io/DARUSSYIFA-MEDIKA/","DARUSSYIFA V.5.0","Medis & Kesehatan"],["https://adikds.github.io/DARUSSYIFA_MEDIKA/","DARUSSYIFA V.2.0","Medis & Kesehatan"],["https://adikds.github.io/SMILE-SYIFA-AI/","SMILE SYIFA AI","Medis & Kesehatan"],["https://adikds.github.io/SKIN_SYIFA_AI/","SKIN SYIFA AI","Medis & Kesehatan"],["https://adikds.github.io/NEURO-PSYCH_AI/","NEURO-PSYCH AI","Medis & Kesehatan"],["https://adikds.github.io/-MEGA-ATLAS-FKG/","Mega Atlas FKG","Medis & Kesehatan"],["https://adikds.github.io/Mega-Atlas-Kedokteran-Neurologi-Bedah-Syaraf/","Neurology Atlas","Medis & Kesehatan"],["https://adikds-byte.github.io/NutriTrackID-Kuliner-Makro-Kalkulator/","NutriTrackID Kuliner Makro Kalkulator","Medis & Kesehatan"],["https://adikds.github.io/STATISTICS_for_ENGINEERS-/","Statistics Engineers","Teknik & Sains"],["https://adikds.github.io/AI-VIDEO-EDITOR/","AI Video Editor","Multimedia & AI"],["https://adikds.github.io/SIMULASI-DAN-JADWAL-SERTA-SCOR-WORLD-CUP-2026/","World Cup 2026","Olahraga & Hiburan"],["https://adikds.github.io/FREE-CLAUDE-CODE/","Free Claude Code","AI & Developer"],["https://adikds.github.io/konstruksi-ai/","KONAI Pro","Geoteknik & Sipil"],["https://adikds.github.io/pabrik-ai/","Pabrik AI Pro","AI & Industri"],["https://adikds.github.io/gudang-bulog/","Gudang Bulog FEM","Geoteknik & Sipil"],["https://adikds.github.io/Adi_Newbie/","ADI NEWBIE","Personal & Portofolio"],["https://famelack.com/radio/id","Famelack Radio ID","Media & Streaming"],["https://famelack.com/tv/id","Famelack TV ID","Media & Streaming"],["https://www.f15library.com/","F15 Library","Edukasi & Perpustakaan"],["https://adikds-byte.github.io/InaTEWS-Pro-v45/","InaTEWS Pro Tsunami","Seismik & Mitigasi"],["https://adikds-byte.github.io/Earth-Watch-Indonesia/","Earth-Watch-Indonesia","Seismik & Mitigasi"],["https://adikds-byte.github.io/ABRASI-SHIELD-PRO-Penanganan-Abrasi-Pesisir/","ABRASI SHIELD","Seismik & Mitigasi"],["https://adikds-byte.github.io/Seismic_Site_Report_Pro/","Seismic Site Report Pro","Seismik & Mitigasi"],["https://adikds-byte.github.io/DSS-Sedimen-Pro-v4.81-Pro/","DSS Sedimen Pro","Pesisir & Sedimen"],["https://adikds-byte.github.io/COASTAL-SWI-ENGINE-PRO/","Coastal SWI Engine","Pesisir & Coastal SWI"],["https://adikds-byte.github.io/Indonesia_Dams_DSS/","Indonesia Dams DSS","Bendungan & Energy"],["https://adikds-byte.github.io/GeoStruct_Pro_Master_Edition/","GeoStruct Pro Master","Geoteknik & Sipil"],["https://adikds-byte.github.io/SoilLabKit-Pro-Master-Edition-V7.0/","SoilLabKit Pro","Geoteknik & Sipil"],["https://adikds-byte.github.io/kalkulator_budget_rumah_pro_v2.7/","Kalkulator Budget Rumah","Budget & Home"],["https://adikds-byte.github.io/GeoTestKit-PRO-V1.0/","GeoTestKit-PRO","Geoteknik & Sipil"],["https://adikds-byte.github.io/AL-FALAK-RAMADAN-SIKLUS-33-TAHUN/","AL FALAK RAMADAN","Religi & Islami"],["https://adikds-byte.github.io/BENDUNGAN-TAILING-COMMAND-CENTRE/","Tailing Dam Command Centre","Geoteknik & Sipil"],["https://adikds-byte.github.io/DCPKit-Pro/","DCPKit Pro","Geoteknik & Sipil"],["https://adikds-byte.github.io/Simulasi-dan-Analisis-SaboDam/","SaboDam Analisis","Geoteknik & Sipil"],["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-STABILITAS-BENDUNGAN-BETON-GRAVITASI-TRAPESIUM-v5.6-PRO/","Gravity Dam Analisis","Geoteknik & Sipil"],["https://adikds-byte.github.io/GEOSTRUCT-BUILDING-PRO-v7.0-Analisis-Struktur-/","Analisis Struktur","Geoteknik & Sipil"],["https://adikds-byte.github.io/HYDROPOWER-PRO-DSS-DESIGN-STUDIO-v9.0/","HYDROPOWER DSS DESIGN STUDIO","HydroPower & Sipil"],["https://adikds-byte.github.io/DSS-Bendungan-Poso-1-PLTA-Poso-515-MW-Poso-Energy/","HYDROPOWER DSS Poso Energy Simulasi","HydroPower & Sipil"],["https://adikds-byte.github.io/USLE-SDR-SEDIMENT-YIELD-CONVERTER-/","USLE SDR SEDIMENT YIELD CONVERTER","Hidrologi & Sedimentasi"],["https://adikds-byte.github.io/MinePond-Studio-PRO/","MinePond Studio PRO","Hidrologi & Sedimentasi"],["https://adikds-byte.github.io/X-civil-Structure-Pro/","RAB Kontrol","Struktur & Sipil"],["https://adikds-byte.github.io/BuildRAB-AI-Estimasi-RAB-Kontrol-Budget-Analisis-Realisasi./","RAB Kontrol","Kalkulator & Rumah"],["https://newbieonline7.blogspot.com/","My Blog Engineering & AI","Blog Artikel & AI"],["https://adikds-byte.github.io/HS-GOLD-SPECTRAGEO-PRO-/","HS-Gold SpectraGeo Pro","Geosains & Eksplorasi"],["https://adikds-byte.github.io/INSTRUMENTASI-GEOTEKNIK-HIDROGEOLOGI-PAD-C-EXTENSION-Integritas-Geomembran-Kendali-TARP/","Pemodelan Instrumen dan Pad C Ext","Geoteknik & Sipil"],["https://adikds-byte.github.io/COSMOS-EXPLORER-PRO-ENSIKLOPEDIA-3D-TATA-SURYA-GALAKSI/","Insklopedia Tata Surya","AI & Agent"],["https://adikds-byte.github.io/SISTEM-SIMULASI-ANALISIS-HIDRAULIKA-PELIMPAH-BENDUNGAN/","Sistem Simulasi Analisis Hidraulika Pelimpah Bendungan","Geoteknik & Sipil"],["https://adikds-byte.github.io/LEAPFROG-GEO-Pemodelan-Litologi-3D-Implicit-Investigasi-Lapangan/","Sistem Simulasi Analisis Borlog dan Pemodelan Litologi","Geoteknik & Sipil"],["https://adikds-byte.github.io/MONITORING-PREDIKSI-CUACA/","Monitoring Cuaca","Klimatologi & Cuaca"]];
 const APPS_STATE = {cat:'SEMUA', q:''};
 
 function buildAppsChips(){
@@ -1805,7 +1973,7 @@ function initMain(){
   /* keyboard */
   document.addEventListener('keydown', e=>{
     const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
-    if(e.key === 'Escape'){ closeAllOv(); return; }
+    if(e.key === 'Escape'){ closeAllOv(); closeThemePop(); return; }
     if(typing) return;
     const k = e.key.toLowerCase();
     if(k === 'f'){ toggleFs(); }
@@ -1815,6 +1983,8 @@ function initMain(){
     else if(k === 'r'){ $('#gReset').click(); }
     else if(k === 's'){ $('#btnSfx').click(); }
     else if(k === 'x'){ window.resetLayout && window.resetLayout(); }
+    else if(k === 't'){ toggleThemePop(); }
+    else if(k === 'c'){ aiToggle(); }
     else if(k === '+' || k === '='){ $('#gPlus').click(); }
     else if(k === '-' || k === '_'){ $('#gMinus').click(); }
   });
@@ -1860,6 +2030,497 @@ window.addEventListener('DOMContentLoaded', ()=>{
   setInterval(tickClock, 1000);
   startBoot();
 });
+
+/* =========================================================
+   COLOR THEME
+   ========================================================= */
+const THEMES = {
+  cyber:  {name:'CYBER CYAN',    g:'#22e9ff', g2:'#9df6ff', dim:'#5aa6b8', ink:'#eafbff', onbg:'#01212b', gdark:'#0a7f92',
+           bg0:'#01080d', bg1:'#04202c', bg2:'#010a11', bg3:'#00060a', panel:'#03141b', panel2:'#041d26', hdr:'#010b12', ov:'#02121a'},
+  amber:  {name:'AMBER PHOSPHOR',g:'#ffb02e', g2:'#ffd77a', dim:'#b08a4e', ink:'#fff6e6', onbg:'#2a1a00', gdark:'#8a5f0d',
+           bg0:'#0a0602', bg1:'#241804', bg2:'#0c0702', bg3:'#060401', panel:'#1a1003', panel2:'#21160a', hdr:'#0e0802', ov:'#140c03'},
+  red:    {name:'RED ALERT',     g:'#ff4d5e', g2:'#ff9aa6', dim:'#b06a73', ink:'#ffecef', onbg:'#2a0308', gdark:'#8a1a26',
+           bg0:'#080202', bg1:'#22060a', bg2:'#0c0305', bg3:'#060102', panel:'#1a0406', panel2:'#21070a', hdr:'#0e0204', ov:'#150306'},
+  purple: {name:'SYNTH PURPLE',  g:'#b57cff', g2:'#ff6ede', dim:'#9b7fc0', ink:'#f7ecff', onbg:'#1d0733', gdark:'#5f2f9e',
+           bg0:'#06030a', bg1:'#1c0a2b', bg2:'#08040e', bg3:'#050208', panel:'#150823', panel2:'#1b0a2c', hdr:'#090412', ov:'#12061e'},
+  metric: {name:'METRIC GREEN',  g:'#3dff9a', g2:'#00ffc8', dim:'#57a986', ink:'#eafff6', onbg:'#031a10', gdark:'#0f8f5f',
+           bg0:'#02060a', bg1:'#062018', bg2:'#02080c', bg3:'#01050a', panel:'#03100b', panel2:'#041810', hdr:'#020c09', ov:'#021009'}
+};
+const THEME_ORDER = ['cyber','amber','red','purple','metric'];
+const TH = { id:'metric', t: THEMES.metric };
+
+function hex2rgb(h){
+  h = String(h).replace('#','');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function rgbaOf(hex, a){ const c = hex2rgb(hex); return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'; }
+function thHex(k){ return TH.t[k] || TH.t.g; }
+function trgb(a){ return rgbaOf(TH.t.g, a); }
+function t2rgb(a){ return rgbaOf(TH.t.g2, a); }
+function tlight(a){
+  const c = hex2rgb(TH.t.g);
+  const mix = c.map(v=> Math.round(v + (255-v)*0.62));
+  return 'rgba('+mix[0]+','+mix[1]+','+mix[2]+','+a+')';
+}
+function applyTheme(id, silent){
+  const key = THEMES[id] ? id : 'metric';
+  const t = THEMES[key];
+  TH.id = key; TH.t = t;
+  const R = document.documentElement.style;
+  const gr = hex2rgb(t.g).join(','), g2r = hex2rgb(t.g2).join(',');
+  R.setProperty('--g', t.g);            R.setProperty('--g2', t.g2);
+  R.setProperty('--dim', t.dim);        R.setProperty('--ink', t.ink);
+  R.setProperty('--onbg', t.onbg);      R.setProperty('--gdark', t.gdark);
+  R.setProperty('--g-rgb', gr);         R.setProperty('--g2-rgb', g2r);
+  R.setProperty('--dim-rgb', hex2rgb(t.dim).join(','));
+  R.setProperty('--panel-rgb', hex2rgb(t.panel).join(','));
+  R.setProperty('--panel2-rgb', hex2rgb(t.panel2).join(','));
+  R.setProperty('--hdr-rgb', hex2rgb(t.hdr).join(','));
+  R.setProperty('--ov-rgb', hex2rgb(t.ov).join(','));
+  R.setProperty('--bg', t.bg0);         R.setProperty('--bg0', t.bg0);
+  R.setProperty('--bg1', t.bg1);        R.setProperty('--bg2', t.bg2);
+  R.setProperty('--bg3', t.bg3);        R.setProperty('--bg3-rgb', hex2rgb(t.bg3).join(','));
+  R.setProperty('--panel', 'rgba('+hex2rgb(t.panel).join(',')+',.76)');
+  R.setProperty('--panel2', 'rgba('+hex2rgb(t.panel2).join(',')+',.9)');
+  R.setProperty('--faint', 'rgba('+gr+',.18)');
+  R.setProperty('--line', 'rgba('+gr+',.30)');
+  R.setProperty('--line2', 'rgba('+gr+',.55)');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', t.bg0);
+  document.body.style.background = t.bg0;
+  try{ if(typeof globe !== 'undefined' && globe && globe.applyTheme) globe.applyTheme(t); }catch(e){}
+  try{ if(typeof bootGlobe !== 'undefined' && bootGlobe && bootGlobe.applyTheme) bootGlobe.applyTheme(t); }catch(e){}
+  LS.set('theme', key);
+  const now = $('#themeNow'); if(now) now.textContent = t.name;
+  renderThemeList();
+  if(!silent) toast('color theme: ' + t.name.toLowerCase());
+}
+function renderThemeList(){
+  const box = $('#themeList'); if(!box) return;
+  box.innerHTML = '';
+  THEME_ORDER.forEach(id=>{
+    const t = THEMES[id];
+    const b = document.createElement('button');
+    b.className = 'themeRow' + (TH.id===id ? ' on' : '');
+    b.type = 'button';
+    b.innerHTML = '<span class="sw2" style="background:linear-gradient(135deg,'+t.g+','+t.g2+');color:'+t.g+'"></span>'
+      + '<span class="nm">'+t.name+'</span><span class="ck">✓</span>';
+    b.addEventListener('click', ()=>{
+      applyTheme(id);
+      beep(660,.05,'sine',.03);
+      closeThemePop();
+    });
+    box.appendChild(b);
+  });
+}
+function toggleThemePop(){
+  const pop = $('#themePop'); if(!pop) return;
+  const open = pop.classList.contains('open');
+  if(open){ closeThemePop(); return; }
+  renderThemeList();
+  pop.classList.add('open');
+}
+function closeThemePop(){ const p = $('#themePop'); if(p) p.classList.remove('open'); }
+
+/* =========================================================
+   HACKER AI — chatbot pintar
+   ========================================================= */
+const esc = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AI_SRC = q => [
+  ['Wikipedia','https://id.wikipedia.org/w/index.php?search='+encodeURIComponent(q)],
+  ['Google','https://www.google.com/search?q='+encodeURIComponent(q)],
+  ['Scholar','https://scholar.google.com/scholar?q='+encodeURIComponent(q)],
+  ['ChatGPT','https://chatgpt.com/?q='+encodeURIComponent(q)],
+  ['Gemini','https://gemini.google.com/app'],
+  ['Claude','https://claude.ai/new?q='+encodeURIComponent(q)],
+  ['Perplexity','https://www.perplexity.ai/search?q='+encodeURIComponent(q)]
+];
+function aiSrcsHTML(q){
+  return '<div class="srcs">' + AI_SRC(q).map(([n,u])=>'<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+n+'</a>').join('') + '</div>';
+}
+const AI_KB = [
+  { k:['ethical hacking','hacker','hacking','peretasan','pentest','penetration','bug bounty'],
+    t:'Ethical Hacking & Pentest',
+    r:'<b>Ethical hacking</b> adalah pengujian keamanan yang dilakukan dengan izin tertulis pemilik sistem. Tujuannya menemukan celah sebelum penyerang memakainya, lalu menutupnya. Aktivitas tanpa izin tetap merupakan tindak pidana, bukan "hacking putih".',
+    d:'Alur kerja standar: <b>1)</b> kesepakatan lingkup dan aturan main (rules of engagement), <b>2)</b> pengumpulan informasi pasif dan aktif, <b>3)</b> pemindaian port serta layanan, <b>4)</b> analisis kerentanan, <b>5)</b> eksploitasi terkendali, <b>6)</b> eskalasi hak akses, <b>7)</b> pelaporan temuan dengan bukti dan tingkat risiko (CVSS), <b>8)</b> verifikasi perbaikan. Kerangka acuan yang lazim dipakai: PTES, OWASP WSTG, dan MITRE ATT&CK.',
+    s:'Mulai dari laboratorium sendiri (Kali Linux, Metasploitable, DVWA, HackTheBox). Biasakan mencatat setiap langkah dan waktu, karena laporan adalah produk utama pentest. Untuk karier, sertifikasi yang diakui: eJPT, OSCP, CEH, dan CompTIA Security+.',
+    c:'Kekuatan ethical hacking terletak pada legalitas dan dokumentasi. Nilai seorang pentester bukan pada bisa masuk, tetapi pada mampu menjelaskan risiko dan cara memperbaikinya.',
+    vis:{type:'bars', cap:'Komposisi waktu pentest yang wajar (persen dari total proyek)', items:[['Rekon & info',22],['Scanning',18],['Eksploitasi',16],['Laporan',28],['Retest',16]]} },
+
+  { k:['password','kata sandi','sandi','2fa','mfa','otentikasi','autentikasi','passphrase'],
+    t:'Password Kuat & 2FA',
+    r:'Panjang lebih penting daripada rumit. <b>Passphrase</b> 4 sampai 5 kata acak (20+ karakter) jauh lebih kuat dan lebih mudah diingat daripada "P@ssw0rd!". Aktifkan <b>2FA</b> berbasis aplikasi atau kunci fisik, bukan SMS bila tersedia.',
+    d:'Entropi password dihitung dari jumlah kemungkinan kombinasi. Password 8 karakter campuran hanya sekitar 30 sampai 40 bit, sedangkan 5 kata acak dari daftar 7776 kata mencapai sekitar 64 bit. Hash password harus lambat dan bergaram: bcrypt, scrypt, atau Argon2id, bukan MD5 atau SHA-1. Untuk 2FA, TOTP (RFC 6238) memakai kode 6 digit per 30 detik; FIDO2/WebAuthn paling tahan phishing karena terikat pada domain.',
+    s:'Pakai password manager (Bitwarden, 1Password, KeePassXC) dan satu password induk yang panjang. Jangan mendaur ulang password antar situs. Simpan kode pemulihan 2FA secara offline. Cek kebocoran akun di haveibeenpwned.com.',
+    c:'Password panjang yang unik per situs plus 2FA menutup mayoritas serangan pengambilalihan akun. Tidak ada password yang "cukup kuat" jika dipakai berulang.',
+    vis:{type:'bars', cap:'Perkiraan entropi password (bit) — makin tinggi makin sulit ditembus', items:[['8 char acak',37],['12 char acak',56],['16 char acak',75],['5 kata acak',64],['6 kata acak',77]]} },
+
+  { k:['phishing','umpan','email palsu','smishing','vishing','social engineering','rekayasa sosial','penipuan'],
+    t:'Phishing & Rekayasa Sosial',
+    r:'Phishing menyerang manusia, bukan mesin. Ciri khasnya: <b>urgensi</b> ("akun Anda diblokir 24 jam"), <b>domain mirip</b> (paypa1.com), permintaan <b>kode OTP</b>, dan lampiran tak diminta. Satu klik dapat membuka jalan bagi seluruh organisasi.',
+    d:'Varian: <b>spear phishing</b> (sasaran tertentu), <b>whaling</b> (eksekutif), <b>smishing</b> (SMS), <b>vishing</b> (telepon), <b>clone phishing</b> (email sah yang diduplikasi), dan <b>adversary-in-the-middle</b> yang mencuri cookie sesi sehingga 2FA pun bisa dilewati. Pertahanan teknis: DMARC/DKIM/SPF, filter tautan, MFA tahan phishing (FIDO2), dan pemantauan login mustahil (lokasi/waktu).',
+    s:'Periksa domain huruf per huruf, jangan mengeklik tautan dari pesan tak diminta, buka situs langsung lewat bookmark. Jangan pernah membagikan OTP: staf bank tidak pernah memintanya. Laporkan ke tim keamanan agar domain palsu diblokir.',
+    c:'Verifikasi lewat kanal lain sebelum bertindak. Ragu satu menit lebih murah daripada kehilangan data setahun.',
+    vis:{type:'bars', cap:'Saluran phishing yang paling sering dilaporkan', items:[['Email',48],['SMS',26],['Telepon',12],['Media sosial',9],['Lainnya',5]]} },
+
+  { k:['malware','virus','trojan','ransomware','spyware','keylogger','worm','adware','botnet'],
+    t:'Malware & Ransomware',
+    r:'<b>Malware</b> adalah perangkat lunak berbahaya: virus (menempel berkas), worm (menyebar sendiri), trojan (menyamar), spyware/keylogger (mencuri data), dan <b>ransomware</b> (mengenkripsi berkas lalu meminta tebusan). Ransomware modern mencuri data lebih dulu agar korban bisa diperas dua kali.',
+    d:'Rantai serangan umum: email atau celah layanan terekspos → unduhan muatan (loader) → eksekusi di memori (fileless) → eskalasi hak → penyebaran lateral (SMB/RDP) → enkripsi massal. Indikator kompromi: proses tak dikenal, koneksi keluar ke IP baru, berkas dengan ekstensi berubah, log penghapusan shadow copy. Pertahanan berlapis: EDR, segmentasi jaringan, pencadangan 3-2-1 dengan satu salinan offline, dan hak akses minimum.',
+    s:'Jangan membayar tebusan: tidak ada jaminan data kembali dan justru membiayai ekosistem kejahatan. Pulihkan dari cadangan yang diuji restore-nya. Matikan SMB/RDP terbuka ke internet, terapkan pembaruan, dan pakai akun pengguna biasa untuk kerja harian.',
+    c:'Cadangan yang teruji adalah pertahanan terakhir yang paling andal. Ransomware mengubah insiden menjadi bencana hanya bila cadangan tidak ada.',
+    vis:{type:'gauge', v:82, unit:'INDEKS RISIKO', cap:'Tingkat bahaya relatif ransomware bagi organisasi tanpa cadangan offline'} },
+
+  { k:['firewall','vpn','proxy','tunnel','port','nmap','jaringan','router','nat'],
+    t:'Firewall, VPN & Port',
+    r:'<b>Firewall</b> menyaring lalu lintas berdasarkan aturan alamat, port, dan protokol. <b>VPN</b> membuat terowongan terenkripsi antara perangkat dan server, melindungi data di jaringan publik dan menyembunyikan IP asal dari situs tujuan. Keduanya pelengkap, bukan pengganti kewaspadaan.',
+    d:'Firewall stateful melacak status koneksi; firewall aplikasi (WAF) memeriksa isi permintaan HTTP. Prinsip dasar: <b>default deny</b>, hanya buka yang perlu. Port yang sering diaudit: 22 SSH, 23 Telnet (jangan dipakai), 80/443 web, 445 SMB, 3306 MySQL, 3389 RDP. VPN komersial memakai WireGuard atau OpenVPN; di sisi privasi, VPN hanya memindahkan titik kepercayaan ke penyedia, bukan menghilangkan jejak.',
+    s:'Tutup port yang tidak dipakai, ubah SSH ke kunci publik dan nonaktifkan login root, batasi RDP dengan VPN, dan pakai WAF di depan aplikasi web. Untuk Wi-Fi publik, VPN wajib; tanpa itu, DNS dan sesi bisa disadap.',
+    c:'Keamanan jaringan adalah soal mengurangi permukaan serangan. Setiap port terbuka adalah pintu yang harus dipertanggungjawabkan.',
+    vis:{type:'bars', cap:'Frekuensi port yang paling sering dipindai penyerang', items:[['22 SSH',34],['80 HTTP',28],['443 HTTPS',26],['3389 RDP',18],['445 SMB',14]]} },
+
+  { k:['enkripsi','encryption','aes','rsa','hash','sha','kriptografi','ssl','tls','sertifikat'],
+    t:'Enkripsi: AES, RSA & Hash',
+    r:'Enkripsi mengubah data menjadi sandi yang hanya bisa dibuka dengan kunci. <b>AES</b> (simetris) cepat dan dipakai untuk data massal; <b>RSA/ECC</b> (asimetris) dipakai untuk bertukar kunci dan tanda tangan digital. <b>Hash</b> satu arah untuk memeriksa keutuhan dan menyimpan password.',
+    d:'AES-256 memakai kunci 256 bit dengan mode aman seperti GCM (terautentikasi). RSA-2048 setara kekuatan dengan ECC-224; banyak sistem beralih ke ECC karena kunci lebih pendek. TLS 1.3 menggabungkan pertukaran kunci ECDHE, enkripsi AES-GCM atau ChaCha20, dan sertifikat X.509 untuk identitas server. SHA-256 untuk keutuhan; MD5 dan SHA-1 sudah tidak layak untuk keamanan.',
+    s:'Untuk aplikasi sendiri, gunakan pustaka standar (Web Crypto, libsodium, OpenSSL) dan jangan merancang algoritme sendiri. Paksa HTTPS dengan HSTS, perbarui sertifikat otomatis, dan simpan kunci di secret manager, bukan di kode.',
+    c:'Kriptografi hanya sekuat pengelolaan kuncinya. Algoritme kuat dengan kunci bocor sama saja dengan tidak ada enkripsi.',
+    vis:{type:'bars', cap:'Perkiraan kekuatan setara (bit) beberapa algoritme', items:[['AES-128',128],['AES-256',256],['RSA-2048',112],['ECC-256',128],['SHA-256',256]]} },
+
+  { k:['sql injection','sqli','xss','csrf','ddos','injection','owasp','celah web','bug'],
+    t:'Celah Web: SQLi, XSS, CSRF, DDoS',
+    r:'Empat serangan web paling sering: <b>SQL injection</b> menyisipkan perintah basis data lewat input, <b>XSS</b> menyuntikkan skrip ke halaman, <b>CSRF</b> memaksa browser korban mengirim permintaan sah, dan <b>DDoS</b> membanjiri layanan sampai tidak bisa diakses.',
+    d:'SQLi dicegah dengan <b>prepared statement</b> dan validasi tipe, bukan dengan menyaring tanda kutip. XSS dicegah dengan escaping keluaran sesuai konteks (HTML, atribut, JavaScript, URL) dan Content-Security-Policy. CSRF butuh token per sesi dan cookie SameSite. DDoS dimitigasi dengan CDN, rate limiting, dan autoscaling; serangan volumetrik diserap di lapisan jaringan.',
+    s:'Pakai kerangka kerja yang meng-escape otomatis, aktifkan CSP ketat, jalankan pemindai dependensi, dan uji dengan OWASP ZAP. Untuk API, terapkan rate limit per kunci dan validasi skema masukan.',
+    c:'Sebagian besar celah web berakar pada kepercayaan berlebihan terhadap masukan pengguna. Validasi, escape, dan otorisasi di server menutup hampir semua jalan masuk.',
+    vis:{type:'bars', cap:'Peringkat risiko OWASP Top 10 (ringkas)', items:[['Broken access',94],['Injection',88],['Misconfiguration',82],['XSS',74],['Vulnerable deps',68]]} },
+
+  { k:['osint','dark web','deep web','recon','informasi publik','investigasi'],
+    t:'OSINT & Dark Web',
+    r:'<b>OSINT</b> adalah pengumpulan informasi dari sumber terbuka: mesin pencari, media sosial, registri domain, citra satelit, dan arsip publik. <b>Dark web</b> adalah bagian jaringan yang hanya diakses lewat Tor; tidak semua isinya ilegal, tetapi risikonya jauh lebih tinggi.',
+    d:'Teknik OSINT: pencarian lanjutan (operator site:, filetype:), WHOIS dan DNS history, sertifikat transparansi (crt.sh), arsip halaman, metadata foto, dan analisis jejaring sosial. Untuk organisasi, OSINT dipakai memetakan jejak digital karyawan dan aset yang tidak sengaja terekspos. Dark web dipantau untuk mendeteksi kebocoran kredensial.',
+    s:'Jangan memasang data pribadi orang lain tanpa dasar hukum. Untuk pemantauan kebocoran, gunakan layanan sah dan simpan bukti dengan cap waktu. Lindungi diri: batasi informasi publik, periksa pengaturan privasi, dan gunakan surel terpisah untuk pendaftaran.',
+    c:'Informasi yang tampak sepele bila digabung bisa menjadi profil lengkap. OSINT menegaskan pentingnya mengelola jejak digital sendiri.',
+    vis:{type:'bars', cap:'Sumber data yang paling sering membocorkan informasi organisasi', items:[['Media sosial',40],['Repositori kode',24],['Dokumen publik',18],['Metadata berkas',12],['Forum',6]]} },
+
+  { k:['privasi','data pribadi','gdpr','uu pdp','kebocoran','tracking','cookie'],
+    t:'Privasi & Perlindungan Data',
+    r:'Privasi digital adalah kendali atas data pribadi: siapa yang mengumpulkan, untuk apa, berapa lama disimpan, dan kepada siapa dibagikan. Di Indonesia, <b>UU 27/2022 tentang Pelindungan Data Pribadi</b> mengatur hak subjek data dan kewajiban pengendali data.',
+    d:'Prinsip yang lazim dipakai: minimalisasi data, tujuan terbatas, penyimpanan terbatas, dan keamanan berlapis. Praktik teknis: enkripsi saat transit dan saat disimpan, pemisahan lingkungan, kontrol akses berbasis peran, pencatatan audit, dan penghapusan data yang sudah tidak diperlukan. Untuk aplikasi web, hindari mengirim data pribadi ke layanan pihak ketiga tanpa dasar.',
+    s:'Audit izin aplikasi di ponsel, matikan pelacakan iklan yang tidak perlu, pakai DNS penyaring iklan, dan baca ulang kebijakan privasi layanan yang menyimpan data sensitif. Untuk bisnis, siapkan prosedur notifikasi kebocoran.',
+    c:'Data pribadi adalah aset sekaligus tanggung jawab. Mengumpulkan seperlunya dan menyimpannya seaman mungkin adalah strategi paling murah.',
+    vis:{type:'bars', cap:'Data yang paling sering menjadi sasaran kebocoran', items:[['Kredensial',42],['Nama & kontak',26],['Data keuangan',18],['Identitas',10],['Kesehatan',4]]} },
+
+  { k:['bumi','globe','earth','bumi 3d','tekstur','wireframe','rotasi','satelit','tema'],
+    t:'Bumi 3D & Color Theme',
+    r:'Globe di aplikasi ini punya dua mode: <b>Bumi realistis</b> dengan tekstur satelit, awan, dan atmosfer, serta <b>wireframe</b> dengan garis benua asli, grid lintang-bujur, jalur data, dan orbit satelit. Tombol <b>BUMI REALISTIS</b> atau tombol <span class="kbd">E</span> berganti mode.',
+    d:'Globe dibuat dengan three.js: bola bertekstur 2048 piksel, lapisan awan terpisah, sprite atmosfer, 12 node kota, dan jalur melengkung antar node. Tekstur diambil dari CDN; bila internet tidak ada, aplikasi membuat tekstur prosedural sehingga tetap tampil. <b>Color Theme</b> mengganti seluruh palet: garis, panel, jendela, canvas radar, dan warna globe.',
+    s:'Geser untuk memutar, scroll atau cubit untuk zoom, tombol +, −, RESET, dan SPIN mengatur rotasi otomatis. Tekan <span class="kbd">T</span> untuk membuka palet tema: Cyber Cyan, Amber Phosphor, Red Alert, Synth Purple, Metric Green.',
+    c:'Mode realistis untuk kesan sinematik, mode wireframe untuk kesan terminal. Pilihan tema tersimpan otomatis dan dipakai lagi saat aplikasi dibuka.',
+    vis:{type:'bars', cap:'Jumlah objek di globe (perkiraan)', items:[['Node kota',12],['Jalur data',12],['Orbit satelit',3],['Poligon benua',51]]} },
+
+  { k:['my aplikasi','daftar aplikasi','direktori','aplikasi saya','app list','play music'],
+    t:'My Aplikasi',
+    r:'Tombol <b>MY APLIKASI</b> di dock atau tombol <span class="kbd">A</span> membuka direktori seluruh aplikasi Anda: kartu bernomor, pencarian nama atau kategori, dan chip kategori. Kini termasuk <b>Play Music X Ray</b>.',
+    d:'Setiap kartu membuka aplikasi di tab baru. Pencarian mencocokkan nama, kategori, dan alamat tautan. Untuk aplikasi baru, tambahkan entri pada daftar di dalam berkas ini agar ikut tampil.',
+    s:'Ketik kata kunci seperti "geoteknik", "kasir", atau "musik" untuk menyaring cepat. Tekan <span class="kbd">Esc</span> untuk menutup.',
+    c:'Direktori ini adalah pusat akses seluruh karya Anda. Cukup satu tombol dari layar HUD.',
+    vis:null },
+
+  { k:['tema warna','color theme','ganti warna','warna','theme','cyber cyan','amber','red alert','purple','metric'],
+    t:'Color Theme',
+    r:'Tombol <b>COLOR THEME</b> di dock atau tombol <span class="kbd">T</span> membuka palet lima tema: Cyber Cyan, Amber Phosphor, Red Alert, Synth Purple, dan Metric Green. Seluruh antarmuka, globe, dan canvas ikut berganti warna.',
+    d:'Tema bekerja lewat variabel CSS (--g, --g2, --bg, --panel) sehingga semua jendela, tombol, grafik, dan canvas mengikuti tanpa memuat ulang. Warna globe diperbarui langsung pada material three.js. Pilihan disimpan di localStorage.',
+    s:'Ketik di kolom chat "tema amber" atau "ganti tema red" untuk berpindah tanpa membuka palet. Tema gelap tetap nyaman untuk mata pada semua pilihan.',
+    c:'Satu aplikasi, lima kepribadian warna. Pilih yang paling cocok untuk prank, presentasi, atau latar streaming.',
+    vis:null },
+
+  { k:['kredit','programmer','pembuat','developer','kontak','hartadi','siapa yang buat'],
+    t:'Kredit & Programmer',
+    r:'Aplikasi ini dibuat oleh <b>Ir. Mohamad Hartadi (Adi)</b>: bidang geoteknik, jembatan, hidraulik, dan pengembang aplikasi AI. Kontak: blog newbieonline7.blogspot.com, Facebook m.hartadi, WhatsApp 0822-3103-6047.',
+    d:'Seluruh aplikasi berjalan sebagai satu berkas HTML tanpa server: kamera, audio, dan data diproses di perangkat. Pustaka pihak ketiga: three.js untuk globe dan Web Audio untuk suara.',
+    s:'Buka menu bantuan (tombol <span class="kbd">H</span>) untuk daftar pintasan dan tautan kontak lengkap.',
+    c:'Silakan hubungi untuk kolaborasi, penyesuaian tampilan, atau pengembangan aplikasi lain.',
+    vis:null },
+
+  { k:['cara pakai','bantuan','help','panduan','tutorial','fitur','shortcut','pintasan'],
+    t:'Panduan Singkat HUD',
+    r:'Aplikasi ini meniru layar komando: 14 jendela HUD, globe 3D, konsol terminal, radar, dekriptor, direktori aplikasi, lima tema warna, dan chatbot ini. Semua berjalan tanpa server.',
+    d:'Jendela bisa digeser dari judul dan diubah ukurannya dari sudut kanan bawah. Dock di bawah menyalakan atau mematikan jendela. Pintasan: <span class="kbd">E</span> bumi, <span class="kbd">A</span> aplikasi, <span class="kbd">T</span> tema, <span class="kbd">C</span> chatbot, <span class="kbd">H</span> bantuan, <span class="kbd">F</span> layar penuh, <span class="kbd">X</span> reset tata letak, <span class="kbd">R</span> reset globe, <span class="kbd">S</span> suara.',
+    s:'Ketik di konsol: nmap, scan, trace, decrypt, earth, apps, alarm, clear, help. Untuk hasil terbaik, buka di layar lebar.',
+    c:'Semua fitur bersifat simulasi untuk hiburan dan latar visual, bukan alat peretasan sungguhan.',
+    vis:null },
+
+  { k:['ai','kecerdasan buatan','machine learning','deep learning','llm','chatgpt','model'],
+    t:'Kecerdasan Buatan',
+    r:'<b>AI</b> adalah sistem yang meniru kemampuan kognitif: mengenali pola, memahami bahasa, dan mengambil keputusan. <b>Machine learning</b> melatih model dari data, sedangkan <b>LLM</b> seperti ChatGPT, Gemini, dan Claude dilatih pada teks sangat besar untuk memprediksi lanjutan kalimat.',
+    d:'Alur ML: pengumpulan data → pembersihan → pemilihan fitur → pelatihan → validasi → penerapan. Risiko yang perlu dijaga: bias data, halusinasi model bahasa, kebocoran data latih, dan ketergantungan pada satu penyedia. Untuk keamanan, model bisa diserang lewat prompt injection dan data poisoning.',
+    s:'Gunakan AI untuk draf awal, bukan keputusan akhir tanpa verifikasi. Jangan memasukkan data rahasia ke layanan publik. Selalu cek sumber pada jawaban yang menyangkut angka, hukum, atau kesehatan.',
+    c:'AI mempercepat pekerjaan berpikir, tetapi tanggung jawab tetap pada manusia yang memakai dan memeriksa hasilnya.',
+    vis:{type:'bars', cap:'Perkiraan porsi pemanfaatan AI di pekerjaan pengetahuan', items:[['Menulis',38],['Analisis data',26],['Kode',20],['Riset',11],['Lainnya',5]]} }
+];
+const AI_CHIPS = ['Apa itu ethical hacking?','Cara buat password kuat','Jelaskan ransomware','Tema Cyber Cyan','Buka My Aplikasi','Cara pakai HUD'];
+
+function aiPush(html, cls){
+  const log = $('#aiLog'); if(!log) return null;
+  const d = document.createElement('div');
+  d.className = 'msg ' + (cls||'b');
+  d.innerHTML = html;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+function aiVisSvg(v){
+  if(!v) return '';
+  if(v.type === 'gauge'){
+    const val = clamp(v.v,0,100), r = 34, c = 2*Math.PI*r, off = c*(1-val/100);
+    return '<div class="aiVis"><svg viewBox="0 0 120 118" style="width:120px;margin:0 auto">'
+      + '<circle cx="60" cy="58" r="34" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/>'
+      + '<circle cx="60" cy="58" r="34" fill="none" stroke="'+thHex('g')+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 60 58)">'
+      + '<animate attributeName="stroke-dashoffset" from="'+c.toFixed(1)+'" to="'+off.toFixed(1)+'" dur="1.1s" fill="freeze"/></circle>'
+      + '<text x="60" y="56" text-anchor="middle" fill="'+thHex('g2')+'" font-size="22" font-family="monospace">'+Math.round(val)+'</text>'
+      + '<text x="60" y="72" text-anchor="middle" fill="'+thHex('dim')+'" font-size="7" font-family="monospace" letter-spacing="1">'+esc(v.unit||'')+'</text>'
+      + '</svg><div class="cap" style="text-align:center">'+esc(v.cap||'')+'</div></div>';
+  }
+  const items = v.items || [];
+  const W = 300, H = items.length*21 + 6, bw = W - 104;
+  let out = '<div class="aiVis"><svg viewBox="0 0 '+W+' '+H+'" style="max-height:'+(H+10)+'px">';
+  items.forEach(([lab,val],i)=>{
+    const y = 3 + i*21, w = bw*clamp(val,0,100)/100;
+    out += '<text x="0" y="'+(y+7)+'" fill="'+thHex('dim')+'" font-size="7.5" font-family="monospace" letter-spacing=".5">'+esc(String(lab).toUpperCase())+'</text>';
+    out += '<rect x="94" y="'+y+'" width="'+bw+'" height="7" rx="3.5" fill="rgba(255,255,255,.07)"/>';
+    out += '<rect x="94" y="'+y+'" width="'+w.toFixed(1)+'" height="7" rx="3.5" fill="'+thHex('g')+'" opacity=".85">'
+        + '<animate attributeName="width" from="0" to="'+w.toFixed(1)+'" dur="0.8s" fill="freeze"/></rect>';
+    out += '<text x="'+(W-2)+'" y="'+(y+7)+'" fill="'+thHex('g2')+'" font-size="7.5" text-anchor="end" font-family="monospace">'+Math.round(val)+'</text>';
+  });
+  out += '</svg><div class="cap">'+esc(v.cap||'')+'</div></div>';
+  return out;
+}
+function aiCard(o){
+  const plain = [o.title, o.r, o.d, o.s, o.c].filter(Boolean).join('\n\n').replace(/<[^>]+>/g,'');
+  let h = '<div class="aiCard">';
+  h += '<div class="ttl">'+esc(o.title)+(o.tag?'<span class="tag">'+esc(o.tag)+'</span>':'')+'</div>';
+  if(o.thumb) h += '<img class="aiThumb" src="'+esc(o.thumb)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">';
+  if(o.r) h += '<h5>RINGKASAN</h5><p>'+o.r+'</p>';
+  if(o.d) h += '<h5>DETAIL TEKNIS</h5><p>'+o.d+'</p>';
+  if(o.vis) h += aiVisSvg(o.vis);
+  if(o.s) h += '<h5>SARAN PRAKTIS</h5><p>'+o.s+'</p>';
+  if(o.c) h += '<h5>KESIMPULAN</h5><p>'+o.c+'</p>';
+  if(o.src) h += aiSrcsHTML(o.src);
+  h += '<div class="aiActs"><button type="button" data-act="say">BACA</button><button type="button" data-act="copy">SALIN</button></div>';
+  h += '</div>';
+  const el = aiPush(h, 'b');
+  if(el){
+    el.querySelectorAll('[data-act]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        if(b.dataset.act === 'say') aiSpeak(plain);
+        else aiCopy(plain, b);
+      });
+    });
+  }
+  return el;
+}
+let aiVoice = null;
+function aiSpeak(txt){
+  try{
+    if(!('speechSynthesis' in window)){ toast('peramban tidak mendukung suara'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(txt).slice(0, 900));
+    u.lang = 'id-ID'; u.rate = 1.02; u.pitch = 1;
+    const v = speechSynthesis.getVoices().find(v=>/id[-_]ID/i.test(v.lang));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){ toast('suara tidak tersedia'); }
+}
+function aiCopy(txt, btn){
+  const done = ()=>{ if(btn){ const o = btn.textContent; btn.textContent = 'TERSALIN'; setTimeout(()=>btn.textContent = o, 1400); } };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt, done));
+  } else fallbackCopy(txt, done);
+}
+function fallbackCopy(txt, done){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done();
+  }catch(e){ toast('salin gagal'); }
+}
+async function aiWiki(q){
+  for(const lang of ['id','en']){
+    try{
+      const u = 'https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch='
+        + encodeURIComponent(q)
+        + '&prop=extracts|pageimages|info&exintro=1&explaintext=1&exchars=900&piprop=thumbnail&pithumbsize=320&inprop=url';
+      const r = await fetch(u); const j = await r.json();
+      const pg = j.query && Object.values(j.query.pages)[0];
+      if(pg && pg.extract) return { t: pg.title, x: pg.extract, th: pg.thumbnail && pg.thumbnail.source, u: pg.fullurl, lang };
+    }catch(e){}
+  }
+  return null;
+}
+function aiCalc(q){
+  const m = q.replace(/,/g,'.').match(/^[\s\d+\-*/().%^x×÷]+$/);
+  if(!m || !/\d/.test(q) || !/[+\-*/^x×÷%]/.test(q)) return null;
+  try{
+    const e = q.replace(/,/g,'.').replace(/x|×/g,'*').replace(/÷/g,'/').replace(/\^/g,'**');
+    const v = Function('"use strict";return ('+e+')')();
+    if(isFinite(v)) return v;
+  }catch(e){}
+  return null;
+}
+function aiWordRe(k){
+  return new RegExp('(^|[^a-z0-9])' + String(k).replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + '([^a-z0-9]|$)');
+}
+function aiScore(entry, low){
+  let s = 0;
+  entry.k.forEach(k=>{ if(aiWordRe(k).test(low)) s += k.length > 5 ? 3 : 2; });
+  return s;
+}
+function aiCleanQuery(q){
+  return q.replace(/^(tolong\s+)?(jelaskan|jelasin|terangkan|uraikan|ceritakan|carikan|carikan\s+tentang|apa\s+itu|apa\s+yang\s+dimaksud\s+dengan|apa\s+yang\s+dimaksud|apakah|bagaimana\s+cara|sebutkan)\s+/i,'').trim() || q;
+}
+let aiBusy = false;
+async function aiAsk(raw){
+  const q = String(raw||'').trim();
+  if(!q || aiBusy) return;
+  aiBusy = true;
+  aiPush(esc(q), 'u');
+  const think = aiPush('<span class="typing"><i></i><i></i><i></i></span>', 'b');
+  const low = q.toLowerCase();
+  await new Promise(r=>setTimeout(r, 320));
+
+  const replace = html => { if(think) think.innerHTML = html; const log = $('#aiLog'); if(log) log.scrollTop = log.scrollHeight; };
+
+  /* --- perintah cepat --- */
+  if(/^(buka|carikan|cari)\s+(my\s+)?aplikasi/.test(low) || /^(daftar|my)\s+aplikasi/.test(low)){
+    const term = low.replace(/^(buka|carikan|cari)\s+(my\s+)?aplikasi\s*/,'').replace(/^(daftar|my)\s+aplikasi\s*/,'').trim();
+    openApps();
+    if(term){ $('#appsQ').value = term; APPS_STATE.q = term; renderApps(); }
+    replace('<div class="aiCard"><div class="ttl">My Aplikasi<span class="tag">DIREKTORI</span></div><h5>RINGKASAN</h5><p>Direktori dibuka'+(term?' dengan pencarian <b>'+esc(term)+'</b>':'')+'. Tersedia <b>'+APPS.length+' aplikasi</b> dalam '+new Set(APPS.map(a=>a[2])).size+' kategori.</p>'+aiSrcsHTML('aplikasi web portofolio')+'</div>');
+    aiBusy = false; return;
+  }
+  const themeCmd = low.match(/tema\s*(cyber|cyan|amber|phosphor|merah|red|ungu|purple|hijau|green|metric)/);
+  if(themeCmd){
+    const m = themeCmd[1];
+    const id = /cyber|cyan/.test(m) ? 'cyber' : /amber|phosphor/.test(m) ? 'amber' : /merah|red/.test(m) ? 'red' : /ungu|purple/.test(m) ? 'purple' : 'metric';
+    applyTheme(id);
+    replace('<div class="aiCard"><div class="ttl">Color Theme<span class="tag">TEMA</span></div><h5>RINGKASAN</h5><p>Tema diganti ke <b>'+THEMES[id].name+'</b>. Seluruh antarmuka, globe, radar, dan waveform ikut berubah warna.</p><div class="aiActs"><button type="button" data-act="say">BACA</button><button type="button" data-act="copy">SALIN</button></div></div>');
+    aiBusy = false; return;
+  }
+  if(/(matikan|nonaktifkan|off)\s*(bumi|globe|earth)/.test(low) || /bumi\s*(off|mati|wireframe)/.test(low)){
+    setEarth(false);
+    replace('<p>Mode <b>wireframe</b> aktif. Globe menampilkan garis benua, grid, dan orbit satelit.</p>');
+    aiBusy = false; return;
+  }
+  if(/(nyalakan|aktifkan|hidupkan|on)\s*(bumi|globe|earth)/.test(low) || /bumi\s*(on|realistis)/.test(low)){
+    setEarth(true);
+    replace('<p>Mode <b>Bumi realistis</b> aktif dengan tekstur satelit, awan, dan atmosfer.</p>');
+    aiBusy = false; return;
+  }
+  if(/alarm|breach|serangan/.test(low) && /(picu|nyalakan|aktifkan|trigger|jalankan)/.test(low)){
+    if(typeof fireAlarm === 'function') fireAlarm();
+    replace('<p>Alarm breach dipicu. Tekan <span class="kbd">Esc</span> atau klik layar untuk menghentikan.</p>');
+    aiBusy = false; return;
+  }
+  if(/layar penuh|fullscreen|full screen/.test(low)){ toggleFs(); replace('<p>Mode layar penuh dialihkan.</p>'); aiBusy = false; return; }
+  if(/^(jam berapa|pukul berapa|jam sekarang|tanggal)/.test(low)){
+    const d = new Date();
+    replace('<div class="aiCard"><div class="ttl">Waktu Sistem<span class="tag">LIVE</span></div><h5>RINGKASAN</h5><p><b>'+fmtTime(d)+'</b> · '+fmtDate(d)+'<br>'+hijri(d)+'</p></div>');
+    aiBusy = false; return;
+  }
+  const cv = aiCalc(q);
+  if(cv !== null){
+    replace('<div class="aiCard"><div class="ttl">Kalkulator<span class="tag">HITUNG</span></div><h5>RINGKASAN</h5><p>'+esc(q)+' = <b>'+cv+'</b></p></div>');
+    aiBusy = false; return;
+  }
+  if(/^(hai|halo|hi|hey|selamat|assalam|pagi|siang|malam|sore)/.test(low) && low.length < 24){
+    replace('<div class="aiCard"><div class="ttl">Hacker AI<span class="tag">SIAP</span></div><h5>RINGKASAN</h5><p>Halo. Saya Hacker AI: bisa menjelaskan topik keamanan siber, teknologi, dan seluruh fitur HUD ini dengan rincian, visual, dan tautan sumber. Silakan tanya apa saja, misalnya "apa itu ransomware" atau "cara membuat password kuat".</p>'+aiSrcsHTML('keamanan siber')+'</div>');
+    aiBusy = false; return;
+  }
+
+  /* --- basis pengetahuan --- */
+  let best = null, bestScore = 0;
+  AI_KB.forEach(e=>{ const s = aiScore(e, low); if(s > bestScore){ bestScore = s; best = e; } });
+  if(best && bestScore >= 2){
+    if(think) think.remove();
+    aiCard({title:best.t, tag:'HACKER AI', r:best.r, d:best.d, s:best.s, c:best.c, vis:best.vis, src:q});
+    aiBusy = false; return;
+  }
+
+  /* --- Wikipedia live --- */
+  const wq = aiCleanQuery(q);
+  const w = await aiWiki(wq);
+  if(w){
+    if(think) think.remove();
+    const extract = w.x.replace(/\s+/g,' ').trim();
+    const parts = extract.split(/(?<=\.)\s+/);
+    const head = parts.slice(0,2).join(' ');
+    const rest = parts.slice(2,6).join(' ');
+    aiCard({
+      title: w.t, tag: w.lang === 'id' ? 'WIKIPEDIA ID' : 'WIKIPEDIA EN',
+      thumb: w.th,
+      r: esc(head) + (extract.length > head.length ? ' …' : ''),
+      d: rest ? esc(rest) : null,
+      s: 'Baca artikel lengkap untuk rincian, rujukan, dan pembaruan terbaru: <a href="'+esc(w.u)+'" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">'+esc(w.t)+'</a>. Bandingkan dengan sumber kedua sebelum memakai angkanya.',
+      c: 'Jawaban ini diambil langsung dari ensiklopedia terbuka. Untuk keputusan penting, verifikasi pada sumber resmi.',
+      src: wq
+    });
+    aiBusy = false; return;
+  }
+
+  replace('<div class="aiCard"><div class="ttl">Belum yakin<span class="tag">SARAN</span></div><h5>RINGKASAN</h5><p>Saya belum menemukan penjelasan yang tepat untuk "<b>'+esc(q)+'</b>". Coba kata kunci yang lebih singkat, atau pilih topik cepat di bawah. Tautan pencarian tetap saya sediakan.</p>'+aiSrcsHTML(q)+'</div>');
+  aiBusy = false;
+}
+function aiOpen(){
+  const p = $('#aiPanel'); if(!p) return;
+  p.classList.add('open');
+  const btn = $('#dAi'); if(btn) btn.classList.add('on');
+  if(!p.dataset.init){
+    p.dataset.init = '1';
+    aiPush('<div class="aiCard"><div class="ttl">HACKER AI<span class="tag">ONLINE</span></div><h5>RINGKASAN</h5><p>Saya bisa menjelaskan <b>semua pertanyaan</b>: keamanan siber, teknologi, hingga seluruh fitur HUD ini. Setiap jawaban memuat ringkasan, detail teknis, saran praktis, kesimpulan, visual, dan tautan sumber Wikipedia, Google, serta AI lain.</p><h5>CONTOH PERINTAH</h5><p>"tema amber" · "matikan bumi" · "buka my aplikasi" · "alarm" · "jam berapa"</p>'+aiSrcsHTML('keamanan siber')+'</div>', 'b');
+  }
+  setTimeout(()=>{ const i = $('#aiIn'); if(i && window.innerWidth > 640) i.focus(); }, 160);
+  beep(720,.05,'sine',.025);
+}
+function aiClosePanel(){
+  const p = $('#aiPanel'); if(p) p.classList.remove('open');
+  const btn = $('#dAi'); if(btn) btn.classList.remove('on');
+}
+function aiToggle(){ const p = $('#aiPanel'); if(!p) return; p.classList.contains('open') ? aiClosePanel() : aiOpen(); }
+
+/* chips saran */
+(function aiChipsInit(){
+  const box = $('#aiChips'); if(!box) return;
+  AI_CHIPS.forEach(t=>{
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t;
+    b.addEventListener('click', ()=> aiAsk(t));
+    box.appendChild(b);
+  });
+})();
+
+/* wiring */
+(function themeAiWire(){
+  const dt = $('#dTheme'); if(dt) dt.addEventListener('click', e=>{ e.stopPropagation(); toggleThemePop(); });
+  const pop = $('#themePop');
+  if(pop) pop.addEventListener('click', e=> e.stopPropagation());
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('#themePop') && !e.target.closest('#dTheme')) closeThemePop();
+  });
+  const da = $('#dAi'); if(da) da.addEventListener('click', aiToggle);
+  const close = $('#aiClose'); if(close) close.addEventListener('click', aiClosePanel);
+  const min = $('#aiMin'); if(min) min.addEventListener('click', aiClosePanel);
+  const form = $('#aiForm');
+  if(form) form.addEventListener('submit', e=>{
+    e.preventDefault();
+    const inp = $('#aiIn'); if(!inp) return;
+    const v = inp.value; inp.value = '';
+    aiAsk(v);
+  });
+  applyTheme(LS.get('theme','metric'), true);
+  renderThemeList();
+})();
+
 </script>
 </body>
 </html>
