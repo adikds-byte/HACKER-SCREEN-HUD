@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hacker Screen HUD Pro — Cyber Command Center</title>
-<meta name="description" content="Hacker Screen HUD Pro: simulasi layar hacker dengan Bumi 3D realistis on/off, 14 jendela HUD interaktif, 5 tema warna, chatbot Hacker AI bersumber, dan direktori My Aplikasi.">
+<meta name="description" content="Hacker Screen HUD Pro v1.9: simulasi layar hacker dengan Bumi 3D realistis on/off, 14 jendela HUD interaktif, 5 tema warna, Play Music dengan simbol nada beterbangan dan pencarian lirik dari internet, chatbot Hacker AI bersumber, dan direktori My Aplikasi.">
 <meta name="theme-color" content="var(--bg0)">
 <style>
 :root{
@@ -1144,6 +1144,15 @@ html{-webkit-text-size-adjust:100%}
   background:radial-gradient(ellipse at 50% 44%, rgba(13,22,38,.92), rgba(3,6,12,.97) 72%);
   box-shadow:inset 0 0 60px rgba(var(--g-rgb),.06),0 16px 40px rgba(0,0,0,.45)}
 #mpStar{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mpNotes{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.mpLyWeb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:7px}
+.mpLyWeb .lab{font-size:calc(8.5px*var(--ts));letter-spacing:.18em;color:var(--dim)}
+.mpLyWeb a{font-size:calc(9.5px*var(--ts));letter-spacing:.05em;padding:5px 9px;border-radius:8px;
+  border:1px solid rgba(var(--g-rgb),.26);background:rgba(var(--g-rgb),.07);color:var(--ink);
+  text-decoration:none;transition:.16s;white-space:nowrap}
+.mpLyWeb a:hover{border-color:var(--g);color:var(--g);background:rgba(var(--g-rgb),.16);box-shadow:0 0 14px rgba(var(--g-rgb),.28)}
+.mpLySrcTag{font-size:calc(8.5px*var(--ts));letter-spacing:.1em;padding:2px 6px;border-radius:6px;
+  border:1px solid rgba(var(--g-rgb),.3);color:var(--g);background:rgba(var(--g-rgb),.1);margin-left:6px}
 .mpStageTop{position:absolute;left:12px;right:12px;top:10px;display:flex;align-items:flex-start;gap:8px;pointer-events:none}
 .mpTrackBox{min-width:0;flex:1}
 .mpTrackBox .k{font-size:calc(8px*var(--ts));letter-spacing:.22em;color:rgba(var(--g-rgb),.8)}
@@ -1281,7 +1290,7 @@ html{-webkit-text-size-adjust:100%}
 @media(max-width:2000px){#dTheme,#dAi{width:32px;padding:0;justify-content:center;font-size:0;gap:0}
   #dTheme .swdot{width:13px;height:13px}}
 
-/* =========== v1.8 — TAB PEMUTAR & PENCARIAN LIRIK =========== */
+/* =========== v1.8 — TAB PEMUTAR & PENCARIAN LIRIK (diperluas di v1.9) =========== */
 .mpTabs{flex:0 0 auto;display:flex;gap:4px;padding:4px;border-radius:11px;border:1px solid rgba(var(--g-rgb),.18);
   background:rgba(255,255,255,.03);margin-bottom:8px}
 .mpTabs button{flex:1;padding:7px 6px;border-radius:8px;border:0;background:transparent;color:var(--dim);
@@ -1484,9 +1493,9 @@ html{-webkit-text-size-adjust:100%}
           <div class="hcard"><h4>ANTI HACKER</h4><p>Pelindungan otomatis: <span class="kbd">Ctrl</span>+<span class="kbd">U</span>, <span class="kbd">Ctrl</span>+<span class="kbd">Shift</span>+<span class="kbd">I/J/C</span>, <span class="kbd">F12</span>, <span class="kbd">Ctrl</span>+<span class="kbd">S</span>, <span class="kbd">Ctrl</span>+<span class="kbd">P</span>, dan klik kanan langsung diblokir dengan animasi peringatan. Tombol <b>ANTI HACKER</b> memutar demo; perintah konsol yang mengandung kata <b>hack</b> juga diblokir.</p></div>
           <div class="hcard"><h4>SCREENSAVER 3D BUMI</h4><p>Tombol ikon <b>SCREENSAVER</b> atau <span class="kbd">S</span> membuka layar penuh: Bumi 3D berputar, jam, tanggal Masehi dan Hijriyah, serta 30 kutipan bergilir (motivasi, kata bijak, doa). <span class="kbd">←</span> <span class="kbd">→</span> pindah kutipan, <span class="kbd">Esc</span> menutup.</p></div>
           <div class="hcard"><h4>CARI LIRIK</h4>
-            <p>Di dalam <b>PLAY MUSIC</b>, buka tab <b>LIRIK</b> (atau tekan <span class="kbd">L</span>). Tulis judul atau artis lalu tekan <b>CARI</b>, atau tekan <b>LAGU INI</b> untuk mengisi otomatis dari lagu yang sedang berputar. Pilih judul lain dari chip bila lirik yang muncul bukan versi yang dimaksud, lalu <b>SALIN</b> untuk menyalin teks atau <b>GOOGLE</b> untuk membuka pencarian.</p></div>
+            <p>Di dalam <b>PLAY MUSIC</b>, buka tab <b>LIRIK</b> (atau tekan <span class="kbd">L</span>). Tulis judul atau artis lalu tekan <b>CARI</b>, atau tekan <b>LAGU INI</b> untuk mengisi otomatis dari lagu yang sedang berputar. Pencarian berjalan di internet: nama lagu dicocokkan ke dua katalog sekaligus (Deezer dan iTunes), lalu lirik diambil dari lyrics.ovh. Kalau tidak ada, aplikasi otomatis mencoba mencari lewat mesin pencari lirik, dan baris <b>BUKA DI WEB</b> menyiapkan tautan Google, Bing, Genius, Musixmatch, dan AZLyrics. Pilih chip lain bila versinya kurang tepat, lalu <b>SALIN</b> untuk menyalin teks.</p></div>
           <div class="hcard"><h4>PLAY MUSIC</h4>
-            <p>Tombol <b>PLAY MUSIC</b> di dock (atau tekan <b>M</b>) membuka pemutar musik: tempel tautan YouTube, pilih berkas audio dari perangkat, atur daftar lagu, simpan dan buka daftar putar, lalu putar dengan equalizer, tangga nada, dan bintang api yang bergerak mengikuti irama. Animasi orang berjalan tampil di bawah pemutar bersama tautan programmer Facebook, Blog, dan WhatsApp.</p>
+            <p>Tombol <b>PLAY MUSIC</b> di dock (atau tekan <b>M</b>) membuka pemutar musik: tempel tautan YouTube, pilih berkas audio dari perangkat, atur daftar lagu, simpan dan buka daftar putar, lalu putar dengan equalizer, tangga nada, bintang api, dan <b>simbol nada</b> (♪ ♫ ♬ ♩ ♭ ♯) yang beterbangan di jendela animasi mengikuti irama. Animasi orang berjalan tampil di bawah pemutar bersama tautan programmer Facebook, Blog, dan WhatsApp.</p>
             <p class="dim">Spasi = putar atau jeda · Esc = tutup · YouTube hanya bisa diputar langsung saat berkas dibuka lewat http/https; kalau dibuka dari berkas lokal, video dibuka di jendela YouTube.</p></div>
           <div class="hcard"><h4>X-RAY MIRROR</h4><p>Tombol ikon X-Ray di dock menyalakan panel kamera tembus pandang: tengkorak, otak, otot, dan tulang tangan mengikuti gerakan Anda. Tombol kamera di kepala panel menyalakan atau mematikan kamera, tombol <b>gear</b> membuka menu pengaturan, dan tab <b>MENU</b> di tepi kanan menampilkannya lagi setelah disembunyikan. Panel bisa digeser dari judulnya dan diubah ukurannya dari sudut kanan bawah.</p></div>
           <div class="hcard"><h4>JAM &amp; KALENDER HIJRIYAH</h4><p>Kepala layar menampilkan jam bergradien dengan denyut tiap detik, plus dua baris tanggal: <b>M</b> Masehi dan <b>H</b> Hijriyah (Umm al-Qura).</p></div>
@@ -3786,9 +3795,17 @@ AI_KB.push({
   k:['lirik','lyrics','cari lirik','teks lagu','syair','karaoke','lirik lagu','play music lirik','lagu ini'],
   t:'Cari Lirik di Play Music',
   r:'Panel <b>PLAY MUSIC</b> punya tab <b>LIRIK</b> untuk mencari teks lagu. Tulis judul atau nama artis di kolom pencarian, tekan <b>CARI</b>, lalu lirik tampil lengkap dengan judul, artis, dan albumnya. Bisa juga tekan <b>LAGU INI</b> supaya kolom terisi otomatis dari lagu yang sedang berputar.',
-  d:'Pencarian memakai layanan <b>lyrics.ovh</b>: nama lagu dicocokkan dulu lewat katalog Deezer, lalu lirik diambil untuk hasil teratas. Kalau yang muncul bukan versi yang dimaksud, pilih chip lain di bawah kolom cari (misalnya versi live atau penyanyi lain) dan lirik langsung berganti. Teks bisa digulir di dalam kotaknya, <b>SALIN</b> menyalin judul, artis, dan lirik ke papan klip, sedangkan <b>GOOGLE</b> membuka pencarian lirik di tab baru kalau lagunya tidak ada di basis data. Pintasan <span class="kbd">L</span> membuka tab lirik saat panel musik aktif.',
-  s:'Cara pakai: buka PLAY MUSIC, pilih tab <b>LIRIK</b>, tulis misalnya <b>Dewa 19 Kangen</b>, tekan CARI. Untuk lagu yang sedang diputar, cukup tekan LAGU INI. Semua permintaan dikirim langsung dari peramban ke lyrics.ovh sehingga perlu koneksi internet.',
-  src:[{t:'lyrics.ovh',u:'https://api.lyrics.ovh'},{t:'Deezer',u:'https://www.deezer.com'}]
+  d:'Pencarian berjalan <b>di internet, bukan daftar lokal</b>. Kata kunci dicocokkan ke <b>dua katalog sekaligus</b> yaitu Deezer (lewat lyrics.ovh) dan iTunes Search API, lalu hasilnya digabung dan diurutkan menurut kecocokan kata. Lirik diambil dari <b>lyrics.ovh</b> dengan beberapa percobaan nama: nama artis lengkap, artis utama saja (sebelum tanda &amp;, feat, atau with), serta judul tanpa keterangan remaster atau live. Kalau tetap kosong, aplikasi mencoba <b>mencari lewat mesin pencari lirik</b> (Genius) melalui penyedia CORS publik. Baris <b>BUKA DI WEB</b> selalu menyiapkan tautan Google, Bing, Genius, Musixmatch, dan AZLyrics untuk pencarian manual. Hasil yang pernah dibuka disimpan di localStorage sehingga bisa dibuka lagi tanpa internet.',
+  s:'Cara pakai: buka PLAY MUSIC, pilih tab <b>LIRIK</b>, tulis misalnya <b>Runtuh Feby Putri</b>, tekan CARI. Untuk lagu yang sedang diputar, cukup tekan LAGU INI. Pilih chip bila versinya kurang tepat, lalu SALIN untuk menyalin. Butuh koneksi internet untuk pencarian pertama.',
+  src:[{t:'lyrics.ovh',u:'https://api.lyrics.ovh'},{t:'iTunes Search',u:'https://itunes.apple.com'},{t:'Genius',u:'https://genius.com'},{t:'Musixmatch',u:'https://www.musixmatch.com'}]
+});
+AI_KB.push({
+  k:['simbol nada','not terbang','nada berterbang','animasi nada','not balok','musik animasi','bintang api','visual musik','equalizer','jendela animasi'],
+  t:'Simbol Nada Beterbangan di Play Music',
+  r:'Jendela animasi <b>PLAY MUSIC</b> kini dipenuhi <b>simbol nada</b> seperti ♪ ♫ ♬ ♩ ♭ ♯ yang beterbangan naik sambil berputar dan berayun. Warnanya mengikuti tema aktif, sesekali muncul warna aksen kuning, toska, dan ungu.',
+  d:'Animasi digambar di kanvas terpisah (<b>#mpNotes</b>) di atas bintang api sehingga tidak mengganggu kontrol. Jumlah dan kecepatan naik mengikuti energi audio: saat lagu berhenti hanya beberapa not melayang pelan, saat musik menghentak not muncul lebih rapat dan lebih besar. Tiap not punya kecepatan, putaran, dan fase ayun sendiri, memudar di awal dan akhir usia, lalu digambar ulang. Batasnya 92 not sekaligus supaya tetap ringan di ponsel, dan animasi berhenti ketika panel ditutup.',
+  s:'Buka PLAY MUSIC lewat tombol dock atau tekan <span class="kbd">M</span>, lalu putar lagu. Untuk melihat efek paling hidup, pakai berkas audio lokal karena equalizer dan energi nada membaca gelombang suara asli.',
+  src:[{t:'HTML Canvas',u:'https://developer.mozilla.org/docs/Web/API/Canvas_API'},{t:'Web Audio API',u:'https://developer.mozilla.org/docs/Web/API/Web_Audio_API'}]
 });
 AI_KB.push({
   k:['anti hacker','anti-hacker','antihacker','anti hack','hacker hud','hacker','blokir','diblokir','ctrl+u','view source','kode sumber','devtools','klik kanan','proteksi'],
@@ -5153,6 +5170,7 @@ AI_KB.push({
     <div class="mpBody">
       <div class="mpStage" id="mpStage">
         <canvas id="mpStar"></canvas>
+        <canvas id="mpNotes" aria-hidden="true"></canvas>
         <div class="mpStageTop">
           <div class="mpTrackBox">
             <div class="k">NOW PLAYING</div>
@@ -5235,10 +5253,18 @@ AI_KB.push({
             <button class="mpBtn sm" id="mpLyWeb">GOOGLE</button>
           </div>
           <div class="mpLyCand" id="mpLyCand"></div>
+          <div class="mpLyWeb" id="mpLyWebRow">
+            <span class="lab">BUKA DI WEB</span>
+            <a href="https://www.google.com/search?q=lirik" target="_blank" rel="noopener" data-eng="google">Google</a>
+            <a href="https://www.bing.com/search?q=lirik" target="_blank" rel="noopener" data-eng="bing">Bing</a>
+            <a href="https://genius.com/search?q=lirik" target="_blank" rel="noopener" data-eng="genius">Genius</a>
+            <a href="https://www.musixmatch.com/search/lirik" target="_blank" rel="noopener" data-eng="musixmatch">Musixmatch</a>
+            <a href="https://search.azlyrics.com/search.php?q=lirik" target="_blank" rel="noopener" data-eng="azlyrics">AZLyrics</a>
+          </div>
         </div>
         <div class="mpSec" style="flex:1 1 auto;min-height:0;display:flex;flex-direction:column">
           <h4>LIRIK <span id="mpLySrc" style="color:var(--dim);font-weight:400;letter-spacing:.04em;text-transform:none"></span></h4>
-          <div class="mpLyBody" id="mpLyBody"><div class="mpLyEmpty">Ketik judul atau artis lagu, lalu tekan CARI. Atau tekan “LAGU YANG DIPUTAR” untuk mengisi otomatis dari lagu yang sedang berjalan.</div></div>
+          <div class="mpLyBody" id="mpLyBody"><div class="mpLyEmpty">Ketik judul atau artis lagu, lalu tekan CARI. Atau tekan “LAGU INI” untuk mengisi otomatis dari lagu yang sedang berjalan.</div></div>
         </div>
       </div>
       
@@ -5263,7 +5289,7 @@ AI_KB.push({
 <script>
 
 /* =========================================================
-   v1.7 — PLAY MUSIC (YouTube + berkas lokal), visual bintang api,
+   v1.7 — PLAY MUSIC (YouTube + berkas lokal), visual bintang api (v1.9: simbol nada),
    equalizer, tangga nada, walker orang berjalan, kredit programmer.
    ========================================================= */
 (function(){
@@ -5374,7 +5400,7 @@ AI_KB.push({
   function playYt(item){
     stopLocal();
     const id = item.id;
-    setNow(item.title || ('YouTube '+id));
+    setNow(item);   // v1.9 fix: kirim objek, bukan string judul
     if(!CAN_EMBED){                       // file:// → YouTube menolak embed, pakai kartu poster
       vidEl.classList.add('show'); showPoster(id, item.title);
       setPlaying(false); MP.dur = 0; MP.cur = 0; durEl.textContent = '0:00';
@@ -5474,8 +5500,64 @@ AI_KB.push({
   let rgb = themeRGB(), rgbAt = 0;
   const P = []; for(let i=0;i<96;i++) P.push({ a: Math.random()*Math.PI*2, r: .35+Math.random()*.65, s: .3+Math.random()*1.1, h: Math.random()*60 });
 
+  /* v1.9 — simbol nada beterbangan di jendela animasi */
+  const notesC = el('mpNotes'), nctx = notesC ? notesC.getContext('2d') : null;
+  const NGLY = ['\u266A','\u266B','\u266C','\u2669','\u266A','\u266B','\u2669','\u266D','\u266F','\u{1D11E}','\u{1D122}'];
+  const NACC = ['#ffc857','#5eead4','#a78bfa','#eaf7ff'];
+  const NT = []; let ntAcc = 0, ntLast = 0;
+
+  function ntSpawn(w, h, e){
+    NT.push({
+      g: NGLY[(Math.random()*NGLY.length)|0],
+      x: Math.random()*w,
+      y: h*0.80 + Math.random()*h*0.28,
+      vx: (Math.random()-.5)*.22,
+      vy: -(0.55 + Math.random()*1.05) * (1 + e*1.05),
+      s: (14 + Math.random()*22) * (1 + e*.30),
+      rot: (Math.random()-.5)*1.2,
+      sp: (Math.random()-.5)*.0024,
+      sw: .35 + Math.random()*1.45,
+      ph: Math.random()*Math.PI*2,
+      t: 0, life: 4600 + Math.random()*4200,
+      col: Math.random() < .22 ? NACC[(Math.random()*NACC.length)|0] : null
+    });
+  }
+
+  function drawNotes(dt, w, h, e, r, g, b){
+    if(!nctx) return;
+    nctx.clearRect(0,0,w,h);
+    ntAcc += dt * (0.0017 + e*0.0055);
+    let guard = 0;
+    while(ntAcc >= 1 && NT.length < 92 && guard++ < 5){ ntAcc -= 1; ntSpawn(w,h,e); }
+    if(!NT.length) return;
+    const fam = 'px "Segoe UI Symbol","Apple Symbols","Noto Sans Symbols2","Noto Music",system-ui,sans-serif';
+    const step = dt/16;
+    for(let i=NT.length-1;i>=0;i--){
+      const n = NT[i];
+      n.t += dt;
+      n.y += n.vy*step;
+      n.x += n.vx*step + Math.sin(n.t/620 + n.ph)*n.sw*step;
+      n.rot += n.sp*step;
+      const k = n.t/n.life;
+      if(k >= 1 || n.y < -56){ NT.splice(i,1); continue; }
+      const a = k < .12 ? k/.12 : (k > .76 ? (1-k)/.24 : 1);
+      nctx.save();
+      nctx.translate(n.x, n.y);
+      nctx.rotate(n.rot);
+      nctx.globalAlpha = Math.max(0, Math.min(1, a)) * (.50 + .40*e);
+      nctx.font = '600 ' + n.s.toFixed(1) + fam;
+      nctx.textAlign = 'center'; nctx.textBaseline = 'middle';
+      if(n.col){ nctx.fillStyle = n.col; nctx.shadowColor = n.col; }
+      else { nctx.fillStyle = 'rgb('+r+','+g+','+b+')'; nctx.shadowColor = 'rgba('+r+','+g+','+b+',.85)'; }
+      nctx.shadowBlur = 8 + 12*e;
+      nctx.fillText(n.g, 0, 0);
+      nctx.restore();
+    }
+  }
+
   function sizeCanvas(){
-    [ [star,sctx], [eq,ectx] ].forEach(([c,x])=>{
+    const cvs = [ [star,sctx], [eq,ectx] ]; if(notesC && nctx) cvs.push([notesC, nctx]);
+    cvs.forEach(([c,x])=>{
       const r = c.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, 2);
       const w = Math.max(2, Math.round(r.width*dpr)), h = Math.max(2, Math.round(r.height*dpr));
       if(c.width !== w || c.height !== h){ c.width = w; c.height = h; }
@@ -5495,6 +5577,8 @@ AI_KB.push({
     const e = MP.energy = MP.energy*.82 + energy()*.18;
     if(t - rgbAt > 900){ rgb = themeRGB(); rgbAt = t; }
     const [r,g,b] = rgb;
+    const dtN = Math.min(64, ntLast ? t - ntLast : 16); ntLast = t;
+    drawNotes(dtN, (notesC?notesC.width:w), (notesC?notesC.height:h), e, r, g, b);
     sctx.clearRect(0,0,w,h);
     const R = Math.min(w,h)*.20*(1+.10*e);
     // inti
@@ -5571,7 +5655,17 @@ AI_KB.push({
     }
   }
   function loop(t){ if(!ov.classList.contains('open')) return; MP.raf = requestAnimationFrame(loop); sizeCanvas(); draw(t); }
-  function startLoop(){ if(!MP.raf){ MP.raf = requestAnimationFrame(loop); } }
+  function startLoop(){
+    if(!MP.raf){
+      try{
+        if(notesC && !NT.length){
+          const w = notesC.width || 800, h = notesC.height || 400;
+          for(let i=0;i<16;i++){ ntSpawn(w, h, MP.energy||.1); const n = NT[NT.length-1]; n.y = Math.random()*h; n.t = Math.random()*n.life*.55; }
+        }
+      }catch(e){}
+      MP.raf = requestAnimationFrame(loop);
+    }
+  }
   function stopLoop(){ if(MP.raf){ cancelAnimationFrame(MP.raf); MP.raf = 0; } }
 
   /* ---------- walker ---------- */
@@ -5730,7 +5824,7 @@ AI_KB.push({
 <script>
 
 /* =========================================================
-   v1.8 — pencarian lirik (lyrics.ovh: saran Deezer + lirik)
+   v1.9 — pencarian lirik multi-sumber (Deezer · iTunes · web)
    ========================================================= */
 (function(){
   const ov = document.getElementById('musicOv'); if(!ov) return;
@@ -5739,12 +5833,29 @@ AI_KB.push({
   const bodies = [...ov.querySelectorAll('.mpTabBody')];
   const lyIn = $('#mpLyIn'), lyGo = $('#mpLyGo'), lyNow = $('#mpLyNow'),
         lyBody = $('#mpLyBody'), lyCand = $('#mpLyCand'), lySrc = $('#mpLySrc'),
-        lyCopy = $('#mpLyCopy'), lyWeb = $('#mpLyWeb');
+        lyCopy = $('#mpLyCopy'), lyWeb = $('#mpLyWeb'), lyWebRow = $('#mpLyWebRow');
   if(!lyIn || !lyBody) return;
 
-  const API = 'https://api.lyrics.ovh';
-  const L = { cands: [], busy: false, text: '', title: '', artist: '' };
+  const DEEZER = 'https://api.lyrics.ovh';
+  const ITUNES = 'https://itunes.apple.com/search';
+  const PROXIES = [
+    u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+    u => 'https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(u)
+  ];
+  const CACHE_KEY = 'hud_lyrics_cache';
+  const cache = (()=>{ try{ return JSON.parse(localStorage.getItem(CACHE_KEY)||'{}') }catch(e){ return {} } })();
+  const L = { cands: [], busy: false, text: '', title: '', artist: '', auto: '', seq: 0 };
 
+  function cachePut(k, v){
+    try{
+      cache[k] = v;
+      const ks = Object.keys(cache);
+      if(ks.length > 80) delete cache[ks[0]];
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+    }catch(e){}
+  }
+
+  /* ---------- tab ---------- */
   function setTab(name){
     tabs.forEach(b=>b.classList.toggle('on', b.dataset.tab===name));
     bodies.forEach(b=>{ b.hidden = b.dataset.tab!==name; });
@@ -5753,6 +5864,7 @@ AI_KB.push({
   tabs.forEach(b=> b.addEventListener('click', ()=> setTab(b.dataset.tab)));
   window.mpShowTab = setTab;
 
+  /* ---------- util ---------- */
   function curTitle(){ const t = $('#mpTitle'); return (t ? t.textContent : '').trim(); }
   function cleanTitle(t){
     return String(t||'')
@@ -5767,104 +5879,269 @@ AI_KB.push({
       .trim();
   }
   function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
   function status(html){ lyBody.innerHTML = '<div class="mpLyEmpty">' + html + '</div>'; }
+  function busy(txt){ return '<span class="mpLyBusy"></span>' + txt; }
+  function worthAuto(t){ return String(t||'').trim().split(/\s+/).length >= 2; }
 
   async function jget(url, ms){
     const ctl = new AbortController();
     const to = setTimeout(()=>ctl.abort(), ms||9000);
-    try {
+    try{
       const r = await fetch(url, {signal: ctl.signal, cache:'no-store'});
       if(!r.ok) return null;
       return await r.json();
-    } catch(e){ return null; }
-    finally { clearTimeout(to); }
+    }catch(e){ return null; }
+    finally{ clearTimeout(to); }
   }
-  function worthAuto(t){ return String(t||'').trim().split(/\s+/).length >= 2; }
+  function jsonp(url, ms){
+    return new Promise(res=>{
+      const name = '__mpcb' + Math.random().toString(36).slice(2);
+      const sc = document.createElement('script');
+      let done = false;
+      const to = setTimeout(()=>fin(null), ms || 9000);
+      function fin(v){
+        if(done) return; done = true;
+        clearTimeout(to);
+        try{ delete window[name]; }catch(e){ window[name] = undefined; }
+        try{ sc.remove(); }catch(e){}
+        res(v);
+      }
+      window[name] = d=>fin(d);
+      sc.onerror = ()=>fin(null);
+      sc.src = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'callback=' + name;
+      document.head.appendChild(sc);
+    });
+  }
+  async function jtext(url, ms){
+    const ctl = new AbortController();
+    const to = setTimeout(()=>ctl.abort(), ms||9000);
+    try{
+      const r = await fetch(url, {signal: ctl.signal, cache:'no-store'});
+      if(!r.ok) return null;
+      return await r.text();
+    }catch(e){ return null; }
+    finally{ clearTimeout(to); }
+  }
 
-  async function suggest(q){
-    const j = await jget(API + '/suggest/' + encodeURIComponent(q), 9000);
+  /* ---------- katalog ---------- */
+  async function deezerSuggest(q){
+    const j = await jget(DEEZER + '/suggest/' + encodeURIComponent(q), 9000);
     if(!j || !Array.isArray(j.data)) return [];
-    const seen = new Set(), out = [];
+    const out = [];
     for(const d of j.data){
       const a = (d.artist && d.artist.name) || '', t = d.title || '';
       if(!a || !t) continue;
-      const k = (a+'|'+t).toLowerCase();
-      if(seen.has(k)) continue;
-      seen.add(k);
-      out.push({artist:a, title:t, album:(d.album && d.album.title) || ''});
-      if(out.length>=6) break;
+      out.push({ artist:a, title:t, album:(d.album && d.album.title) || '', src:'Deezer' });
+      if(out.length >= 8) break;
     }
     return out;
   }
-
-  async function lyricsFor(a, t){
-    const j = await jget(API + '/v1/' + encodeURIComponent(a) + '/' + encodeURIComponent(t), 12000);
-    if(!j || !j.lyrics) return null;
-    let out = String(j.lyrics).replace(/\r/g,'').replace(/^[\s\S]*?Lyrics\s*\n/i,'').replace(/\n{3,}/g,'\n\n').trim();
-    return out || null;
+  async function itunesSearch(q){
+    const base = ITUNES + '?term=' + encodeURIComponent(q) + '&entity=song&limit=12';
+    let j = await jsonp(base + '&country=ID', 9000);          // JSONP: tetap jalan dari file://
+    if(!j || !Array.isArray(j.results) || !j.results.length) j = await jget(base + '&country=ID', 8000);
+    if(!j || !Array.isArray(j.results) || !j.results.length) j = await jsonp(base, 8000);
+    if(!j || !Array.isArray(j.results)) return [];
+    const out = [];
+    for(const r of j.results){
+      if(!r.trackName || !r.artistName) continue;
+      out.push({ artist:r.artistName, title:r.trackName, album:r.collectionName || '',
+                 art:(r.artworkUrl100||'').replace('100x100','200x200'), src:'iTunes' });
+    }
+    return out;
+  }
+  function mergeCands(a, b, q){
+    const seen = new Set(), out = [];
+    const toks = String(q||'').toLowerCase().split(/\s+/).filter(Boolean);
+    const add = c=>{
+      const k = (c.artist+'|'+c.title).toLowerCase();
+      if(seen.has(k)) return;
+      seen.add(k); out.push(c);
+    };
+    const n = Math.max(a.length, b.length);
+    for(let i=0;i<n;i++){ if(a[i]) add(a[i]); if(b[i]) add(b[i]); }
+    out.forEach(c=>{
+      const s = (c.artist+' '+c.title).toLowerCase();
+      c.score = toks.reduce((n,t)=> n + (s.indexOf(t) >= 0 ? 1 : 0), 0);
+    });
+    out.sort((x,y)=> y.score - x.score);
+    return out.slice(0, 8);
   }
 
+  /* ---------- lirik ---------- */
+  function variants(a, t){
+    const out = [], seen = new Set();
+    const push = (x, y)=>{
+      x = String(x||'').trim(); y = String(y||'').trim();
+      if(!x || !y) return;
+      const k = (x+'|'+y).toLowerCase();
+      if(seen.has(k)) return;
+      seen.add(k); out.push([x, y]);
+    };
+    const tClean = String(t||'')
+      .replace(/\((?:feat|ft|with)[^)]*\)/gi,'')
+      .replace(/\[[^\]]*\]/g,'')
+      .replace(/\s*[-–]\s*(?:remaster(?:ed)?|live|acoustic|radio edit|single version).*$/i,'')
+      .trim();
+    const aMain = String(a||'').split(/\s*(?:&|,|feat\.?|ft\.?|with|×|x)\s+/i)[0].trim();
+    push(a, t); push(aMain, t); push(aMain, tClean); push(a, tClean);
+    if(/\s[-–]\s/.test(t)) push(a, t.split(/\s[-–]\s/)[0]);
+    return out.slice(0, 5);
+  }
+  async function lyricsOvh(a, t){
+    const j = await jget(DEEZER + '/v1/' + encodeURIComponent(a) + '/' + encodeURIComponent(t), 12000);
+    if(!j || !j.lyrics) return null;
+    const out = String(j.lyrics).replace(/\r/g,'').replace(/^[\s\S]*?Lyrics\s*\n/i,'').replace(/\n{3,}/g,'\n\n').trim();
+    return out || null;
+  }
+  function geniusText(html){
+    const parts = [];
+    const re = /<div[^>]*data-lyrics-container="true"[^>]*>([\s\S]*?)<\/div>/gi;
+    let m; while((m = re.exec(html))) parts.push(m[1]);
+    if(!parts.length) return null;
+    let s = parts.join('\n')
+      .replace(/<br\s*\/?>/gi,'\n')
+      .replace(/<[^>]+>/g,'')
+      .replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"')
+      .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&nbsp;/g,' ')
+      .replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    return s.length > 80 ? s : null;
+  }
+  async function lyricsWeb(a, t){
+    const q = encodeURIComponent(t + ' ' + a);
+    let hit = null;
+    for(const p of PROXIES){
+      const raw = await jtext(p('https://genius.com/api/search/multi?q=' + q), 8000);
+      if(!raw) continue;
+      let j = null; try{ j = JSON.parse(raw) }catch(e){ continue }
+      const secs = (j.response && j.response.sections) || [];
+      for(const sec of secs){
+        for(const h of (sec.hits || [])){
+          if(h.type === 'song' && h.result && h.result.url){ hit = h.result; break; }
+        }
+        if(hit) break;
+      }
+      if(hit) break;
+    }
+    if(!hit) return null;
+    for(const p of PROXIES){
+      const html = await jtext(p(hit.url), 9000);
+      const ly = html && geniusText(html);
+      if(ly) return { lyrics: ly, via: 'Genius', url: hit.url };
+    }
+    return null;
+  }
+  async function lyricsFor(a, t){
+    const key = (a + '|' + t).toLowerCase();
+    if(cache[key] && cache[key].lyrics) return { lyrics: cache[key].lyrics, via: cache[key].via || 'cache', cached: true };
+    for(const [va, vt] of variants(a, t)){
+      const ly = await lyricsOvh(va, vt);
+      if(ly){ cachePut(key, {lyrics: ly, via: 'lyrics.ovh'}); return { lyrics: ly, via: 'lyrics.ovh' }; }
+    }
+    return null;
+  }
+
+  /* ---------- tampilan ---------- */
+  function markCand(i){
+    lyCand.querySelectorAll('button').forEach((b,k)=> b.classList.toggle('on', k===i));
+  }
   function paintCands(){
     lyCand.innerHTML = '';
     L.cands.forEach((c, i)=>{
       const b = document.createElement('button');
       b.textContent = c.artist + ' · ' + c.title;
-      b.title = c.artist + ' — ' + c.title + (c.album ? ' (' + c.album + ')' : '');
-      if(c.artist===L.artist && c.title===L.title) b.classList.add('on');
+      b.title = c.artist + ' — ' + c.title + (c.album ? ' (' + c.album + ')' : '') + ' · ' + (c.src || '');
+      if(c.artist === L.artist && c.title === L.title) b.classList.add('on');
       b.addEventListener('click', ()=> loadCand(i));
       lyCand.appendChild(b);
     });
   }
-
-  function show(a, t, text, via){
+  function show(a, t, text, via, c){
     L.artist = a; L.title = t; L.text = text;
-    lyBody.innerHTML = '<div class="mpLyHead"><b>' + esc(t) + '</b><i>' + esc(a) + (via ? ' · ' + esc(via) : '') + '</i></div>'
+    const tag = via ? '<span class="mpLySrcTag">' + esc(via) + '</span>' : '';
+    lyBody.innerHTML = '<div class="mpLyHead"><b>' + esc(t) + '</b>'
+      + '<i>' + esc(a) + (c && c.album ? ' · ' + esc(c.album) : '') + '</i></div>'
       + '<div class="mpLyText">' + esc(text) + '</div>';
     lyBody.scrollTop = 0;
-    lySrc.textContent = '· lyrics.ovh';
+    lySrc.innerHTML = tag;
     paintCands();
+    webLinks((t + ' ' + a).trim());
   }
 
-  async function loadCand(i){
+  async function loadCand(i, token){
     const c = L.cands[i]; if(!c) return;
-    L.busy = true;
-    status('<span class="mpLyBusy"></span>Mengambil lirik “' + esc(c.title) + '”…');
-    const text = await lyricsFor(c.artist, c.title);
+    const my = token || L.seq;
+    L.busy = true; markCand(i);
+    status(busy('Mengambil lirik “' + esc(c.title) + '”…'));
+    let res = null;
+    try{ res = await lyricsFor(c.artist, c.title); }catch(e){ res = null; }
+    if(my !== L.seq) return;                       // pencarian lain sudah dimulai
+    if(!res){
+      status(busy('Tidak ada di katalog lirik. Mencari di internet…'));
+      try{ res = await lyricsWeb(c.artist, c.title); }catch(e){ res = null; }
+      if(my !== L.seq) return;
+    }
     L.busy = false;
-    if(text){ show(c.artist, c.title, text, c.album); return; }
-    lyCand.querySelectorAll('button').forEach((b,k)=> b.classList.toggle('on', k===i));
-    status('Lirik untuk “' + esc(c.title) + '” tidak tersedia di database. Coba pilih judul lain di bawah, atau tekan GOOGLE.');
+    if(res){ show(c.artist, c.title, res.lyrics, res.via, c); return; }
+    L.artist = c.artist; L.title = c.title; L.text = '';
+    lySrc.innerHTML = '';
+    status('Lirik “' + esc(c.title) + '” belum ditemukan di semua sumber. Coba chip lain di bawah, atau buka <b>Genius</b> / <b>Google</b> pada baris BUKA DI WEB.');
   }
 
   async function search(q){
     q = String(q||'').trim();
     if(!q){ lyIn.focus(); return; }
-    if(L.busy) return;
-    L.busy = true;
-    lySrc.textContent = '';
-    lyCand.innerHTML = '';
-    status('<span class="mpLyBusy"></span>Mencari “' + esc(q) + '”…');
-    let list = [];
-    try { list = await suggest(q); }
-    catch(e){ L.busy = false; status('Tidak bisa menghubungi layanan lirik. Periksa koneksi internet, lalu coba lagi.'); return; }
-    L.cands = list;
-    if(!list.length){
-      // cadangan: anggap "artis - judul"
-      const m = q.match(/^(.+?)\s+[-–]\s+(.+)$/);
-      if(m){ L.cands = [{artist:m[1].trim(), title:m[2].trim(), album:''}]; }
-    }
-    if(!L.cands.length){ L.busy = false; paintCands(); status('Lagu “' + esc(q) + '” tidak ditemukan. Coba tulis judul dan nama artis, misalnya “Dewa 19 Kangen”.'); return; }
-    paintCands();
+    const my = ++L.seq;                            // batalkan pencarian sebelumnya
+    L.busy = true; lySrc.innerHTML = ''; lyCand.innerHTML = ''; webLinks(q);
+    status(busy('Mencari “' + esc(q) + '” di internet…'));
+    let dz = [], it = [];
+    try{
+      const r = await Promise.all([ deezerSuggest(q).catch(()=>[]), itunesSearch(q).catch(()=>[]) ]);
+      dz = r[0] || []; it = r[1] || [];
+    }catch(e){}
+    if(my !== L.seq) return;
     L.busy = false;
-    await loadCand(0);
+    L.cands = mergeCands(dz, it, q);
+    if(!L.cands.length){
+      const m = q.match(/^(.+?)\s+[-–]\s+(.+)$/);
+      if(m) L.cands = [{ artist:m[1].trim(), title:m[2].trim(), album:'', src:'manual' }];
+    }
+    if(!L.cands.length){
+      paintCands();
+      status('Lagu “' + esc(q) + '” tidak ditemukan di katalog Deezer maupun iTunes. Coba tulis judul dan nama artis, atau pakai baris BUKA DI WEB.');
+      return;
+    }
+    paintCands();
+    await loadCand(0, my);
   }
 
+  /* ---------- tautan mesin pencari ---------- */
+  function webLinks(q){
+    q = String(q||'').trim();
+    if(!q || !lyWebRow) return;
+    const enc = encodeURIComponent(q);
+    const map = {
+      google: 'https://www.google.com/search?q=' + encodeURIComponent('lirik lagu ' + q),
+      bing: 'https://www.bing.com/search?q=' + encodeURIComponent('lirik lagu ' + q),
+      genius: 'https://genius.com/search?q=' + enc,
+      musixmatch: 'https://www.musixmatch.com/search/' + enc,
+      azlyrics: 'https://search.azlyrics.com/search.php?q=' + enc
+    };
+    lyWebRow.querySelectorAll('a[data-eng]').forEach(a=>{
+      const u = map[a.dataset.eng];
+      if(u) a.href = u;
+    });
+  }
+  lyIn.addEventListener('input', ()=> webLinks(lyIn.value));
+
+  /* ---------- isi otomatis ---------- */
   function maybeAuto(){
     const t = curTitle();
-    if(!t || t==='—') return;
+    if(!t || t === '—') return;
     const clean = cleanTitle(t);
-    if(lyIn.value.trim() !== clean) lyIn.value = clean;
+    if(!lyIn.value.trim() || lyIn.value.trim() === L.auto) lyIn.value = clean;
+    L.auto = clean;
+    webLinks(clean);
     if(!L.text && worthAuto(clean)) search(clean);
   }
 
@@ -5872,20 +6149,22 @@ AI_KB.push({
   lyIn.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); search(lyIn.value); } });
   lyNow.addEventListener('click', ()=>{
     const t = curTitle();
-    if(!t || t==='—'){ status('Belum ada lagu yang diputar. Tempel tautan YouTube atau pilih berkas audio dulu.'); return; }
+    if(!t || t === '—'){ status('Belum ada lagu yang diputar. Tempel tautan YouTube atau pilih berkas audio dulu.'); return; }
     lyIn.value = cleanTitle(t);
+    L.auto = lyIn.value;
+    webLinks(lyIn.value);
     search(lyIn.value);
   });
   lyCopy.addEventListener('click', async ()=>{
     if(!L.text) return;
     const txt = L.title + ' — ' + L.artist + '\n\n' + L.text;
-    try { await navigator.clipboard.writeText(txt); }catch(e){}
+    try{ await navigator.clipboard.writeText(txt); }catch(e){}
     const old = lyCopy.textContent; lyCopy.textContent = 'TERSALIN';
     setTimeout(()=> lyCopy.textContent = old, 1200);
   });
   lyWeb.addEventListener('click', ()=>{
     const q = (lyIn.value || curTitle() || '').trim();
-    window.open('https://www.google.com/search?q=' + encodeURIComponent('lirik ' + q), '_blank', 'noopener');
+    window.open('https://www.google.com/search?q=' + encodeURIComponent('lirik lagu ' + q), '_blank', 'noopener');
   });
 
   // lagu berganti → siapkan judul di kolom lirik
@@ -5894,25 +6173,31 @@ AI_KB.push({
     let lastT = curTitle();
     new MutationObserver(()=>{
       const t = curTitle();
-      if(t === lastT) return;                    // abaikan penulisan ulang teks yang sama
+      if(t === lastT) return;
       lastT = t;
-      if(!t || t==='—') return;
-      lyIn.value = cleanTitle(t);
-      L.text = ''; L.cands = []; lyCand.innerHTML = ''; lySrc.textContent = '';
-      if(!$('.mpTabBody[data-tab="lyrics"]').hidden && worthAuto(lyIn.value)) search(lyIn.value);
-      else status('Lagu berganti: “' + esc(cleanTitle(t)) + '”. Tekan CARI untuk memuat liriknya.');
+      if(!t || t === '—') return;
+      const clean = cleanTitle(t);
+      if(!lyIn.value.trim() || lyIn.value.trim() === L.auto) lyIn.value = clean;
+      L.auto = clean;
+      webLinks(clean);
+      L.text = ''; L.cands = []; lyCand.innerHTML = ''; lySrc.innerHTML = '';
+      const box = $('.mpTabBody[data-tab="lyrics"]');
+      if(box && !box.hidden && worthAuto(clean)) search(clean);
+      else status('Lagu berganti: “' + esc(clean) + '”. Tekan CARI untuk memuat liriknya.');
     }).observe(titleEl, {childList:true, characterData:true, subtree:true});
   }
 
   // pintasan L membuka tab lirik
   document.addEventListener('keydown', e=>{
-    if(e.key==='l' || e.key==='L'){
+    if(e.key === 'l' || e.key === 'L'){
       const tag = (e.target && e.target.tagName || '').toLowerCase();
-      if(tag==='input' || tag==='textarea') return;
+      if(tag === 'input' || tag === 'textarea') return;
       if(!ov.classList.contains('open')) return;
       e.preventDefault(); setTab('lyrics'); lyIn.focus();
     }
   }, true);
+
+  webLinks('');
 })();
 
 </script>
